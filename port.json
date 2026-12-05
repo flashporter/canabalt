@@ -1,0 +1,18 @@
+{
+  "_about": "Settings read by FlashPorter's tools/port.py (docs/PORTING_GUIDE.md); \"translated\": how the game is translated, \"3ds\": what belongs to that console.",
+  "name": "canabalt",
+  "title": "Canabalt",
+  "description": "Canabalt (Flixel) for Nintendo 3DS",
+  "author": "Adam Atomic / FlashPorter",
+  "original_repo": "Adam Saltsman / Adam Atomic",
+  "asset_root": "original/assets",
+  "3ds": {
+    "keys": [
+      ["A", 65, null, null],
+      ["A", 88, null, null],
+      ["B", 66, null, null],
+      ["B", 67, null, null],
+      ["TOUCH", 65536, null, null]
+    ]
+  }
+}

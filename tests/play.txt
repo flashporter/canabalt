@@ -1,0 +1,14 @@
+# Canabalt: start (A = X), jump a few times, wait.
+60 btn A down
+64 btn A up
+120 btn A down
+124 btn A up
+200 btn A down
+204 btn A up
+300 btn A down
+304 btn A up
+400 btn A down
+404 btn A up
+500 btn A down
+504 btn A up
+599 btn A down

@@ -1,0 +1,16 @@
+{"frame": "#35353d",
+ "icon": [
+  {"fill": "#b0b0bf"},
+  {"pic": "original/assets/_assets/87_com.adamatomic.Canabalt.PlayState_ImgBackground.png", "crop": [60, 20, 48, 60], "at": [24, 40]},
+  {"pic": "original/assets/_assets/127_com.adamatomic.Canabalt.PlayState_ImgMidground2.png", "crop": [130, 0, 48, 48], "at": [24, 46]},
+  {"rects": [[0, 40, 48, 8, "#35353d"], [0, 40, 48, 2, "#ffffff"]]},
+  {"pic": "original/assets/_assets/91_com.adamatomic.Canabalt.Player_ImgPlayer.png", "crop": [192, 0, 24, 24], "at": [24, 17], "scale": 2}
+ ],
+ "banner": [
+  {"fill": "#b0b0bf"},
+  {"pic": "original/assets/_assets/87_com.adamatomic.Canabalt.PlayState_ImgBackground.png", "crop": [100, 0, 256, 128], "at": [128, 92]},
+  {"pic": "original/assets/_assets/127_com.adamatomic.Canabalt.PlayState_ImgMidground2.png", "crop": [0, 0, 256, 128], "at": [128, 110]},
+  {"rects": [[0, 100, 190, 28, "#35353d"], [0, 100, 190, 3, "#ffffff"], [214, 112, 42, 16, "#35353d"], [214, 112, 42, 3, "#ffffff"]]},
+  {"pic": "original/assets/_assets/91_com.adamatomic.Canabalt.Player_ImgPlayer.png", "crop": [192, 0, 24, 24], "at": [70, 77], "scale": 2},
+  {"pic": "original/assets/_assets/106_com.adamatomic.Canabalt.MenuState_ImgTitle2.png", "crop": [0, 14, 341, 40], "at": [128, 32], "size": [204, 24], "outline": "#35353d", "shadow": "#35353d", "shadow_by": [0, 3]}
+ ]}

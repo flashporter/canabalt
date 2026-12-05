@@ -1,0 +1,137 @@
+as2c report
+classes written: 227
+parse errors: 0
+
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 118
+  Accessibility
+  ApplicationDomain
+  AsyncErrorEvent
+  AudioPlaybackMode
+  BevelFilter
+  BitmapDataChannel
+  BitmapFilter
+  BitmapFilterQuality
+  BitmapFilterType
+  BlendMode
+  BlurFilter
+  Capabilities
+  CapsStyle
+  ColorMatrixFilter
+  ContextMenu
+  ContextMenuBuiltInItems
+  ContextMenuEvent
+  ContextMenuItem
+  ConvolutionFilter
+  Date
+  DefinitionError
+  DisplacementMapFilter
+  DropShadowFilter
+  EOFError
+  ElementFormat
+  Endian
+  ErrorEvent
+  EvalError
+  ExtensionContext
+  ExternalInterface
+  File
+  FileFilter
+  FileMode
+  FileReference
+  FileStream
+  FocusEvent
+  FontDescription
+  FontLookup
+  FontPosture
+  FontStyle
+  FontType
+  FontWeight
+  GlowFilter
+  GradientType
+  HTTPStatusEvent
+  IOError
+  IllegalOperationError
+  InterpolationMethod
+  InvalidSWFError
+  JSON
+  JSONParser
+  JointStyle
+  LineScaleMode
+  LoaderContext
+  LocalConnection
+  MemoryError
+  MouseCursor
+  Multitouch
+  MultitouchInputMode
+  NativeApplication
+  NativeProcess
+  NativeProcessExitEvent
+  NativeProcessStartupInfo
+  NetStatusEvent
+  ObjectEncoding
+  PixelSnapping
+  QName
+  RegExp
+  ScriptTimeoutError
+  Security
+  SecurityDomain
+  SecurityError
+  SecurityErrorEvent
+  ShaderFilter
+  ShaderInput
+  ShaderJob
+  ShaderParameter
+  Shape
+  SharedObject
+  SharedObjectFlushStatus
+  SpreadMethod
+  StackOverflowError
+  StageDisplayState
+  StageOrientation
+  StageOrientationEvent
+  StageQuality
+  StatusEvent
+  SyntaxError
+  System
+  SystemIdleMode
+  TextBlock
+  TextElement
+  TextEvent
+  TextFieldAutoSize
+  TextFieldType
+  TextFormatAlign
+  TextLine
+  Timer
+  TimerEvent
+  TouchEvent
+  TransformGestureEvent
+  URLLoader
+  URLLoaderDataFormat
+  URLRequestHeader
+  URLRequestMethod
+  URLStream
+  URLVariables
+  Utils3D
+  VerifyError
+  Video
+  XMLNode
+  pkgfn_clearInterval
+  pkgfn_clearTimeout
+  pkgfn_decodeURIComponent
+  pkgfn_registerClassAlias
+  pkgfn_sendToURL
+  pkgfn_setInterval
+  pkgfn_setTimeout
+
+class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 1
+  FlxFactory.as:105: _loc3_ = Class(getDefinitionByName(className));
+
+classes that crashed the tool: 0
+
+names no source defines (ReferenceError #1065 when reached, as in Flash Player): 0
+
+untranslated places (AS2C_TODO): 0
+
+engine functions that are called but not declared in the engine headers: 0
+
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 40
+  B C I L R T X active alpha api_path apply bitmapData cancel clear close connect content enterFrame exists id3 init kill length m name play randomFrame render reset roof scroll services stats submitArray unload update visible width x y

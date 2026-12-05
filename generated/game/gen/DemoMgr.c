@@ -1,0 +1,102 @@
+/* com/adamatomic/Canabalt/DemoMgr.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT DemoMgr_gvt = {
+	.FlxCore_render = (void *)DemoMgr_render,
+	.FlxCore_update = (void *)DemoMgr_update,
+	.FlxCore_overlapsPoint = (void *)FlxSprite_overlapsPoint,
+	.FlxCore_kill = (void *)FlxCore_kill,
+	.FlxCore_getScreenXY = (void *)FlxSprite_getScreenXY,
+	.FlxCore_hitFloor = (void *)FlxSprite_hitFloor,
+	.FlxCore_hitCeiling = (void *)FlxSprite_hitCeiling,
+	.FlxCore_hitWall = (void *)FlxSprite_hitWall,
+};
+const As3Class DemoMgr_class = {
+	"DemoMgr", &FlxSprite_class, NULL,
+	.gvt = &DemoMgr_gvt,
+};
+
+DemoMgr *DemoMgr_new(int32_t param1, Player *param2, FlxArray *param3)
+{
+	DemoMgr *self = as3_alloc_obj(sizeof *self);
+	self->klass = &DemoMgr_class;
+	self->_flickerTimer = NAN;
+	self->x = NAN;
+	self->y = NAN;
+	self->angularAcceleration = NAN;
+	self->_alpha = NAN;
+	AS3_STORE_WB_ANY(self->_callback, ANY_NULL);
+	self->angularDrag = NAN;
+	self->angle = NAN;
+	self->thrust = NAN;
+	self->maxThrust = NAN;
+	self->maxAngular = NAN;
+	self->angularVelocity = NAN;
+	self->health = NAN;
+	self->_frameTimer = NAN;
+	DemoMgr_ctor(self, param1, param2, param3);
+	return self;
+}
+
+void DemoMgr_ctor(DemoMgr *self, int32_t param1, Player *param2, FlxArray *param3)
+{
+	uint32_t _loc4_ = 0;
+	AS3_STORE_WB(const void *, self->SndCrumble, &DemoMgr_SndCrumble_class);
+	SUPER(FlxSprite_ctor((FlxSprite *)self, NULL, param1, 0, false, false, 1, 1, 4294967295u));
+	self->x = param1;
+	AS3_STORE_WB(Player *, self->DemoMgr___p, param2);
+	AS3_STORE_WB(FlxArray *, self->_c, FlxArray_new());
+	_loc4_ = 0;
+	while (_loc4_ < AS3_NN(As3List *, ((As3List *)param3))->length) {
+		List_push(AS3_NN(As3List *, ((As3List *)self->_c)), List_get(((As3List *)param3), (int32_t)(_loc4_)));
+		_loc4_++;
+	}
+	self->maxVelocity->y = 300;
+	self->velocity->y = 60;
+	self->acceleration->y = 40;
+	self->_go = false;
+}
+
+void DemoMgr_add(DemoMgr *self, FlxCore *param1)
+{
+	AS3_SELF(self);
+	FlxArray_add((FlxArray *)self->_c, any_obj(param1));
+}
+
+void DemoMgr_update(DemoMgr *self)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	Number _loc1_ = NAN;
+	uint32_t _loc2_ = 0;
+	AS3_SELF(self);
+	_loc1_ = NAN;
+	_loc2_ = 0;
+	if (!self->_go) {
+		if (AS3_NN(Player *, self->DemoMgr___p)->x > self->x) {
+			self->_go = true;
+			FlxG_play(self->SndCrumble, 1);
+			FlxG_quake(0.005, 3);
+			dyn_callv_site(&_ds1, &DemoMgr_class, List_get(((As3List *)self->_c), (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->_c))->length) - 1))), "reset", 0, NULL);
+		}
+	}
+	if (self->_go) {
+		_loc1_ = self->y;
+		SUPER(FlxSprite_update((FlxSprite *)self));
+		_loc2_ = 0;
+		while (_loc2_ < AS3_NN(As3List *, ((As3List *)self->_c))->length) {
+			dyn_set_site(&_ds2, &DemoMgr_class, List_get(((As3List *)self->_c), (int32_t)(_loc2_)), "y", any_add(dyn_get_site(&_ds3, &DemoMgr_class, List_get(((As3List *)self->_c), (int32_t)(_loc2_)), "y"), any_num((self->y - _loc1_))));
+			_loc2_++;
+		}
+	}
+}
+
+void DemoMgr_render(DemoMgr *self)
+{
+	AS3_SELF(self);
+}
+
+void DemoMgr_static_init(void)
+{
+}

@@ -1,0 +1,65 @@
+/* com/adamatomic/Canabalt/BG.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT BG_gvt = {
+	.FlxCore_render = (void *)FlxSprite_render,
+	.FlxCore_update = (void *)BG_update,
+	.FlxCore_overlapsPoint = (void *)FlxSprite_overlapsPoint,
+	.FlxCore_kill = (void *)FlxCore_kill,
+	.FlxCore_getScreenXY = (void *)FlxSprite_getScreenXY,
+	.FlxCore_hitFloor = (void *)FlxSprite_hitFloor,
+	.FlxCore_hitCeiling = (void *)FlxSprite_hitCeiling,
+	.FlxCore_hitWall = (void *)FlxSprite_hitWall,
+};
+const As3Class BG_class = {
+	"BG", &FlxSprite_class, NULL,
+	.gvt = &BG_gvt,
+};
+
+BG *BG_new(const void *param1, int32_t param2, int32_t param3, bool param4)
+{
+	BG *self = as3_alloc_obj(sizeof *self);
+	self->klass = &BG_class;
+	self->_flickerTimer = NAN;
+	self->x = NAN;
+	self->y = NAN;
+	self->angularAcceleration = NAN;
+	self->_alpha = NAN;
+	AS3_STORE_WB_ANY(self->_callback, ANY_NULL);
+	self->angularDrag = NAN;
+	self->angle = NAN;
+	self->thrust = NAN;
+	self->maxThrust = NAN;
+	self->maxAngular = NAN;
+	self->angularVelocity = NAN;
+	self->health = NAN;
+	self->_frameTimer = NAN;
+	BG_ctor(self, param1, param2, param3, param4);
+	return self;
+}
+
+void BG_ctor(BG *self, const void *param1, int32_t param2, int32_t param3, bool param4)
+{
+	SUPER(FlxSprite_ctor((FlxSprite *)self, param1, param2, param3, false, false, 0, 0, 0));
+	AS3_STORE_WB(Point *, self->BG___p, Point_alloc(0, 0));
+	self->BG___r = param4;
+}
+
+void BG_update(BG *self)
+{
+	Number _t1;
+	AS3_SELF(self);
+	V_FlxCore_getScreenXY(self, self->BG___p);
+	if ((self->BG___p->x + self->width) < 0) {
+		if (self->BG___r) {
+			self->x += (_t1 = ((Number)FlxG_width * 10), (_t1 + ((Math_random() * FlxG_width) * 10)));
+			self->scrollFactor->x = (2 + (Math_random() * 3));
+		} else {
+			self->x += ((Number)self->width * 2);
+		}
+	}
+}
+
+void BG_static_init(void)
+{
+}

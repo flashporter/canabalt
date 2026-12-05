@@ -1,0 +1,45 @@
+/* com/adamatomic/Canabalt/Dove_SndFlap2.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT Dove_SndFlap2_gvt = {
+	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
+	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+};
+const As3Class Dove_SndFlap2_class = {
+	"Dove_SndFlap2", &SoundAsset_class, (void *(*)(void))Dove_SndFlap2_new,
+	.gvt = &Dove_SndFlap2_gvt,
+};
+
+Dove_SndFlap2 *Dove_SndFlap2_new(void)
+{
+	if (!Dove_SndFlap2_inited)
+		Dove_SndFlap2_static_init();
+	Dove_SndFlap2 *self = as3_alloc_obj(sizeof *self);
+	self->klass = &Dove_SndFlap2_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	Sound_fields((Sound *)self);
+	Dove_SndFlap2_ctor(self);
+	return self;
+}
+
+void Dove_SndFlap2_ctor(Dove_SndFlap2 *self)
+{
+	SUPER(SoundAsset_ctor((SoundAsset *)self));
+	Sound_loadEmbedded((Sound *)self, "_assets/35_com.adamatomic.Canabalt.Dove_SndFlap2_com.adamatomic.Canabalt.Dove_SndFlap2.mp3");
+}
+
+bool Dove_SndFlap2_inited;
+void Dove_SndFlap2_static_init(void)
+{
+	if (Dove_SndFlap2_inited)
+		return;
+	Dove_SndFlap2_inited = true;
+	SoundAsset_static_init();
+}

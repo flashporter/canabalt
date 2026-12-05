@@ -1,0 +1,15 @@
+package com.adamatomic.Canabalt
+{
+   import mx.core.SoundAsset;
+   
+   [Embed(source="/_assets/13_com.adamatomic.Canabalt.Player_SndFoot3_com.adamatomic.Canabalt.Player_SndFoot3.mp3")]
+   public class Player_SndFoot3 extends SoundAsset
+   {
+      
+      public function Player_SndFoot3()
+      {
+         super();
+      }
+   }
+}
+

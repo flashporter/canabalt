@@ -1,0 +1,152 @@
+# the menus and buttons of the lower screen, written by hand, from empty saves
+random 1
+500 btn A down
+524 btn A up
+547 touch 160 150
+561 touch up
+594 btn A down
+608 btn A up
+641 touch 160 150
+665 touch up
+688 btn A down
+702 btn A up
+735 touch 160 150
+749 touch up
+782 btn A down
+806 btn A up
+829 touch 160 150
+843 touch up
+876 btn A down
+890 btn A up
+923 touch 160 150
+947 touch up
+970 btn A down
+984 btn A up
+1017 touch 160 150
+1031 touch up
+1064 btn A down
+1088 btn A up
+1111 touch 160 150
+1125 touch up
+1158 btn A down
+1172 btn A up
+1205 touch 160 150
+1229 touch up
+1252 btn A down
+1266 btn A up
+1299 touch 160 150
+1313 touch up
+1346 btn A down
+1370 btn A up
+1393 touch 160 150
+1407 touch up
+1440 btn A down
+1454 btn A up
+1487 touch 160 150
+1511 touch up
+1534 btn A down
+1548 btn A up
+1581 touch 160 150
+1595 touch up
+1628 btn A down
+1652 btn A up
+1675 touch 160 150
+1689 touch up
+1722 btn A down
+1736 btn A up
+1769 touch 160 150
+1793 touch up
+1816 btn A down
+1830 btn A up
+1863 touch 160 150
+1877 touch up
+1910 btn A down
+1934 btn A up
+1957 touch 160 150
+1971 touch up
+2004 btn A down
+2018 btn A up
+2051 touch 160 150
+2075 touch up
+2098 btn A down
+2112 btn A up
+2145 touch 160 150
+2159 touch up
+2192 btn A down
+2216 btn A up
+2239 touch 160 150
+2253 touch up
+2286 btn A down
+2300 btn A up
+2333 touch 160 150
+2357 touch up
+2380 btn A down
+2394 btn A up
+2427 touch 160 150
+2441 touch up
+2474 btn A down
+2498 btn A up
+2521 touch 160 150
+2535 touch up
+2568 btn A down
+2582 btn A up
+2615 touch 160 150
+2639 touch up
+2662 btn A down
+2676 btn A up
+2709 touch 160 150
+2723 touch up
+2756 btn A down
+2780 btn A up
+2803 touch 160 150
+2817 touch up
+2850 btn A down
+2864 btn A up
+2897 touch 160 150
+2921 touch up
+2944 btn A down
+2958 btn A up
+2991 touch 160 150
+3005 touch up
+3038 btn A down
+3062 btn A up
+3085 touch 160 150
+3099 touch up
+3132 btn A down
+3146 btn A up
+3179 touch 160 150
+3203 touch up
+3226 btn A down
+3240 btn A up
+3273 touch 160 150
+3287 touch up
+3320 btn A down
+3344 btn A up
+3367 touch 160 150
+3381 touch up
+3414 btn A down
+3428 btn A up
+3461 touch 160 150
+3485 touch up
+3508 btn A down
+3522 btn A up
+3555 touch 160 150
+3569 touch up
+3602 btn A down
+3626 btn A up
+3649 touch 160 150
+3663 touch up
+3696 btn A down
+3710 btn A up
+3743 touch 160 150
+3767 touch up
+3790 btn A down
+3804 btn A up
+3837 touch 160 150
+3851 touch up
+3884 btn A down
+3908 btn A up
+3931 touch 160 150
+3945 touch up
+3978 btn A down
+3992 btn A up
