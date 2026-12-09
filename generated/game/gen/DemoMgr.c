@@ -1,6 +1,9 @@
 /* com/adamatomic/Canabalt/DemoMgr.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 static const GameVT DemoMgr_gvt = {
 	.FlxCore_render = (void *)DemoMgr_render,
 	.FlxCore_update = (void *)DemoMgr_update,
@@ -65,9 +68,6 @@ void DemoMgr_add(DemoMgr *self, FlxCore *param1)
 
 void DemoMgr_update(DemoMgr *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	Number _loc1_ = NAN;
 	uint32_t _loc2_ = 0;
 	AS3_SELF(self);
@@ -78,7 +78,7 @@ void DemoMgr_update(DemoMgr *self)
 			self->_go = true;
 			FlxG_play(self->SndCrumble, 1);
 			FlxG_quake(0.005, 3);
-			dyn_callv_site(&_ds1, &DemoMgr_class, List_get(((As3List *)self->_c), (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->_c))->length) - 1))), "reset", 0, NULL);
+			dyn_callv_site(&_dx1, &DemoMgr_class, List_get(((As3List *)self->_c), (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->_c))->length) - 1))), "reset", 0, NULL);
 		}
 	}
 	if (self->_go) {
@@ -86,7 +86,7 @@ void DemoMgr_update(DemoMgr *self)
 		SUPER(FlxSprite_update((FlxSprite *)self));
 		_loc2_ = 0;
 		while (_loc2_ < AS3_NN(As3List *, ((As3List *)self->_c))->length) {
-			dyn_set_site(&_ds2, &DemoMgr_class, List_get(((As3List *)self->_c), (int32_t)(_loc2_)), "y", any_add(dyn_get_site(&_ds3, &DemoMgr_class, List_get(((As3List *)self->_c), (int32_t)(_loc2_)), "y"), any_num((self->y - _loc1_))));
+			dyn_set_site(&_dx2, &DemoMgr_class, List_get(((As3List *)self->_c), (int32_t)(_loc2_)), "y", any_add(dyn_get_site(&_dx2, &DemoMgr_class, List_get(((As3List *)self->_c), (int32_t)(_loc2_)), "y"), any_num((self->y - _loc1_))));
 			_loc2_++;
 		}
 	}

@@ -1,8 +1,8 @@
 as2c report
-classes written: 227
+classes written: 247
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 118
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 142
   Accessibility
   ApplicationDomain
   AsyncErrorEvent
@@ -17,11 +17,14 @@ classes not linked (nothing the document classes reach names them; the Flash com
   Capabilities
   CapsStyle
   ColorMatrixFilter
+  Context3DCompareMode
+  Context3DTextureFormat
   ContextMenu
   ContextMenuBuiltInItems
   ContextMenuEvent
   ContextMenuItem
   ConvolutionFilter
+  DatagramSocket
   Date
   DefinitionError
   DisplacementMapFilter
@@ -45,8 +48,10 @@ classes not linked (nothing the document classes reach names them; the Flash com
   FontStyle
   FontType
   FontWeight
+  GameInput
   GlowFilter
   GradientType
+  GraphicsTrianglePath
   HTTPStatusEvent
   IOError
   IllegalOperationError
@@ -60,6 +65,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   LocalConnection
   MemoryError
   MouseCursor
+  MouseCursorData
   Multitouch
   MultitouchInputMode
   NativeApplication
@@ -68,9 +74,9 @@ classes not linked (nothing the document classes reach names them; the Flash com
   NativeProcessStartupInfo
   NetStatusEvent
   ObjectEncoding
+  Orientation3D
   PixelSnapping
   QName
-  RegExp
   ScriptTimeoutError
   Security
   SecurityDomain
@@ -83,6 +89,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   Shape
   SharedObject
   SharedObjectFlushStatus
+  SimpleButton
   SpreadMethod
   StackOverflowError
   StageDisplayState
@@ -95,15 +102,14 @@ classes not linked (nothing the document classes reach names them; the Flash com
   SystemIdleMode
   TextBlock
   TextElement
-  TextEvent
   TextFieldAutoSize
-  TextFieldType
   TextFormatAlign
   TextLine
   Timer
   TimerEvent
   TouchEvent
   TransformGestureEvent
+  TriangleCulling
   URLLoader
   URLLoaderDataFormat
   URLRequestHeader
@@ -114,13 +120,31 @@ classes not linked (nothing the document classes reach names them; the Flash com
   VerifyError
   Video
   XMLNode
+  pkgfn_casi32
   pkgfn_clearInterval
   pkgfn_clearTimeout
   pkgfn_decodeURIComponent
+  pkgfn_domain
+  pkgfn_lf32
+  pkgfn_lf64
+  pkgfn_li16
+  pkgfn_li32
+  pkgfn_li8
+  pkgfn_mfence
   pkgfn_registerClassAlias
+  pkgfn_scratch
   pkgfn_sendToURL
   pkgfn_setInterval
   pkgfn_setTimeout
+  pkgfn_sf32
+  pkgfn_sf64
+  pkgfn_si16
+  pkgfn_si32
+  pkgfn_si8
+  pkgfn_sxi1
+  pkgfn_sxi16
+  pkgfn_sxi8
+  pkgvar__scratch
 
 class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 1
   FlxFactory.as:105: _loc3_ = Class(getDefinitionByName(className));
@@ -133,5 +157,5 @@ untranslated places (AS2C_TODO): 0
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 40
-  B C I L R T X active alpha api_path apply bitmapData cancel clear close connect content enterFrame exists id3 init kill length m name play randomFrame render reset roof scroll services stats submitArray unload update visible width x y
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 50
+  A B C I L R T X Z active alpha api_path apply bitmapData cancel clear close connect content enterFrame exists id3 index init input keyDown kill length m mouseDown mouseMove mouseUp name open play randomFrame render reset roof scroll services stats submitArray unload update visible w width x y

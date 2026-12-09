@@ -362,7 +362,7 @@ void Sequence_reset(Sequence *self)
 		}
 		self->y = (AS3_NN(Sequence *, self->_seq)->y + (_loc22_ * self->_tileSize));
 		self->height = AS3_UINT((320 - self->y));
-		self->width = AS3_UINT((floor((_t3 = _loc15_, (_t3 + (Math_random() * _loc16_)))) * self->_tileSize));
+		self->width = AS3_UINT((as3_floor((_t3 = _loc15_, (_t3 + (Math_random() * _loc16_)))) * self->_tileSize));
 	}
 	if (((as3_streq(_loc6_, "collapse") && (((Number)self->width / self->height) > ((Number)((AS3_NN(Player *, self->_player)->velocity)->x) / 75))) || (as3_streq(_loc6_, "bomb") && (self->width < (AS3_NN(Player *, self->_player)->velocity)->x))) || (as3_streq(_loc6_, "crane") && ((((int64_t)self->height < (int64_t)32) || ((int64_t)self->width < (int64_t)400))))) {
 		_loc6_ = "roof";

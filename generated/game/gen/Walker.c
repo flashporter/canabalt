@@ -1,6 +1,13 @@
 /* com/adamatomic/Canabalt/Walker.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
 uint32_t Walker__s;
 
 static const GameVT Walker_gvt = {
@@ -61,12 +68,6 @@ void Walker_ctor(Walker *self, FlxArray *param1)
 
 void Walker_update(Walker *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	int64_t _t1;
 	AS3_SELF(self);
 	if (self->_walkTimer > 0) {
@@ -78,9 +79,9 @@ void Walker_update(Walker *self)
 			if (++Walker__s >= AS3_NN(As3List *, ((As3List *)self->_smoke))->length) {
 				Walker__s = 0;
 			}
-			dyn_set_site(&_ds1, &Walker_class, List_get(((As3List *)self->_smoke), (int32_t)(Walker__s)), "x", any_num((self->x + (((FlxSprite_get_facing((FlxSprite *)self) == FlxSprite_LEFT) ? (Number)(((int64_t)self->width - 22)) : 10)))));
-			dyn_set_site(&_ds2, &Walker_class, List_get(((As3List *)self->_smoke), (int32_t)(Walker__s)), "y", any_num((self->y + self->height)));
-			dyn_callv_site(&_ds3, &Walker_class, List_get(((As3List *)self->_smoke), (int32_t)(Walker__s)), "reset", 0, NULL);
+			dyn_set_site(&_dx1, &Walker_class, List_get(((As3List *)self->_smoke), (int32_t)(Walker__s)), "x", any_num((self->x + (((FlxSprite_get_facing((FlxSprite *)self) == FlxSprite_LEFT) ? (Number)(((int64_t)self->width - 22)) : 10)))));
+			dyn_set_site(&_dx2, &Walker_class, List_get(((As3List *)self->_smoke), (int32_t)(Walker__s)), "y", any_num((self->y + self->height)));
+			dyn_callv_site(&_dx3, &Walker_class, List_get(((As3List *)self->_smoke), (int32_t)(Walker__s)), "reset", 0, NULL);
 		}
 	} else if (self->_firing) {
 		if (self->finished) {
@@ -101,9 +102,9 @@ void Walker_update(Walker *self)
 				if (++Walker__s >= AS3_NN(As3List *, ((As3List *)self->_smoke))->length) {
 					Walker__s = 0;
 				}
-				dyn_set_site(&_ds4, &Walker_class, List_get(((As3List *)self->_smoke), (int32_t)(Walker__s)), "x", any_num((self->x + (((FlxSprite_get_facing((FlxSprite *)self) == FlxSprite_LEFT) ? (Number)(((int64_t)self->width - 22)) : 10)))));
-				dyn_set_site(&_ds5, &Walker_class, List_get(((As3List *)self->_smoke), (int32_t)(Walker__s)), "y", any_num((self->y + self->height)));
-				dyn_callv_site(&_ds6, &Walker_class, List_get(((As3List *)self->_smoke), (int32_t)(Walker__s)), "reset", 0, NULL);
+				dyn_set_site(&_dx4, &Walker_class, List_get(((As3List *)self->_smoke), (int32_t)(Walker__s)), "x", any_num((self->x + (((FlxSprite_get_facing((FlxSprite *)self) == FlxSprite_LEFT) ? (Number)(((int64_t)self->width - 22)) : 10)))));
+				dyn_set_site(&_dx5, &Walker_class, List_get(((As3List *)self->_smoke), (int32_t)(Walker__s)), "y", any_num((self->y + self->height)));
+				dyn_callv_site(&_dx6, &Walker_class, List_get(((As3List *)self->_smoke), (int32_t)(Walker__s)), "reset", 0, NULL);
 			}
 		}
 	}

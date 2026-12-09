@@ -1,6 +1,8 @@
 /* com/adamatomic/flixel/data/FlxFactory.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 static const GameVT FlxFactory_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
@@ -111,7 +113,6 @@ void FlxFactory_goToMyURL(FlxFactory *self, MouseEvent *param1)
 
 void FlxFactory_onEnterFrame(FlxFactory *self, Event *param1)
 {
-	static As3DynSite _ds1;
 	Number _loc2_ = NAN;
 	const void *_loc3_ = NULL;
 	Any _loc4_ = ANY_NULL;
@@ -140,7 +141,7 @@ void FlxFactory_onEnterFrame(FlxFactory *self, Event *param1)
 		_loc5_ = AS3_UINT((((Number)(AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)self)))->bytesLoaded) / (AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)self)))->bytesTotal)) * 10));
 		_loc2_ = 0;
 		while ((_loc2_ < _loc5_) && (_loc2_ < AS3_NN(As3List *, self->bits)->length)) {
-			dyn_set_site(&_ds1, &FlxFactory_class, List_get(self->bits, AS3_INT(_loc2_)), "visible", any_bool(true));
+			dyn_set_site(&_dx1, &FlxFactory_class, List_get(self->bits, AS3_INT(_loc2_)), "visible", any_bool(true));
 			_loc2_++;
 		}
 	}

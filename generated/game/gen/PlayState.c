@@ -1,6 +1,9 @@
 /* com/adamatomic/Canabalt/PlayState.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 static const GameVT PlayState_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
@@ -231,8 +234,6 @@ void PlayState_on1(PlayState *self)
 
 void PlayState_update(PlayState *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t _loc3_ = 0;
 	FlxSprite *_loc4_ = NULL;
 	FlxText *_loc5_ = NULL;
@@ -343,7 +344,7 @@ void PlayState_update(PlayState *self)
 		FlxG_setCursor(self->ImgCursor);
 		FlxG_resetKeys();
 		if (FlxG_kong != NULL) {
-			dyn_callv_site(&_ds1, &PlayState_class, dyn_get_site(&_ds2, &PlayState_class, AS3_NN(FlxKong *, FlxG_kong)->API, "stats"), "submitArray", 1, (Any[]){any_obj(LIST(any_obj(Dict_of(2, "name", any_str("Best Run"), "value", any_num(_loc6_))), any_obj(Dict_of(2, "name", any_str("Total Distance"), "value", any_num(_loc6_))), any_obj(Dict_of(2, "name", any_str("Last Time"), "value", any_str(self->_epitaph))), any_obj(Dict_of(2, "name", any_str("Body Count"), "value", any_num(1)))))});
+			dyn_callv_site(&_dx2, &PlayState_class, dyn_get_site(&_dx1, &PlayState_class, AS3_NN(FlxKong *, FlxG_kong)->API, "stats"), "submitArray", 1, (Any[]){any_obj(LIST(any_obj(Dict_of(2, "name", any_str("Best Run"), "value", any_num(_loc6_))), any_obj(Dict_of(2, "name", any_str("Total Distance"), "value", any_num(_loc6_))), any_obj(Dict_of(2, "name", any_str("Last Time"), "value", any_str(self->_epitaph))), any_obj(Dict_of(2, "name", any_str("Body Count"), "value", any_num(1)))))});
 		}
 	}
 }

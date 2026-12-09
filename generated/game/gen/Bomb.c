@@ -1,6 +1,10 @@
 /* com/adamatomic/Canabalt/Bomb.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+
 static const GameVT Bomb_gvt = {
 	.FlxCore_render = (void *)FlxSprite_render,
 	.FlxCore_update = (void *)Bomb_update,
@@ -65,9 +69,6 @@ void Bomb_add(Bomb *self, FlxEmitter *param1)
 
 void Bomb_update(Bomb *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	uint32_t _loc1_ = 0;
 	int64_t _t1;
 	AS3_SELF(self);
@@ -90,9 +91,9 @@ void Bomb_update(Bomb *self)
 			FlxG_quake(0.065, 0.15);
 			_loc1_ = 0;
 			while (_loc1_ < AS3_NN(As3List *, ((As3List *)self->_en))->length) {
-				dyn_set_site(&_ds1, &Bomb_class, List_get(((As3List *)self->_en), (int32_t)(_loc1_)), "x", any_num(((self->x - 16) + ((Number)_loc1_ * 8))));
-				dyn_set_site(&_ds2, &Bomb_class, List_get(((As3List *)self->_en), (int32_t)(_loc1_)), "y", any_num((_t1 = ((int64_t)self->_y + 12), (_t1 + (Math_random() * 8)))));
-				dyn_callv_site(&_ds3, &Bomb_class, List_get(((As3List *)self->_en), (int32_t)(_loc1_)), "randomFrame", 0, NULL);
+				dyn_set_site(&_dx1, &Bomb_class, List_get(((As3List *)self->_en), (int32_t)(_loc1_)), "x", any_num(((self->x - 16) + ((Number)_loc1_ * 8))));
+				dyn_set_site(&_dx2, &Bomb_class, List_get(((As3List *)self->_en), (int32_t)(_loc1_)), "y", any_num((_t1 = ((int64_t)self->_y + 12), (_t1 + (Math_random() * 8)))));
+				dyn_callv_site(&_dx3, &Bomb_class, List_get(((As3List *)self->_en), (int32_t)(_loc1_)), "randomFrame", 0, NULL);
 				_loc1_++;
 			}
 			FlxG_play(self->SndBombHit, 1);
