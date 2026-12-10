@@ -1,0 +1,4 @@
+{
+ "why": "the console's wording of the game's own texts (docs/PORTING_GUIDE.md 7.4). No text of the code needs it; this table makes port.py read pictures/en/ (the menu's \"Press X or C\" line drawn in a picture). ADAPTATION: the console has no keyboard.",
+ "code": {}
+}
