@@ -54,16 +54,16 @@ void Walker_ctor(Walker *self, FlxArray *param1)
 	const void *_t1;
 	int32_t _t2;
 	int32_t _t3;
-	AS3_STORE_WB(const void *, self->ImgWalker, &Walker_ImgWalker_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgWalker, &Walker_ImgWalker_class);
 	_t1 = self->ImgWalker, _t2 = (-500), _t3 = AS3_INT((16 + (Math_random() * 4))), SUPER(FlxSprite_ctor((FlxSprite *)self, _t1, _t2, _t3, true, true, 96, 0, 0));
-	AS3_STORE_WB(FlxArray *, self->_smoke, param1);
+	AS3_STORE_FIELD(FlxArray *, self, self->_smoke, param1);
 	self->scrollFactor->x = 0.1;
 	self->scrollFactor->y = 0.05;
 	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0)), 0, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "walk", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 8, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "fire", LIST(any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11)), 8, false);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
-	AS3_STORE_WB(Point *, self->Walker___p, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->Walker___p, Point_alloc(0, 0));
 }
 
 void Walker_update(Walker *self)

@@ -40,11 +40,11 @@ Obstacle *Obstacle_new(int32_t param1, int32_t param2, Player *param3, bool para
 
 void Obstacle_ctor(Obstacle *self, int32_t param1, int32_t param2, Player *param3, bool param4)
 {
-	AS3_STORE_WB(const void *, self->ImgObstacles, &Obstacle_ImgObstacles_class);
-	AS3_STORE_WB(const void *, self->SndOb1, &Obstacle_SndOb1_class);
-	AS3_STORE_WB(const void *, self->SndOb2, &Obstacle_SndOb2_class);
-	AS3_STORE_WB(const void *, self->SndOb3, &Obstacle_SndOb3_class);
-	AS3_STORE_WB(const void *, self->ImgObstacles2, &Obstacle_ImgObstacles2_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgObstacles, &Obstacle_ImgObstacles_class);
+	AS3_STORE_FIELD(const void *, self, self->SndOb1, &Obstacle_SndOb1_class);
+	AS3_STORE_FIELD(const void *, self, self->SndOb2, &Obstacle_SndOb2_class);
+	AS3_STORE_FIELD(const void *, self, self->SndOb3, &Obstacle_SndOb3_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgObstacles2, &Obstacle_ImgObstacles2_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, (param4 ? self->ImgObstacles2 : self->ImgObstacles), param1, param2, true, false, 0, 0, 0));
 	FlxSprite_randomFrame((FlxSprite *)self);
 	self->width = 12;
@@ -52,7 +52,7 @@ void Obstacle_ctor(Obstacle *self, int32_t param1, int32_t param2, Player *param
 	self->offset->x = 1;
 	self->offset->y = 12;
 	self->y -= self->height;
-	AS3_STORE_WB(Player *, self->Obstacle___p, param3);
+	AS3_STORE_FIELD(Player *, self, self->Obstacle___p, param3);
 }
 
 void Obstacle_update(Obstacle *self)

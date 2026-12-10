@@ -44,16 +44,16 @@ Bomb *Bomb_new(int32_t param1, int32_t param2, Player *param3, FlxArray *param4,
 
 void Bomb_ctor(Bomb *self, int32_t param1, int32_t param2, Player *param3, FlxArray *param4, Sequence *param5)
 {
-	AS3_STORE_WB(const void *, self->ImgBomb, &Bomb_ImgBomb_class);
-	AS3_STORE_WB(const void *, self->SndBombHit, &Bomb_SndBombHit_class);
-	AS3_STORE_WB(const void *, self->SndBombExplode, &Bomb_SndBombExplode_class);
-	AS3_STORE_WB(const void *, self->SndBombPre, &Bomb_SndBombPre_class);
-	AS3_STORE_WB(const void *, self->SndBombLaunch, &Bomb_SndBombLaunch_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgBomb, &Bomb_ImgBomb_class);
+	AS3_STORE_FIELD(const void *, self, self->SndBombHit, &Bomb_SndBombHit_class);
+	AS3_STORE_FIELD(const void *, self, self->SndBombExplode, &Bomb_SndBombExplode_class);
+	AS3_STORE_FIELD(const void *, self, self->SndBombPre, &Bomb_SndBombPre_class);
+	AS3_STORE_FIELD(const void *, self, self->SndBombLaunch, &Bomb_SndBombLaunch_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, self->ImgBomb, param1, (-64), false, false, 0, 0, 0));
 	self->_y = (int32_t)(uint32_t)(((int64_t)param2 - 24));
-	AS3_STORE_WB(Player *, self->Bomb___p, param3);
-	AS3_STORE_WB(FlxArray *, self->_en, param4);
-	AS3_STORE_WB(Sequence *, self->_s, param5);
+	AS3_STORE_FIELD(Player *, self, self->Bomb___p, param3);
+	AS3_STORE_FIELD(FlxArray *, self, self->_en, param4);
+	AS3_STORE_FIELD(Sequence *, self, self->_s, param5);
 	self->x -= ((Number)self->width / 2);
 	self->height = 48;
 	self->offset->y = 16;
@@ -64,7 +64,7 @@ void Bomb_ctor(Bomb *self, int32_t param1, int32_t param2, Player *param3, FlxAr
 void Bomb_add(Bomb *self, FlxEmitter *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxEmitter *, self->_e, param1);
+	AS3_STORE_FIELD(FlxEmitter *, self, self->_e, param1);
 }
 
 void Bomb_update(Bomb *self)

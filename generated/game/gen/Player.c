@@ -45,20 +45,20 @@ Player *Player_new(void)
 
 void Player_ctor(Player *self)
 {
-	AS3_STORE_WB(const void *, self->SndJump1, &Player_SndJump1_class);
-	AS3_STORE_WB(const void *, self->SndWall, &Player_SndWall_class);
-	AS3_STORE_WB(const void *, self->SndFoot1, &Player_SndFoot1_class);
-	AS3_STORE_WB(const void *, self->SndFoot2, &Player_SndFoot2_class);
-	AS3_STORE_WB(const void *, self->SndFoot3, &Player_SndFoot3_class);
-	AS3_STORE_WB(const void *, self->SndFoot4, &Player_SndFoot4_class);
-	AS3_STORE_WB(const void *, self->ImgPlayer, &Player_ImgPlayer_class);
-	AS3_STORE_WB(const void *, self->SndFootC1, &Player_SndFootC1_class);
-	AS3_STORE_WB(const void *, self->SndFootC2, &Player_SndFootC2_class);
-	AS3_STORE_WB(const void *, self->SndFootC3, &Player_SndFootC3_class);
-	AS3_STORE_WB(const void *, self->SndFootC4, &Player_SndFootC4_class);
-	AS3_STORE_WB(const void *, self->SndJump2, &Player_SndJump2_class);
-	AS3_STORE_WB(const void *, self->SndJump3, &Player_SndJump3_class);
-	AS3_STORE_WB(const void *, self->SndTumble, &Player_SndTumble_class);
+	AS3_STORE_FIELD(const void *, self, self->SndJump1, &Player_SndJump1_class);
+	AS3_STORE_FIELD(const void *, self, self->SndWall, &Player_SndWall_class);
+	AS3_STORE_FIELD(const void *, self, self->SndFoot1, &Player_SndFoot1_class);
+	AS3_STORE_FIELD(const void *, self, self->SndFoot2, &Player_SndFoot2_class);
+	AS3_STORE_FIELD(const void *, self, self->SndFoot3, &Player_SndFoot3_class);
+	AS3_STORE_FIELD(const void *, self, self->SndFoot4, &Player_SndFoot4_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgPlayer, &Player_ImgPlayer_class);
+	AS3_STORE_FIELD(const void *, self, self->SndFootC1, &Player_SndFootC1_class);
+	AS3_STORE_FIELD(const void *, self, self->SndFootC2, &Player_SndFootC2_class);
+	AS3_STORE_FIELD(const void *, self, self->SndFootC3, &Player_SndFootC3_class);
+	AS3_STORE_FIELD(const void *, self, self->SndFootC4, &Player_SndFootC4_class);
+	AS3_STORE_FIELD(const void *, self, self->SndJump2, &Player_SndJump2_class);
+	AS3_STORE_FIELD(const void *, self, self->SndJump3, &Player_SndJump3_class);
+	AS3_STORE_FIELD(const void *, self, self->SndTumble, &Player_SndTumble_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, self->ImgPlayer, 0, (int32_t)(uint32_t)(((int64_t)80 - 14)), true, false, 0, 0, 0));
 	self->width = 12;
 	self->height = 14;
@@ -82,18 +82,18 @@ void Player_ctor(Player *self)
 	self->maxVelocity->y = 300;
 	self->_my = 0;
 	self->_fc = 0;
-	AS3_STORE_WB(FlxArray *, self->_feet, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->_feet, FlxArray_new());
 	List_push(AS3_NN(As3List *, ((As3List *)self->_feet)), any_classref(self->SndFoot1));
 	List_push(AS3_NN(As3List *, ((As3List *)self->_feet)), any_classref(self->SndFoot2));
 	List_push(AS3_NN(As3List *, ((As3List *)self->_feet)), any_classref(self->SndFoot3));
 	List_push(AS3_NN(As3List *, ((As3List *)self->_feet)), any_classref(self->SndFoot4));
-	AS3_STORE_WB(FlxArray *, self->_feetC, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->_feetC, FlxArray_new());
 	List_push(AS3_NN(As3List *, ((As3List *)self->_feetC)), any_classref(self->SndFootC1));
 	List_push(AS3_NN(As3List *, ((As3List *)self->_feetC)), any_classref(self->SndFootC2));
 	List_push(AS3_NN(As3List *, ((As3List *)self->_feetC)), any_classref(self->SndFootC3));
 	List_push(AS3_NN(As3List *, ((As3List *)self->_feetC)), any_classref(self->SndFootC4));
 	self->_craneFeet = false;
-	AS3_STORE_WB(const char *, self->epitaph, "falling to your death.");
+	AS3_STORE_FIELD(const char *, self, self->epitaph, "falling to your death.");
 }
 
 void Player_stumble(Player *self)
@@ -117,7 +117,7 @@ bool Player_hitWall(Player *self)
 	AS3_SELF(self);
 	self->acceleration->x = (self->velocity->x = 0);
 	FlxG_play(self->SndWall, 1);
-	AS3_STORE_WB(const char *, self->epitaph, "hitting a wall and tumbling to your death.");
+	AS3_STORE_FIELD(const char *, self, self->epitaph, "hitting a wall and tumbling to your death.");
 	return SUPER(FlxSprite_hitWall((FlxSprite *)self));
 	return false;
 }

@@ -53,8 +53,8 @@ void FlxFactory_ctor(FlxFactory *self)
 	TextFormat *_loc3_ = NULL;
 	TextField *_loc4_ = NULL;
 	uint32_t _loc2_ = 0;
-	AS3_STORE_WB(const void *, self->ImgBit, &FlxFactory_ImgBit_class);
-	AS3_STORE_WB(const void *, self->ImgBar, &FlxFactory_ImgBar_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgBit, &FlxFactory_ImgBit_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgBar, &FlxFactory_ImgBar_class);
 	_loc1_ = NULL;
 	_loc3_ = NULL;
 	_loc4_ = NULL;
@@ -68,7 +68,7 @@ void FlxFactory_ctor(FlxFactory *self)
 		_loc3_ = TextFormat_new(NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL));
 		AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc3_)->color, any_num(0));
 		AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc3_)->size, any_num(16));
-		AS3_STORE_WB(const char *, AS3_NN(TextFormat *, _loc3_)->align, "center");
+		AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc3_), AS3_NN(TextFormat *, _loc3_)->align, "center");
 		AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc3_)->bold, any_bool(true));
 		_loc4_ = TextField_new();
 		V_DisplayObject_set_width(_loc4_, (V_DisplayObject_get_width(_loc1_) - 16));
@@ -83,15 +83,15 @@ void FlxFactory_ctor(FlxFactory *self)
 		V_EventDispatcher_addEventListener(_loc1_, MouseEvent_CLICK, any_fn(self, (void *)FlxFactory_goToMyURL), false, 0, false);
 		return;
 	}
-	AS3_STORE_WB(Sprite *, self->Buffer, Sprite_new());
+	AS3_STORE_FIELD(Sprite *, self, self->Buffer, Sprite_new());
 	AS3_NN(Sprite *, self->Buffer)->scaleX = 2;
 	AS3_NN(Sprite *, self->Buffer)->scaleY = 2;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->Buffer);
-	AS3_STORE_WB(Bitmap *, self->bmpBar, ((Bitmap *)any_to_obj(as3_newv(self->ImgBar, 0, NULL))));
+	AS3_STORE_FIELD(Bitmap *, self, self->bmpBar, ((Bitmap *)any_to_obj(as3_newv(self->ImgBar, 0, NULL))));
 	AS3_NN(Bitmap *, self->bmpBar)->x = ((Number)((((Number)(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageWidth) / (AS3_NN(Sprite *, self->Buffer)->scaleX)) - V_DisplayObject_get_width(self->bmpBar))) / 2);
 	AS3_NN(Bitmap *, self->bmpBar)->y = ((Number)((((Number)(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageHeight) / (AS3_NN(Sprite *, self->Buffer)->scaleY)) - V_DisplayObject_get_height(self->bmpBar))) / 2);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->Buffer, (DisplayObject *)self->bmpBar);
-	AS3_STORE_WB(As3List *, self->bits, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->bits, List_new());
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)9) {
 		_loc1_ = ((Bitmap *)any_to_obj(as3_newv(self->ImgBit, 0, NULL)));

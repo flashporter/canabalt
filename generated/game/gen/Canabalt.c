@@ -47,7 +47,7 @@ Canabalt *Canabalt_new(void)
 	self->_quakeIntensity = NAN;
 	self->_elapsed = NAN;
 	self->_consoleY = NAN;
-	AS3_STORE_WB(const char *, self->junk, "FlxGame_junk");
+	AS3_STORE_FIELD(const char *, self, self->junk, "FlxGame_junk");
 	AS3_STORE_WB_ANY(self->_flashComplete, ANY_NULL);
 	self->_quakeTimer = NAN;
 	self->MAX_ELAPSED = 0.0333;
@@ -64,7 +64,7 @@ Canabalt *Canabalt_new(void)
 
 void Canabalt_ctor(Canabalt *self)
 {
-	AS3_STORE_WB(const void *, self->ImgFrame, &Canabalt_ImgFrame_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgFrame, &Canabalt_ImgFrame_class);
 	SUPER(FlxGame_ctor((FlxGame *)self, 480, 160, &MenuState_class, 2, (Number)(4281677117u), true, (Number)(4294967295u), NULL, self->ImgFrame, 4, 4));
 	FlxGame_help((FlxGame *)self, "Jump", "Jump", "Nope", "Nope");
 	FlxGame_setupSupportPanel((FlxGame *)self, "adam@lastchancemedia.com", 0.99, "Canabalt", "http://adamatomic.com/canabalt", "Thanks for playing Canabalt!");

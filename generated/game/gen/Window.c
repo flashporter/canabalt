@@ -42,12 +42,12 @@ Window *Window_new(int32_t param1, int32_t param2, uint32_t param3, FlxLayer *pa
 
 void Window_ctor(Window *self, int32_t param1, int32_t param2, uint32_t param3, FlxLayer *param4, Player *param5, FlxArray *param6)
 {
-	AS3_STORE_WB(const void *, self->SndWindow1, &Window_SndWindow1_class);
-	AS3_STORE_WB(const void *, self->SndWindow2, &Window_SndWindow2_class);
+	AS3_STORE_FIELD(const void *, self, self->SndWindow1, &Window_SndWindow1_class);
+	AS3_STORE_FIELD(const void *, self, self->SndWindow2, &Window_SndWindow2_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, NULL, param1, (int32_t)(uint32_t)(((int64_t)param2 - param3)), false, false, Window_w, param3, 4294967295u));
 	self->width = 32;
-	AS3_STORE_WB(Player *, self->_player, param5);
-	AS3_STORE_WB(FlxEmitter *, self->_shards, AS3_AS((void *)FlxLayer_add((FlxLayer *)param4, (FlxCore *)FlxEmitter_new(self->x, self->y, self->width, self->height, param6, (-3), 0, 0, 0, 0, (-720), 720, 500, 0, NULL, 0, false, param4)), FlxEmitter));
+	AS3_STORE_FIELD(Player *, self, self->_player, param5);
+	AS3_STORE_FIELD(FlxEmitter *, self, self->_shards, AS3_AS((void *)FlxLayer_add((FlxLayer *)param4, (FlxCore *)FlxEmitter_new(self->x, self->y, self->width, self->height, param6, (-3), 0, 0, 0, 0, (-720), 720, 500, 0, NULL, 0, false, param4)), FlxEmitter));
 }
 
 void Window_update(Window *self)

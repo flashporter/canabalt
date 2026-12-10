@@ -47,7 +47,7 @@ Preloader *Preloader_new(void)
 
 void Preloader_ctor(Preloader *self)
 {
-	AS3_STORE_WB(const char *, self->className, "Canabalt");
+	AS3_STORE_FIELD(const char *, self, self->className, "Canabalt");
 	SUPER(FlxFactory_ctor((FlxFactory *)self));
 }
 

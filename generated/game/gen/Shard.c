@@ -44,10 +44,10 @@ void Shard_ctor(Shard *self)
 	int32_t _t2;
 	uint32_t _t3;
 	uint32_t _t4;
-	AS3_STORE_WB(const void *, self->SndGlass1, &Shard_SndGlass1_class);
-	AS3_STORE_WB(const void *, self->SndGlass2, &Shard_SndGlass2_class);
+	AS3_STORE_FIELD(const void *, self, self->SndGlass1, &Shard_SndGlass1_class);
+	AS3_STORE_FIELD(const void *, self, self->SndGlass2, &Shard_SndGlass2_class);
 	_t1 = (-100), _t2 = (-100), _t3 = AS3_UINT(((Math_random() * 4) + 1)), _t4 = AS3_UINT(((Math_random() * 4) + 1)), SUPER(FlxSprite_ctor((FlxSprite *)self, NULL, _t1, _t2, false, false, _t3, _t4, 4294967295u));
-	AS3_STORE_WB(FlxArray *, self->_s, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->_s, FlxArray_new());
 	List_push(AS3_NN(As3List *, ((As3List *)self->_s)), any_classref(self->SndGlass1));
 	List_push(AS3_NN(As3List *, ((As3List *)self->_s)), any_classref(self->SndGlass2));
 }

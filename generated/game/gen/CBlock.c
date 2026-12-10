@@ -42,10 +42,10 @@ void CBlock_ctor(CBlock *self, int32_t param1, int32_t param2, uint32_t param3, 
 	self->active = true;
 	self->visible = true;
 	self->dead = false;
-	AS3_STORE_WB(Point *, self->scrollFactor, Point_alloc(1, 1));
-	AS3_STORE_WB(BitmapData *, self->_pixels, FlxG_addBitmap(param5, false));
-	AS3_STORE_WB(FlxArray *, self->_rects, FlxArray_new());
-	AS3_STORE_WB(Point *, self->_p, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->scrollFactor, Point_alloc(1, 1));
+	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, FlxG_addBitmap(param5, false));
+	AS3_STORE_FIELD(FlxArray *, self, self->_rects, FlxArray_new());
+	AS3_STORE_FIELD(Point *, self, self->_p, Point_alloc(0, 0));
 	self->_tileSize = AS3_UINT(self->_pixels->height);
 	_loc6_ = AS3_UINT(ceil(((Number)self->width / self->_tileSize)));
 	_loc7_ = AS3_UINT(ceil(((Number)self->height / self->_tileSize)));

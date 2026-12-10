@@ -43,19 +43,19 @@ void Dove_ctor(Dove *self, int32_t param1, int32_t param2, Player *param3, int32
 {
 	uint32_t _loc5_ = 0;
 	int32_t _t1;
-	AS3_STORE_WB(const void *, self->SndFlap1, &Dove_SndFlap1_class);
-	AS3_STORE_WB(const void *, self->SndFlap2, &Dove_SndFlap2_class);
-	AS3_STORE_WB(const void *, self->SndFlap3, &Dove_SndFlap3_class);
-	AS3_STORE_WB(const void *, self->ImgDove, &Dove_ImgDove_class);
+	AS3_STORE_FIELD(const void *, self, self->SndFlap1, &Dove_SndFlap1_class);
+	AS3_STORE_FIELD(const void *, self, self->SndFlap2, &Dove_SndFlap2_class);
+	AS3_STORE_FIELD(const void *, self, self->SndFlap3, &Dove_SndFlap3_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgDove, &Dove_ImgDove_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, self->ImgDove, param1, param2, true, true, 0, 0, 0));
-	AS3_STORE_WB(Player *, self->_player, param3);
+	AS3_STORE_FIELD(Player *, self, self->_player, param3);
 	self->_trigger = AS3_INT((_t1 = param4, (_t1 + ((Math_random() * (((int64_t)param1 - param4))) * 0.5))));
 	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(3)), 0, true);
 	_loc5_ = AS3_UINT((Math_random() * 3));
 	FlxSprite_addAnimation((FlxSprite *)self, "fly", LIST(any_num(_loc5_), any_num(as3_mod((((int64_t)_loc5_ + 1)), 3)), any_num(as3_mod((((int64_t)_loc5_ + 2)), 3))), 15, true);
 	FlxSprite_set_facing((FlxSprite *)self, ((Math_random() > 0.5) ? FlxSprite_LEFT : FlxSprite_RIGHT));
 	FlxSprite_play((FlxSprite *)self, "idle", false);
-	AS3_STORE_WB(FlxArray *, self->_flaps, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->_flaps, FlxArray_new());
 	List_push(AS3_NN(As3List *, ((As3List *)self->_flaps)), any_classref(self->SndFlap1));
 	List_push(AS3_NN(As3List *, ((As3List *)self->_flaps)), any_classref(self->SndFlap2));
 	List_push(AS3_NN(As3List *, ((As3List *)self->_flaps)), any_classref(self->SndFlap3));

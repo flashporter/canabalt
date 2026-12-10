@@ -41,7 +41,7 @@ BG *BG_new(const void *param1, int32_t param2, int32_t param3, bool param4)
 void BG_ctor(BG *self, const void *param1, int32_t param2, int32_t param3, bool param4)
 {
 	SUPER(FlxSprite_ctor((FlxSprite *)self, param1, param2, param3, false, false, 0, 0, 0));
-	AS3_STORE_WB(Point *, self->BG___p, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->BG___p, Point_alloc(0, 0));
 	self->BG___r = param4;
 }
 

@@ -59,27 +59,27 @@ void PlayState_ctor(PlayState *self)
 	uint32_t _loc8_ = 0;
 	uint32_t _loc6_ = 0;
 	uint32_t _loc7_ = 0;
-	AS3_STORE_WB(const void *, self->ImgMothership, &PlayState_ImgMothership_class);
-	AS3_STORE_WB(const void *, self->ImgPanelDelicious, &PlayState_ImgPanelDelicious_class);
-	AS3_STORE_WB(const void *, self->Img10, &PlayState_Img10_class);
-	AS3_STORE_WB(const void *, self->ImgSmoke, &PlayState_ImgSmoke_class);
-	AS3_STORE_WB(const void *, self->ImgQ, &PlayState_ImgQ_class);
-	AS3_STORE_WB(const void *, self->ImgPanelTwitter, &PlayState_ImgPanelTwitter_class);
-	AS3_STORE_WB(const void *, self->ImgPanelStumble, &PlayState_ImgPanelStumble_class);
-	AS3_STORE_WB(const void *, self->ImgGameOver, &PlayState_ImgGameOver_class);
-	AS3_STORE_WB(const void *, self->SndCrumble, &PlayState_SndCrumble_class);
-	AS3_STORE_WB(const void *, self->ImgBackground, &PlayState_ImgBackground_class);
-	AS3_STORE_WB(const void *, self->ImgMidground1, &PlayState_ImgMidground1_class);
-	AS3_STORE_WB(const void *, self->ImgMidground2, &PlayState_ImgMidground2_class);
-	AS3_STORE_WB(const void *, self->ImgCursor, &PlayState_ImgCursor_class);
-	AS3_STORE_WB(const void *, self->ImgPanelReddit, &PlayState_ImgPanelReddit_class);
-	AS3_STORE_WB(const void *, self->ImgPanelDigg, &PlayState_ImgPanelDigg_class);
-	AS3_STORE_WB(const void *, self->ImgGirder1, &PlayState_ImgGirder1_class);
-	AS3_STORE_WB(const void *, self->ImgGirder2, &PlayState_ImgGirder2_class);
-	AS3_STORE_WB(const void *, self->Img3, &PlayState_Img3_class);
-	AS3_STORE_WB(const void *, self->Img5, &PlayState_Img5_class);
-	AS3_STORE_WB(const void *, self->ImgPanelSupport, &PlayState_ImgPanelSupport_class);
-	AS3_STORE_WB(const void *, self->Img1, &PlayState_Img1_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgMothership, &PlayState_ImgMothership_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgPanelDelicious, &PlayState_ImgPanelDelicious_class);
+	AS3_STORE_FIELD(const void *, self, self->Img10, &PlayState_Img10_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgSmoke, &PlayState_ImgSmoke_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgQ, &PlayState_ImgQ_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgPanelTwitter, &PlayState_ImgPanelTwitter_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgPanelStumble, &PlayState_ImgPanelStumble_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgGameOver, &PlayState_ImgGameOver_class);
+	AS3_STORE_FIELD(const void *, self, self->SndCrumble, &PlayState_SndCrumble_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgBackground, &PlayState_ImgBackground_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgMidground1, &PlayState_ImgMidground1_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgMidground2, &PlayState_ImgMidground2_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgCursor, &PlayState_ImgCursor_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgPanelReddit, &PlayState_ImgPanelReddit_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgPanelDigg, &PlayState_ImgPanelDigg_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgGirder1, &PlayState_ImgGirder1_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgGirder2, &PlayState_ImgGirder2_class);
+	AS3_STORE_FIELD(const void *, self, self->Img3, &PlayState_Img3_class);
+	AS3_STORE_FIELD(const void *, self, self->Img5, &PlayState_Img5_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgPanelSupport, &PlayState_ImgPanelSupport_class);
+	AS3_STORE_FIELD(const void *, self, self->Img1, &PlayState_Img1_class);
 	_loc1_ = 0;
 	_loc2_ = NULL;
 	_loc3_ = NULL;
@@ -95,7 +95,7 @@ void PlayState_ctor(PlayState *self)
 	(AS3_NN(FlxSprite *, _loc2_)->scrollFactor)->x = 0.01;
 	(AS3_NN(FlxSprite *, _loc2_)->scrollFactor)->y = 0;
 	FlxState_add((FlxState *)self, (FlxCore *)_loc2_);
-	AS3_STORE_WB(FlxArray *, self->_smoke, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->_smoke, FlxArray_new());
 	_loc1_ = 0;
 	while ((int64_t)_loc1_ < (int64_t)5) {
 		_loc4_ = FlxArray_new();
@@ -132,20 +132,20 @@ void PlayState_ctor(PlayState *self)
 	(AS3_NN(BG *, _loc5_)->scrollFactor)->y = 0.2;
 	FlxState_add((FlxState *)self, (FlxCore *)_loc5_);
 	FlxState_add((FlxState *)self, (FlxCore *)Jet_new());
-	AS3_STORE_WB(FlxSprite *, self->_focus, FlxSprite_new(NULL, 0, 0, false, false, 1, 1, 0));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_focus, FlxSprite_new(NULL, 0, 0, false, false, 1, 1, 0));
 	FlxG_follow((FlxCore *)self->_focus, 15);
 	FlxG_followBounds(0, 0, 2147483647, 320);
 	FlxG_followAdjust(1.5, 0);
-	AS3_STORE_WB(Player *, self->_player, Player_new());
+	AS3_STORE_FIELD(Player *, self, self->_player, Player_new());
 	_loc6_ = 50;
 	_loc7_ = 4;
-	AS3_STORE_WB(FlxArray *, self->_shardsA, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->_shardsA, FlxArray_new());
 	_loc1_ = 0;
 	while (_loc1_ < _loc6_) {
 		FlxArray_add((FlxArray *)self->_shardsA, any_obj(Shard_new()));
 		_loc1_++;
 	}
-	AS3_STORE_WB(FlxArray *, self->_shardsB, FlxArray_new());
+	AS3_STORE_FIELD(FlxArray *, self, self->_shardsB, FlxArray_new());
 	_loc1_ = 0;
 	while (_loc1_ < _loc6_) {
 		FlxArray_add((FlxArray *)self->_shardsB, any_obj(Shard_new()));
@@ -154,8 +154,8 @@ void PlayState_ctor(PlayState *self)
 	Sequence_curIndex = 0;
 	Sequence_nextIndex = AS3_UINT((3 + (Math_random() * 3)));
 	Sequence_nextType = 1;
-	AS3_STORE_WB(Sequence *, self->_seqA, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)Sequence_new(self->_player, self->_shardsA, self->_shardsB)), Sequence));
-	AS3_STORE_WB(Sequence *, self->_seqB, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)Sequence_new(self->_player, self->_shardsA, self->_shardsB)), Sequence));
+	AS3_STORE_FIELD(Sequence *, self, self->_seqA, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)Sequence_new(self->_player, self->_shardsA, self->_shardsB)), Sequence));
+	AS3_STORE_FIELD(Sequence *, self, self->_seqB, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)Sequence_new(self->_player, self->_shardsA, self->_shardsB)), Sequence));
 	Sequence_init((Sequence *)self->_seqA, self->_seqB);
 	Sequence_init((Sequence *)self->_seqB, self->_seqA);
 	_loc1_ = 0;
@@ -173,13 +173,13 @@ void PlayState_ctor(PlayState *self)
 	(AS3_NN(BG *, _loc5_)->scrollFactor)->x = 4;
 	(AS3_NN(BG *, _loc5_)->scrollFactor)->y = 1.5;
 	FlxState_add((FlxState *)self, (FlxCore *)_loc5_);
-	AS3_STORE_WB(FlxText *, self->_distText2, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((Number)(((int64_t)FlxG_width - 80)), 1, 80, 50, "", 3487037, NULL, 8, "right", 0)), FlxText));
+	AS3_STORE_FIELD(FlxText *, self, self->_distText2, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((Number)(((int64_t)FlxG_width - 80)), 1, 80, 50, "", 3487037, NULL, 8, "right", 0)), FlxText));
 	(AS3_NN(FlxText *, self->_distText2)->scrollFactor)->x = 0;
 	(AS3_NN(FlxText *, self->_distText2)->scrollFactor)->y = 0;
-	AS3_STORE_WB(FlxText *, self->_distText3, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((Number)(((int64_t)FlxG_width - 79)), 1, 80, 50, "", 3487037, NULL, 8, "right", 0)), FlxText));
+	AS3_STORE_FIELD(FlxText *, self, self->_distText3, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((Number)(((int64_t)FlxG_width - 79)), 1, 80, 50, "", 3487037, NULL, 8, "right", 0)), FlxText));
 	(AS3_NN(FlxText *, self->_distText3)->scrollFactor)->x = 0;
 	(AS3_NN(FlxText *, self->_distText3)->scrollFactor)->y = 0;
-	AS3_STORE_WB(FlxText *, self->_distText, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((Number)(((int64_t)FlxG_width - 80)), 0, 80, 50, "", 16777215, NULL, 8, "right", 0)), FlxText));
+	AS3_STORE_FIELD(FlxText *, self, self->_distText, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)FlxText_new((Number)(((int64_t)FlxG_width - 80)), 0, 80, 50, "", 16777215, NULL, 8, "right", 0)), FlxText));
 	(AS3_NN(FlxText *, self->_distText)->scrollFactor)->x = 0;
 	(AS3_NN(FlxText *, self->_distText)->scrollFactor)->y = 0;
 	FlxG_quake(0.01, 3);
@@ -196,9 +196,9 @@ void PlayState_onDelicious(PlayState *self)
 void PlayState_onTwitter(PlayState *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_epitaph, as3_str_replace(AS3_NN(const char *, self->_epitaph), any_str("your"), any_str("my")));
-	AS3_STORE_WB(const char *, self->_epitaph, as3_str_replace(AS3_NN(const char *, self->_epitaph), any_str("You"), any_str("I")));
-	AS3_STORE_WB(const char *, self->_epitaph, as3_str_replace(AS3_NN(const char *, self->_epitaph), any_str("."), any_str(" in Canabalt. http://bit.ly/qz8HT")));
+	AS3_STORE_FIELD(const char *, self, self->_epitaph, as3_str_replace(AS3_NN(const char *, self->_epitaph), any_str("your"), any_str("my")));
+	AS3_STORE_FIELD(const char *, self, self->_epitaph, as3_str_replace(AS3_NN(const char *, self->_epitaph), any_str("You"), any_str("I")));
+	AS3_STORE_FIELD(const char *, self, self->_epitaph, as3_str_replace(AS3_NN(const char *, self->_epitaph), any_str("."), any_str(" in Canabalt. http://bit.ly/qz8HT")));
 	FlxG_openURL(AS3_CAT("http://twitter.com/home?status=", pkgfn_encodeURIComponent_call(self->_epitaph)));
 }
 
@@ -304,7 +304,7 @@ void PlayState_update(PlayState *self)
 		(AS3_NN(FlxSprite *, _loc4_)->scrollFactor)->y = 0;
 		FlxState_add((FlxState *)self, (FlxCore *)_loc4_);
 		_loc6_ = AS3_INT(((Number)(AS3_NN(Player *, self->_player)->x) / 10));
-		AS3_STORE_WB(const char *, self->_epitaph, AS3_CAT("You ran ", as3_num_str(_loc6_), "m before ", AS3_NN(Player *, self->_player)->epitaph));
+		AS3_STORE_FIELD(const char *, self, self->_epitaph, AS3_CAT("You ran ", as3_num_str(_loc6_), "m before ", AS3_NN(Player *, self->_player)->epitaph));
 		_loc5_ = FlxText_new(0, (Number)(((int64_t)_loc3_ + 50)), FlxG_width, 20, self->_epitaph, 16777215, NULL, 8, "center", 0);
 		(AS3_NN(FlxText *, _loc5_)->scrollFactor)->x = 0;
 		(AS3_NN(FlxText *, _loc5_)->scrollFactor)->y = 0;
@@ -317,7 +317,7 @@ void PlayState_update(PlayState *self)
 		AS3_NN(FlxText *, self->_distText2)->visible = false;
 		AS3_NN(FlxText *, self->_distText3)->visible = false;
 		_loc3_ = (int32_t)(uint32_t)(((int64_t)FlxG_height - 15));
-		AS3_STORE_WB(FlxButton *, self->_support, (_t1 = _loc3_, _t2 = FlxSprite_new(self->ImgPanelSupport, 0, 0, false, false, 0, 0, 0), FlxButton_new(3, _t1, _t2, any_fn(self, (void *)PlayState_onSupport), NULL, NULL, NULL)));
+		AS3_STORE_FIELD(FlxButton *, self, self->_support, (_t1 = _loc3_, _t2 = FlxSprite_new(self->ImgPanelSupport, 0, 0, false, false, 0, 0, 0), FlxButton_new(3, _t1, _t2, any_fn(self, (void *)PlayState_onSupport), NULL, NULL, NULL)));
 		(AS3_NN(FlxButton *, self->_support)->scrollFactor)->x = 0;
 		(AS3_NN(FlxButton *, self->_support)->scrollFactor)->y = 0;
 		FlxState_add((FlxState *)self, (FlxCore *)self->_support);

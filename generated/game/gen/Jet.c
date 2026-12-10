@@ -42,8 +42,8 @@ Jet *Jet_new(void)
 
 void Jet_ctor(Jet *self)
 {
-	AS3_STORE_WB(const void *, self->SndFlyby, &Jet_SndFlyby_class);
-	AS3_STORE_WB(const void *, self->ImgJet, &Jet_ImgJet_class);
+	AS3_STORE_FIELD(const void *, self, self->SndFlyby, &Jet_SndFlyby_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgJet, &Jet_ImgJet_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, self->ImgJet, (-500), 0, false, false, 0, 0, 0));
 	self->scrollFactor->x = 0;
 	self->scrollFactor->y = 0.3;

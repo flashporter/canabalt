@@ -44,11 +44,11 @@ DemoMgr *DemoMgr_new(int32_t param1, Player *param2, FlxArray *param3)
 void DemoMgr_ctor(DemoMgr *self, int32_t param1, Player *param2, FlxArray *param3)
 {
 	uint32_t _loc4_ = 0;
-	AS3_STORE_WB(const void *, self->SndCrumble, &DemoMgr_SndCrumble_class);
+	AS3_STORE_FIELD(const void *, self, self->SndCrumble, &DemoMgr_SndCrumble_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, NULL, param1, 0, false, false, 1, 1, 4294967295u));
 	self->x = param1;
-	AS3_STORE_WB(Player *, self->DemoMgr___p, param2);
-	AS3_STORE_WB(FlxArray *, self->_c, FlxArray_new());
+	AS3_STORE_FIELD(Player *, self, self->DemoMgr___p, param2);
+	AS3_STORE_FIELD(FlxArray *, self, self->_c, FlxArray_new());
 	_loc4_ = 0;
 	while (_loc4_ < AS3_NN(As3List *, ((As3List *)param3))->length) {
 		List_push(AS3_NN(As3List *, ((As3List *)self->_c)), List_get(((As3List *)param3), (int32_t)(_loc4_)));

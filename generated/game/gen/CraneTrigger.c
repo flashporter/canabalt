@@ -34,7 +34,7 @@ void CraneTrigger_ctor(CraneTrigger *self, int32_t param1, int32_t param2, int32
 	self->y = param2;
 	self->width = AS3_UINT(param3);
 	self->height = AS3_UINT(param4);
-	AS3_STORE_WB(Player *, self->_p, param5);
+	AS3_STORE_FIELD(Player *, self, self->_p, param5);
 }
 
 void CraneTrigger_update(CraneTrigger *self)
