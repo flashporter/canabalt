@@ -87,14 +87,14 @@ void FlxFactory_ctor(FlxFactory *self)
 	AS3_NN(Sprite *, self->Buffer)->scaleX = 2;
 	AS3_NN(Sprite *, self->Buffer)->scaleY = 2;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->Buffer);
-	AS3_STORE_FIELD(Bitmap *, self, self->bmpBar, ((Bitmap *)any_to_obj(as3_newv(self->ImgBar, 0, NULL))));
+	AS3_STORE_FIELD(Bitmap *, self, self->bmpBar, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgBar, 0, NULL), &Bitmap_class));
 	AS3_NN(Bitmap *, self->bmpBar)->x = ((Number)((((Number)(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageWidth) / (AS3_NN(Sprite *, self->Buffer)->scaleX)) - V_DisplayObject_get_width(self->bmpBar))) / 2);
 	AS3_NN(Bitmap *, self->bmpBar)->y = ((Number)((((Number)(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageHeight) / (AS3_NN(Sprite *, self->Buffer)->scaleY)) - V_DisplayObject_get_height(self->bmpBar))) / 2);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->Buffer, (DisplayObject *)self->bmpBar);
 	AS3_STORE_FIELD(As3List *, self, self->bits, List_new());
 	_loc2_ = 0;
 	while ((int64_t)_loc2_ < (int64_t)9) {
-		_loc1_ = ((Bitmap *)any_to_obj(as3_newv(self->ImgBit, 0, NULL)));
+		_loc1_ = AS3_ANY_TO(Bitmap *, as3_newv(self->ImgBit, 0, NULL), &Bitmap_class);
 		AS3_NN(Bitmap *, _loc1_)->visible = false;
 		AS3_NN(Bitmap *, _loc1_)->x = ((AS3_NN(Bitmap *, self->bmpBar)->x + 2) + ((Number)_loc2_ * 3));
 		AS3_NN(Bitmap *, _loc1_)->y = (AS3_NN(Bitmap *, self->bmpBar)->y + 2);

@@ -418,7 +418,7 @@ void Sequence_reset(Sequence *self)
 			FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)_loc20_);
 			_loc1_ = 0;
 			while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, ((As3List *)_loc27_))->length)) {
-				FlxLayer_add((FlxLayer *)self->_layer, ((FlxCore *)List_getObj(((As3List *)_loc27_), _loc1_)));
+				FlxLayer_add((FlxLayer *)self->_layer, AS3_ITEM_TO(FlxCore *, List_get(((As3List *)_loc27_), _loc1_), List_getObj(((As3List *)_loc27_), _loc1_), &FlxCore_class));
 				_loc1_++;
 			}
 		}

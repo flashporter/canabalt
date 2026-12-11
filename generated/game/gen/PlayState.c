@@ -160,8 +160,8 @@ void PlayState_ctor(PlayState *self)
 	Sequence_init((Sequence *)self->_seqB, self->_seqA);
 	_loc1_ = 0;
 	while (_loc1_ < _loc6_) {
-		FlxState_add((FlxState *)self, ((FlxCore *)List_getObj(((As3List *)self->_shardsA), (int32_t)(_loc1_))));
-		FlxState_add((FlxState *)self, ((FlxCore *)List_getObj(((As3List *)self->_shardsB), (int32_t)(_loc1_))));
+		FlxState_add((FlxState *)self, AS3_ITEM_TO(FlxCore *, List_get(((As3List *)self->_shardsA), (int32_t)(_loc1_)), List_getObj(((As3List *)self->_shardsA), (int32_t)(_loc1_)), &FlxCore_class));
+		FlxState_add((FlxState *)self, AS3_ITEM_TO(FlxCore *, List_get(((As3List *)self->_shardsB), (int32_t)(_loc1_)), List_getObj(((As3List *)self->_shardsB), (int32_t)(_loc1_)), &FlxCore_class));
 		_loc1_++;
 	}
 	FlxState_add((FlxState *)self, (FlxCore *)self->_player);

@@ -170,7 +170,7 @@ static void PlayState_ImgPanelDelicious__IFlexDisplayObject_set_scaleY(void *sel
 }
 static AccessibilityProperties *PlayState_ImgPanelDelicious__IFlexDisplayObject_get_accessibilityProperties(void *self)
 {
-	return ((AccessibilityProperties *)any_to_obj(((DisplayObject *)self)->accessibilityProperties));
+	return AS3_ANY_TO(AccessibilityProperties *, ((DisplayObject *)self)->accessibilityProperties, &AccessibilityProperties_class);
 }
 static void PlayState_ImgPanelDelicious__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {

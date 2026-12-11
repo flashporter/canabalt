@@ -170,7 +170,7 @@ static void Sequence_ImgCrane5__IFlexDisplayObject_set_scaleY(void *self, Number
 }
 static AccessibilityProperties *Sequence_ImgCrane5__IFlexDisplayObject_get_accessibilityProperties(void *self)
 {
-	return ((AccessibilityProperties *)any_to_obj(((DisplayObject *)self)->accessibilityProperties));
+	return AS3_ANY_TO(AccessibilityProperties *, ((DisplayObject *)self)->accessibilityProperties, &AccessibilityProperties_class);
 }
 static void Sequence_ImgCrane5__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {
