@@ -1,8 +1,8 @@
 as2c report
-classes written: 247
+classes written: 248
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 142
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 147
   Accessibility
   ApplicationDomain
   AsyncErrorEvent
@@ -32,7 +32,6 @@ classes not linked (nothing the document classes reach names them; the Flash com
   EOFError
   ElementFormat
   Endian
-  ErrorEvent
   EvalError
   ExtensionContext
   ExternalInterface
@@ -97,6 +96,12 @@ classes not linked (nothing the document classes reach names them; the Flash com
   StageOrientationEvent
   StageQuality
   StatusEvent
+  SwfCharacter
+  SwfClip
+  SwfLive
+  SwfPlace
+  SwfShape
+  SwfTimeline
   SyntaxError
   System
   SystemIdleMode
@@ -157,5 +162,5 @@ untranslated places (AS2C_TODO): 0
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 50
-  A B C I L R T X Z active alpha api_path apply bitmapData cancel clear close connect content enterFrame exists id3 index init input keyDown kill length m mouseDown mouseMove mouseUp name open play randomFrame render reset roof scroll services stats submitArray unload update visible w width x y
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 51
+  A B C I L LEFT R T X Z active alpha api_path apply bitmapData cancel clear close connect content enterFrame exists id3 index init input keyDown kill length m mouseDown mouseMove mouseUp name open play randomFrame render reset roof scroll services stats submitArray unload update visible w width x y
