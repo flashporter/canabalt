@@ -12,16 +12,25 @@ static const GameVT Dove_SndFlap1_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Dove_SndFlap1_gcRefs[] = {
+	{(uint16_t)offsetof(Dove_SndFlap1, _listeners), 1},
+	{(uint16_t)offsetof(Dove_SndFlap1, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Dove_SndFlap1, _pcm), 0},
+	{(uint16_t)offsetof(Dove_SndFlap1, url), 0},
+	{(uint16_t)offsetof(Dove_SndFlap1, id3), 1},
+};
 const As3Class Dove_SndFlap1_class = {
 	"Dove_SndFlap1", &SoundAsset_class, (void *(*)(void))Dove_SndFlap1_new,
 	.gvt = &Dove_SndFlap1_gvt,
+	.gcRefs = Dove_SndFlap1_gcRefs,
+	.gcRefCount = 5,
 };
 
 Dove_SndFlap1 *Dove_SndFlap1_new(void)
 {
 	if (!Dove_SndFlap1_inited)
 		Dove_SndFlap1_static_init();
-	Dove_SndFlap1 *self = as3_alloc_obj(sizeof *self);
+	Dove_SndFlap1 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Dove_SndFlap1_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

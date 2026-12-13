@@ -43,6 +43,8 @@ static const GameVT PlayState_ImgSmoke_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT PlayState_ImgSmoke_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef PlayState_ImgSmoke_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState_ImgSmoke, _listeners), 1},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, _dispatchTarget), 1},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, name), 0},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, _mask), 0},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, _maskOwner), 0},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, _parent), 0},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, loadedBy), 0},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, blendMode), 0},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, filters), 0},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, scrollRect), 0},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, opaqueBackground), 1},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, accessibilityProperties), 1},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, scale9Grid), 0},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, _cacheBd), 0},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, _cacheM), 0},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, _ct), 0},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, bitmapData), 0},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, pixelSnapping), 0},
+};
 const As3Class PlayState_ImgSmoke_class = {
 	"PlayState_ImgSmoke", &BitmapAsset_class, (void *(*)(void))PlayState_ImgSmoke_new,
 	.gvt = &PlayState_ImgSmoke_gvt,
+	.gcRefs = PlayState_ImgSmoke_gcRefs,
+	.gcRefCount = 18,
 };
 
 PlayState_ImgSmoke *PlayState_ImgSmoke_new(void)
 {
 	if (!PlayState_ImgSmoke_inited)
 		PlayState_ImgSmoke_static_init();
-	PlayState_ImgSmoke *self = as3_alloc_obj(sizeof *self);
+	PlayState_ImgSmoke *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState_ImgSmoke_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

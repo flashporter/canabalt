@@ -43,6 +43,8 @@ static const GameVT Jet_ImgJet_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Jet_ImgJet_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Jet_ImgJet_gcRefs[] = {
+	{(uint16_t)offsetof(Jet_ImgJet, _listeners), 1},
+	{(uint16_t)offsetof(Jet_ImgJet, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Jet_ImgJet, name), 0},
+	{(uint16_t)offsetof(Jet_ImgJet, _mask), 0},
+	{(uint16_t)offsetof(Jet_ImgJet, _maskOwner), 0},
+	{(uint16_t)offsetof(Jet_ImgJet, _parent), 0},
+	{(uint16_t)offsetof(Jet_ImgJet, loadedBy), 0},
+	{(uint16_t)offsetof(Jet_ImgJet, blendMode), 0},
+	{(uint16_t)offsetof(Jet_ImgJet, filters), 0},
+	{(uint16_t)offsetof(Jet_ImgJet, scrollRect), 0},
+	{(uint16_t)offsetof(Jet_ImgJet, opaqueBackground), 1},
+	{(uint16_t)offsetof(Jet_ImgJet, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Jet_ImgJet, scale9Grid), 0},
+	{(uint16_t)offsetof(Jet_ImgJet, _cacheBd), 0},
+	{(uint16_t)offsetof(Jet_ImgJet, _cacheM), 0},
+	{(uint16_t)offsetof(Jet_ImgJet, _ct), 0},
+	{(uint16_t)offsetof(Jet_ImgJet, bitmapData), 0},
+	{(uint16_t)offsetof(Jet_ImgJet, pixelSnapping), 0},
+};
 const As3Class Jet_ImgJet_class = {
 	"Jet_ImgJet", &BitmapAsset_class, (void *(*)(void))Jet_ImgJet_new,
 	.gvt = &Jet_ImgJet_gvt,
+	.gcRefs = Jet_ImgJet_gcRefs,
+	.gcRefCount = 18,
 };
 
 Jet_ImgJet *Jet_ImgJet_new(void)
 {
 	if (!Jet_ImgJet_inited)
 		Jet_ImgJet_static_init();
-	Jet_ImgJet *self = as3_alloc_obj(sizeof *self);
+	Jet_ImgJet *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Jet_ImgJet_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

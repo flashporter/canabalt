@@ -14,14 +14,36 @@ static const GameVT DemoMgr_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxSprite_hitCeiling,
 	.FlxCore_hitWall = (void *)FlxSprite_hitWall,
 };
+static const As3GcRef DemoMgr_gcRefs[] = {
+	{(uint16_t)offsetof(DemoMgr, scrollFactor), 0},
+	{(uint16_t)offsetof(DemoMgr, acceleration), 0},
+	{(uint16_t)offsetof(DemoMgr, _animations), 0},
+	{(uint16_t)offsetof(DemoMgr, offset), 0},
+	{(uint16_t)offsetof(DemoMgr, _callback), 1},
+	{(uint16_t)offsetof(DemoMgr, _curAnim), 0},
+	{(uint16_t)offsetof(DemoMgr, drag), 0},
+	{(uint16_t)offsetof(DemoMgr, _pZero), 0},
+	{(uint16_t)offsetof(DemoMgr, pixels), 0},
+	{(uint16_t)offsetof(DemoMgr, scale), 0},
+	{(uint16_t)offsetof(DemoMgr, _pixels), 0},
+	{(uint16_t)offsetof(DemoMgr, velocity), 0},
+	{(uint16_t)offsetof(DemoMgr, maxVelocity), 0},
+	{(uint16_t)offsetof(DemoMgr, _p), 0},
+	{(uint16_t)offsetof(DemoMgr, _r), 0},
+	{(uint16_t)offsetof(DemoMgr, DemoMgr___p), 0},
+	{(uint16_t)offsetof(DemoMgr, _c), 0},
+	{(uint16_t)offsetof(DemoMgr, SndCrumble), 0},
+};
 const As3Class DemoMgr_class = {
 	"DemoMgr", &FlxSprite_class, NULL,
 	.gvt = &DemoMgr_gvt,
+	.gcRefs = DemoMgr_gcRefs,
+	.gcRefCount = 18,
 };
 
 DemoMgr *DemoMgr_new(int32_t param1, Player *param2, FlxArray *param3)
 {
-	DemoMgr *self = as3_alloc_obj(sizeof *self);
+	DemoMgr *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DemoMgr_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

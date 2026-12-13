@@ -43,6 +43,8 @@ static const GameVT Sequence_ImgRoof6_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Sequence_ImgRoof6_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Sequence_ImgRoof6_gcRefs[] = {
+	{(uint16_t)offsetof(Sequence_ImgRoof6, _listeners), 1},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, name), 0},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, _mask), 0},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, _maskOwner), 0},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, _parent), 0},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, loadedBy), 0},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, blendMode), 0},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, filters), 0},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, scrollRect), 0},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, opaqueBackground), 1},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, scale9Grid), 0},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, _cacheBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, _cacheM), 0},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, _ct), 0},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, bitmapData), 0},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, pixelSnapping), 0},
+};
 const As3Class Sequence_ImgRoof6_class = {
 	"Sequence_ImgRoof6", &BitmapAsset_class, (void *(*)(void))Sequence_ImgRoof6_new,
 	.gvt = &Sequence_ImgRoof6_gvt,
+	.gcRefs = Sequence_ImgRoof6_gcRefs,
+	.gcRefCount = 18,
 };
 
 Sequence_ImgRoof6 *Sequence_ImgRoof6_new(void)
 {
 	if (!Sequence_ImgRoof6_inited)
 		Sequence_ImgRoof6_static_init();
-	Sequence_ImgRoof6 *self = as3_alloc_obj(sizeof *self);
+	Sequence_ImgRoof6 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sequence_ImgRoof6_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

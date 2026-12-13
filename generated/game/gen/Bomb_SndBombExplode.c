@@ -12,16 +12,25 @@ static const GameVT Bomb_SndBombExplode_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Bomb_SndBombExplode_gcRefs[] = {
+	{(uint16_t)offsetof(Bomb_SndBombExplode, _listeners), 1},
+	{(uint16_t)offsetof(Bomb_SndBombExplode, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Bomb_SndBombExplode, _pcm), 0},
+	{(uint16_t)offsetof(Bomb_SndBombExplode, url), 0},
+	{(uint16_t)offsetof(Bomb_SndBombExplode, id3), 1},
+};
 const As3Class Bomb_SndBombExplode_class = {
 	"Bomb_SndBombExplode", &SoundAsset_class, (void *(*)(void))Bomb_SndBombExplode_new,
 	.gvt = &Bomb_SndBombExplode_gvt,
+	.gcRefs = Bomb_SndBombExplode_gcRefs,
+	.gcRefCount = 5,
 };
 
 Bomb_SndBombExplode *Bomb_SndBombExplode_new(void)
 {
 	if (!Bomb_SndBombExplode_inited)
 		Bomb_SndBombExplode_static_init();
-	Bomb_SndBombExplode *self = as3_alloc_obj(sizeof *self);
+	Bomb_SndBombExplode *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Bomb_SndBombExplode_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

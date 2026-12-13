@@ -12,16 +12,25 @@ static const GameVT Player_SndFootC4_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Player_SndFootC4_gcRefs[] = {
+	{(uint16_t)offsetof(Player_SndFootC4, _listeners), 1},
+	{(uint16_t)offsetof(Player_SndFootC4, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Player_SndFootC4, _pcm), 0},
+	{(uint16_t)offsetof(Player_SndFootC4, url), 0},
+	{(uint16_t)offsetof(Player_SndFootC4, id3), 1},
+};
 const As3Class Player_SndFootC4_class = {
 	"Player_SndFootC4", &SoundAsset_class, (void *(*)(void))Player_SndFootC4_new,
 	.gvt = &Player_SndFootC4_gvt,
+	.gcRefs = Player_SndFootC4_gcRefs,
+	.gcRefCount = 5,
 };
 
 Player_SndFootC4 *Player_SndFootC4_new(void)
 {
 	if (!Player_SndFootC4_inited)
 		Player_SndFootC4_static_init();
-	Player_SndFootC4 *self = as3_alloc_obj(sizeof *self);
+	Player_SndFootC4 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Player_SndFootC4_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

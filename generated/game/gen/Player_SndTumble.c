@@ -12,16 +12,25 @@ static const GameVT Player_SndTumble_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Player_SndTumble_gcRefs[] = {
+	{(uint16_t)offsetof(Player_SndTumble, _listeners), 1},
+	{(uint16_t)offsetof(Player_SndTumble, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Player_SndTumble, _pcm), 0},
+	{(uint16_t)offsetof(Player_SndTumble, url), 0},
+	{(uint16_t)offsetof(Player_SndTumble, id3), 1},
+};
 const As3Class Player_SndTumble_class = {
 	"Player_SndTumble", &SoundAsset_class, (void *(*)(void))Player_SndTumble_new,
 	.gvt = &Player_SndTumble_gvt,
+	.gcRefs = Player_SndTumble_gcRefs,
+	.gcRefCount = 5,
 };
 
 Player_SndTumble *Player_SndTumble_new(void)
 {
 	if (!Player_SndTumble_inited)
 		Player_SndTumble_static_init();
-	Player_SndTumble *self = as3_alloc_obj(sizeof *self);
+	Player_SndTumble *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Player_SndTumble_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

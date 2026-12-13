@@ -12,16 +12,25 @@ static const GameVT Shard_SndGlass2_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Shard_SndGlass2_gcRefs[] = {
+	{(uint16_t)offsetof(Shard_SndGlass2, _listeners), 1},
+	{(uint16_t)offsetof(Shard_SndGlass2, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Shard_SndGlass2, _pcm), 0},
+	{(uint16_t)offsetof(Shard_SndGlass2, url), 0},
+	{(uint16_t)offsetof(Shard_SndGlass2, id3), 1},
+};
 const As3Class Shard_SndGlass2_class = {
 	"Shard_SndGlass2", &SoundAsset_class, (void *(*)(void))Shard_SndGlass2_new,
 	.gvt = &Shard_SndGlass2_gvt,
+	.gcRefs = Shard_SndGlass2_gcRefs,
+	.gcRefCount = 5,
 };
 
 Shard_SndGlass2 *Shard_SndGlass2_new(void)
 {
 	if (!Shard_SndGlass2_inited)
 		Shard_SndGlass2_static_init();
-	Shard_SndGlass2 *self = as3_alloc_obj(sizeof *self);
+	Shard_SndGlass2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Shard_SndGlass2_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

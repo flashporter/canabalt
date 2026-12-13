@@ -12,16 +12,25 @@ static const GameVT Window_SndWindow2_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Window_SndWindow2_gcRefs[] = {
+	{(uint16_t)offsetof(Window_SndWindow2, _listeners), 1},
+	{(uint16_t)offsetof(Window_SndWindow2, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Window_SndWindow2, _pcm), 0},
+	{(uint16_t)offsetof(Window_SndWindow2, url), 0},
+	{(uint16_t)offsetof(Window_SndWindow2, id3), 1},
+};
 const As3Class Window_SndWindow2_class = {
 	"Window_SndWindow2", &SoundAsset_class, (void *(*)(void))Window_SndWindow2_new,
 	.gvt = &Window_SndWindow2_gvt,
+	.gcRefs = Window_SndWindow2_gcRefs,
+	.gcRefCount = 5,
 };
 
 Window_SndWindow2 *Window_SndWindow2_new(void)
 {
 	if (!Window_SndWindow2_inited)
 		Window_SndWindow2_static_init();
-	Window_SndWindow2 *self = as3_alloc_obj(sizeof *self);
+	Window_SndWindow2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Window_SndWindow2_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

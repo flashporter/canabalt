@@ -11,14 +11,34 @@ static const GameVT BG_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxSprite_hitCeiling,
 	.FlxCore_hitWall = (void *)FlxSprite_hitWall,
 };
+static const As3GcRef BG_gcRefs[] = {
+	{(uint16_t)offsetof(BG, scrollFactor), 0},
+	{(uint16_t)offsetof(BG, acceleration), 0},
+	{(uint16_t)offsetof(BG, _animations), 0},
+	{(uint16_t)offsetof(BG, offset), 0},
+	{(uint16_t)offsetof(BG, _callback), 1},
+	{(uint16_t)offsetof(BG, _curAnim), 0},
+	{(uint16_t)offsetof(BG, drag), 0},
+	{(uint16_t)offsetof(BG, _pZero), 0},
+	{(uint16_t)offsetof(BG, pixels), 0},
+	{(uint16_t)offsetof(BG, scale), 0},
+	{(uint16_t)offsetof(BG, _pixels), 0},
+	{(uint16_t)offsetof(BG, velocity), 0},
+	{(uint16_t)offsetof(BG, maxVelocity), 0},
+	{(uint16_t)offsetof(BG, _p), 0},
+	{(uint16_t)offsetof(BG, _r), 0},
+	{(uint16_t)offsetof(BG, BG___p), 0},
+};
 const As3Class BG_class = {
 	"BG", &FlxSprite_class, NULL,
 	.gvt = &BG_gvt,
+	.gcRefs = BG_gcRefs,
+	.gcRefCount = 16,
 };
 
 BG *BG_new(const void *param1, int32_t param2, int32_t param3, bool param4)
 {
-	BG *self = as3_alloc_obj(sizeof *self);
+	BG *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BG_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

@@ -20,14 +20,36 @@ static const GameVT Walker_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxSprite_hitCeiling,
 	.FlxCore_hitWall = (void *)FlxSprite_hitWall,
 };
+static const As3GcRef Walker_gcRefs[] = {
+	{(uint16_t)offsetof(Walker, scrollFactor), 0},
+	{(uint16_t)offsetof(Walker, acceleration), 0},
+	{(uint16_t)offsetof(Walker, _animations), 0},
+	{(uint16_t)offsetof(Walker, offset), 0},
+	{(uint16_t)offsetof(Walker, _callback), 1},
+	{(uint16_t)offsetof(Walker, _curAnim), 0},
+	{(uint16_t)offsetof(Walker, drag), 0},
+	{(uint16_t)offsetof(Walker, _pZero), 0},
+	{(uint16_t)offsetof(Walker, pixels), 0},
+	{(uint16_t)offsetof(Walker, scale), 0},
+	{(uint16_t)offsetof(Walker, _pixels), 0},
+	{(uint16_t)offsetof(Walker, velocity), 0},
+	{(uint16_t)offsetof(Walker, maxVelocity), 0},
+	{(uint16_t)offsetof(Walker, _p), 0},
+	{(uint16_t)offsetof(Walker, _r), 0},
+	{(uint16_t)offsetof(Walker, _smoke), 0},
+	{(uint16_t)offsetof(Walker, Walker___p), 0},
+	{(uint16_t)offsetof(Walker, ImgWalker), 0},
+};
 const As3Class Walker_class = {
 	"Walker", &FlxSprite_class, NULL,
 	.gvt = &Walker_gvt,
+	.gcRefs = Walker_gcRefs,
+	.gcRefCount = 18,
 };
 
 Walker *Walker_new(FlxArray *param1)
 {
-	Walker *self = as3_alloc_obj(sizeof *self);
+	Walker *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Walker_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

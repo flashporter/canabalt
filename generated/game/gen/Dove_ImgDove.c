@@ -43,6 +43,8 @@ static const GameVT Dove_ImgDove_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Dove_ImgDove_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Dove_ImgDove_gcRefs[] = {
+	{(uint16_t)offsetof(Dove_ImgDove, _listeners), 1},
+	{(uint16_t)offsetof(Dove_ImgDove, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Dove_ImgDove, name), 0},
+	{(uint16_t)offsetof(Dove_ImgDove, _mask), 0},
+	{(uint16_t)offsetof(Dove_ImgDove, _maskOwner), 0},
+	{(uint16_t)offsetof(Dove_ImgDove, _parent), 0},
+	{(uint16_t)offsetof(Dove_ImgDove, loadedBy), 0},
+	{(uint16_t)offsetof(Dove_ImgDove, blendMode), 0},
+	{(uint16_t)offsetof(Dove_ImgDove, filters), 0},
+	{(uint16_t)offsetof(Dove_ImgDove, scrollRect), 0},
+	{(uint16_t)offsetof(Dove_ImgDove, opaqueBackground), 1},
+	{(uint16_t)offsetof(Dove_ImgDove, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Dove_ImgDove, scale9Grid), 0},
+	{(uint16_t)offsetof(Dove_ImgDove, _cacheBd), 0},
+	{(uint16_t)offsetof(Dove_ImgDove, _cacheM), 0},
+	{(uint16_t)offsetof(Dove_ImgDove, _ct), 0},
+	{(uint16_t)offsetof(Dove_ImgDove, bitmapData), 0},
+	{(uint16_t)offsetof(Dove_ImgDove, pixelSnapping), 0},
+};
 const As3Class Dove_ImgDove_class = {
 	"Dove_ImgDove", &BitmapAsset_class, (void *(*)(void))Dove_ImgDove_new,
 	.gvt = &Dove_ImgDove_gvt,
+	.gcRefs = Dove_ImgDove_gcRefs,
+	.gcRefCount = 18,
 };
 
 Dove_ImgDove *Dove_ImgDove_new(void)
 {
 	if (!Dove_ImgDove_inited)
 		Dove_ImgDove_static_init();
-	Dove_ImgDove *self = as3_alloc_obj(sizeof *self);
+	Dove_ImgDove *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Dove_ImgDove_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

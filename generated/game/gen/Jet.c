@@ -11,14 +11,35 @@ static const GameVT Jet_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxSprite_hitCeiling,
 	.FlxCore_hitWall = (void *)FlxSprite_hitWall,
 };
+static const As3GcRef Jet_gcRefs[] = {
+	{(uint16_t)offsetof(Jet, scrollFactor), 0},
+	{(uint16_t)offsetof(Jet, acceleration), 0},
+	{(uint16_t)offsetof(Jet, _animations), 0},
+	{(uint16_t)offsetof(Jet, offset), 0},
+	{(uint16_t)offsetof(Jet, _callback), 1},
+	{(uint16_t)offsetof(Jet, _curAnim), 0},
+	{(uint16_t)offsetof(Jet, drag), 0},
+	{(uint16_t)offsetof(Jet, _pZero), 0},
+	{(uint16_t)offsetof(Jet, pixels), 0},
+	{(uint16_t)offsetof(Jet, scale), 0},
+	{(uint16_t)offsetof(Jet, _pixels), 0},
+	{(uint16_t)offsetof(Jet, velocity), 0},
+	{(uint16_t)offsetof(Jet, maxVelocity), 0},
+	{(uint16_t)offsetof(Jet, _p), 0},
+	{(uint16_t)offsetof(Jet, _r), 0},
+	{(uint16_t)offsetof(Jet, SndFlyby), 0},
+	{(uint16_t)offsetof(Jet, ImgJet), 0},
+};
 const As3Class Jet_class = {
 	"Jet", &FlxSprite_class, (void *(*)(void))Jet_new,
 	.gvt = &Jet_gvt,
+	.gcRefs = Jet_gcRefs,
+	.gcRefCount = 17,
 };
 
 Jet *Jet_new(void)
 {
-	Jet *self = as3_alloc_obj(sizeof *self);
+	Jet *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Jet_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

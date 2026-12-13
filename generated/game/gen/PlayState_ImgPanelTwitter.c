@@ -43,6 +43,8 @@ static const GameVT PlayState_ImgPanelTwitter_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT PlayState_ImgPanelTwitter_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef PlayState_ImgPanelTwitter_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, _listeners), 1},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, _dispatchTarget), 1},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, name), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, _mask), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, _maskOwner), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, _parent), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, loadedBy), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, blendMode), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, filters), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, scrollRect), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, opaqueBackground), 1},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, accessibilityProperties), 1},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, scale9Grid), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, _cacheBd), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, _cacheM), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, _ct), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, bitmapData), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, pixelSnapping), 0},
+};
 const As3Class PlayState_ImgPanelTwitter_class = {
 	"PlayState_ImgPanelTwitter", &BitmapAsset_class, (void *(*)(void))PlayState_ImgPanelTwitter_new,
 	.gvt = &PlayState_ImgPanelTwitter_gvt,
+	.gcRefs = PlayState_ImgPanelTwitter_gcRefs,
+	.gcRefCount = 18,
 };
 
 PlayState_ImgPanelTwitter *PlayState_ImgPanelTwitter_new(void)
 {
 	if (!PlayState_ImgPanelTwitter_inited)
 		PlayState_ImgPanelTwitter_static_init();
-	PlayState_ImgPanelTwitter *self = as3_alloc_obj(sizeof *self);
+	PlayState_ImgPanelTwitter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState_ImgPanelTwitter_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

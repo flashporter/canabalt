@@ -43,6 +43,8 @@ static const GameVT Sequence_ImgAntenna3_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Sequence_ImgAntenna3_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Sequence_ImgAntenna3_gcRefs[] = {
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, _listeners), 1},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, name), 0},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, _mask), 0},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, _maskOwner), 0},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, _parent), 0},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, loadedBy), 0},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, blendMode), 0},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, filters), 0},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, scrollRect), 0},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, opaqueBackground), 1},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, scale9Grid), 0},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, _cacheBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, _cacheM), 0},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, _ct), 0},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, bitmapData), 0},
+	{(uint16_t)offsetof(Sequence_ImgAntenna3, pixelSnapping), 0},
+};
 const As3Class Sequence_ImgAntenna3_class = {
 	"Sequence_ImgAntenna3", &BitmapAsset_class, (void *(*)(void))Sequence_ImgAntenna3_new,
 	.gvt = &Sequence_ImgAntenna3_gvt,
+	.gcRefs = Sequence_ImgAntenna3_gcRefs,
+	.gcRefCount = 18,
 };
 
 Sequence_ImgAntenna3 *Sequence_ImgAntenna3_new(void)
 {
 	if (!Sequence_ImgAntenna3_inited)
 		Sequence_ImgAntenna3_static_init();
-	Sequence_ImgAntenna3 *self = as3_alloc_obj(sizeof *self);
+	Sequence_ImgAntenna3 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sequence_ImgAntenna3_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

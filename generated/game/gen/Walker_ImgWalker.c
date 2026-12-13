@@ -43,6 +43,8 @@ static const GameVT Walker_ImgWalker_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Walker_ImgWalker_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Walker_ImgWalker_gcRefs[] = {
+	{(uint16_t)offsetof(Walker_ImgWalker, _listeners), 1},
+	{(uint16_t)offsetof(Walker_ImgWalker, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Walker_ImgWalker, name), 0},
+	{(uint16_t)offsetof(Walker_ImgWalker, _mask), 0},
+	{(uint16_t)offsetof(Walker_ImgWalker, _maskOwner), 0},
+	{(uint16_t)offsetof(Walker_ImgWalker, _parent), 0},
+	{(uint16_t)offsetof(Walker_ImgWalker, loadedBy), 0},
+	{(uint16_t)offsetof(Walker_ImgWalker, blendMode), 0},
+	{(uint16_t)offsetof(Walker_ImgWalker, filters), 0},
+	{(uint16_t)offsetof(Walker_ImgWalker, scrollRect), 0},
+	{(uint16_t)offsetof(Walker_ImgWalker, opaqueBackground), 1},
+	{(uint16_t)offsetof(Walker_ImgWalker, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Walker_ImgWalker, scale9Grid), 0},
+	{(uint16_t)offsetof(Walker_ImgWalker, _cacheBd), 0},
+	{(uint16_t)offsetof(Walker_ImgWalker, _cacheM), 0},
+	{(uint16_t)offsetof(Walker_ImgWalker, _ct), 0},
+	{(uint16_t)offsetof(Walker_ImgWalker, bitmapData), 0},
+	{(uint16_t)offsetof(Walker_ImgWalker, pixelSnapping), 0},
+};
 const As3Class Walker_ImgWalker_class = {
 	"Walker_ImgWalker", &BitmapAsset_class, (void *(*)(void))Walker_ImgWalker_new,
 	.gvt = &Walker_ImgWalker_gvt,
+	.gcRefs = Walker_ImgWalker_gcRefs,
+	.gcRefCount = 18,
 };
 
 Walker_ImgWalker *Walker_ImgWalker_new(void)
 {
 	if (!Walker_ImgWalker_inited)
 		Walker_ImgWalker_static_init();
-	Walker_ImgWalker *self = as3_alloc_obj(sizeof *self);
+	Walker_ImgWalker *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Walker_ImgWalker_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

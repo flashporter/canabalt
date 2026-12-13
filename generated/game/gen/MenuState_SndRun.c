@@ -12,16 +12,25 @@ static const GameVT MenuState_SndRun_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef MenuState_SndRun_gcRefs[] = {
+	{(uint16_t)offsetof(MenuState_SndRun, _listeners), 1},
+	{(uint16_t)offsetof(MenuState_SndRun, _dispatchTarget), 1},
+	{(uint16_t)offsetof(MenuState_SndRun, _pcm), 0},
+	{(uint16_t)offsetof(MenuState_SndRun, url), 0},
+	{(uint16_t)offsetof(MenuState_SndRun, id3), 1},
+};
 const As3Class MenuState_SndRun_class = {
 	"MenuState_SndRun", &SoundAsset_class, (void *(*)(void))MenuState_SndRun_new,
 	.gvt = &MenuState_SndRun_gvt,
+	.gcRefs = MenuState_SndRun_gcRefs,
+	.gcRefCount = 5,
 };
 
 MenuState_SndRun *MenuState_SndRun_new(void)
 {
 	if (!MenuState_SndRun_inited)
 		MenuState_SndRun_static_init();
-	MenuState_SndRun *self = as3_alloc_obj(sizeof *self);
+	MenuState_SndRun *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MenuState_SndRun_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

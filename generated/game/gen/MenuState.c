@@ -15,6 +15,8 @@ static const GameVT MenuState_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -27,16 +29,54 @@ static const GameVT MenuState_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef MenuState_gcRefs[] = {
+	{(uint16_t)offsetof(MenuState, _listeners), 1},
+	{(uint16_t)offsetof(MenuState, _dispatchTarget), 1},
+	{(uint16_t)offsetof(MenuState, name), 0},
+	{(uint16_t)offsetof(MenuState, _mask), 0},
+	{(uint16_t)offsetof(MenuState, _maskOwner), 0},
+	{(uint16_t)offsetof(MenuState, _parent), 0},
+	{(uint16_t)offsetof(MenuState, loadedBy), 0},
+	{(uint16_t)offsetof(MenuState, blendMode), 0},
+	{(uint16_t)offsetof(MenuState, filters), 0},
+	{(uint16_t)offsetof(MenuState, scrollRect), 0},
+	{(uint16_t)offsetof(MenuState, opaqueBackground), 1},
+	{(uint16_t)offsetof(MenuState, accessibilityProperties), 1},
+	{(uint16_t)offsetof(MenuState, scale9Grid), 0},
+	{(uint16_t)offsetof(MenuState, _cacheBd), 0},
+	{(uint16_t)offsetof(MenuState, _cacheM), 0},
+	{(uint16_t)offsetof(MenuState, _ct), 0},
+	{(uint16_t)offsetof(MenuState, focusRect), 1},
+	{(uint16_t)offsetof(MenuState, contextMenu), 1},
+	{(uint16_t)offsetof(MenuState, _children), 0},
+	{(uint16_t)offsetof(MenuState, hitArea), 0},
+	{(uint16_t)offsetof(MenuState, soundTransform), 1},
+	{(uint16_t)offsetof(MenuState, _graphics), 0},
+	{(uint16_t)offsetof(MenuState, _layer), 0},
+	{(uint16_t)offsetof(MenuState, _title), 0},
+	{(uint16_t)offsetof(MenuState, SndRun), 0},
+	{(uint16_t)offsetof(MenuState, ImgIPhone), 0},
+	{(uint16_t)offsetof(MenuState, _title3), 0},
+	{(uint16_t)offsetof(MenuState, SndTitle), 0},
+	{(uint16_t)offsetof(MenuState, ImgIPhone2), 0},
+	{(uint16_t)offsetof(MenuState, ImgTitle), 0},
+	{(uint16_t)offsetof(MenuState, ImgCursor), 0},
+	{(uint16_t)offsetof(MenuState, _title2), 0},
+	{(uint16_t)offsetof(MenuState, ImgTitle2), 0},
+	{(uint16_t)offsetof(MenuState, ImgTitle3), 0},
+};
 const As3Class MenuState_class = {
 	"MenuState", &FlxState_class, (void *(*)(void))MenuState_new,
 	.gvt = &MenuState_gvt,
+	.gcRefs = MenuState_gcRefs,
+	.gcRefCount = 34,
 };
 
 MenuState *MenuState_new(void)
 {
 	if (!MenuState_inited)
 		MenuState_static_init();
-	MenuState *self = as3_alloc_obj(sizeof *self);
+	MenuState *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MenuState_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -43,6 +43,8 @@ static const GameVT PlayState_ImgMidground2_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT PlayState_ImgMidground2_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef PlayState_ImgMidground2_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState_ImgMidground2, _listeners), 1},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, _dispatchTarget), 1},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, name), 0},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, _mask), 0},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, _maskOwner), 0},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, _parent), 0},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, loadedBy), 0},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, blendMode), 0},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, filters), 0},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, scrollRect), 0},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, opaqueBackground), 1},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, accessibilityProperties), 1},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, scale9Grid), 0},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, _cacheBd), 0},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, _cacheM), 0},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, _ct), 0},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, bitmapData), 0},
+	{(uint16_t)offsetof(PlayState_ImgMidground2, pixelSnapping), 0},
+};
 const As3Class PlayState_ImgMidground2_class = {
 	"PlayState_ImgMidground2", &BitmapAsset_class, (void *(*)(void))PlayState_ImgMidground2_new,
 	.gvt = &PlayState_ImgMidground2_gvt,
+	.gcRefs = PlayState_ImgMidground2_gcRefs,
+	.gcRefCount = 18,
 };
 
 PlayState_ImgMidground2 *PlayState_ImgMidground2_new(void)
 {
 	if (!PlayState_ImgMidground2_inited)
 		PlayState_ImgMidground2_static_init();
-	PlayState_ImgMidground2 *self = as3_alloc_obj(sizeof *self);
+	PlayState_ImgMidground2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState_ImgMidground2_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -11,14 +11,39 @@ static const GameVT Dove_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxSprite_hitCeiling,
 	.FlxCore_hitWall = (void *)FlxSprite_hitWall,
 };
+static const As3GcRef Dove_gcRefs[] = {
+	{(uint16_t)offsetof(Dove, scrollFactor), 0},
+	{(uint16_t)offsetof(Dove, acceleration), 0},
+	{(uint16_t)offsetof(Dove, _animations), 0},
+	{(uint16_t)offsetof(Dove, offset), 0},
+	{(uint16_t)offsetof(Dove, _callback), 1},
+	{(uint16_t)offsetof(Dove, _curAnim), 0},
+	{(uint16_t)offsetof(Dove, drag), 0},
+	{(uint16_t)offsetof(Dove, _pZero), 0},
+	{(uint16_t)offsetof(Dove, pixels), 0},
+	{(uint16_t)offsetof(Dove, scale), 0},
+	{(uint16_t)offsetof(Dove, _pixels), 0},
+	{(uint16_t)offsetof(Dove, velocity), 0},
+	{(uint16_t)offsetof(Dove, maxVelocity), 0},
+	{(uint16_t)offsetof(Dove, _p), 0},
+	{(uint16_t)offsetof(Dove, _r), 0},
+	{(uint16_t)offsetof(Dove, _player), 0},
+	{(uint16_t)offsetof(Dove, SndFlap1), 0},
+	{(uint16_t)offsetof(Dove, SndFlap2), 0},
+	{(uint16_t)offsetof(Dove, SndFlap3), 0},
+	{(uint16_t)offsetof(Dove, ImgDove), 0},
+	{(uint16_t)offsetof(Dove, _flaps), 0},
+};
 const As3Class Dove_class = {
 	"Dove", &FlxSprite_class, NULL,
 	.gvt = &Dove_gvt,
+	.gcRefs = Dove_gcRefs,
+	.gcRefCount = 21,
 };
 
 Dove *Dove_new(int32_t param1, int32_t param2, Player *param3, int32_t param4)
 {
-	Dove *self = as3_alloc_obj(sizeof *self);
+	Dove *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Dove_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

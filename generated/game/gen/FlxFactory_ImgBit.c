@@ -43,6 +43,8 @@ static const GameVT FlxFactory_ImgBit_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT FlxFactory_ImgBit_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef FlxFactory_ImgBit_gcRefs[] = {
+	{(uint16_t)offsetof(FlxFactory_ImgBit, _listeners), 1},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, name), 0},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, _mask), 0},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, _parent), 0},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, loadedBy), 0},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, blendMode), 0},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, filters), 0},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, scrollRect), 0},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, _cacheM), 0},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, _ct), 0},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, bitmapData), 0},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, pixelSnapping), 0},
+};
 const As3Class FlxFactory_ImgBit_class = {
 	"FlxFactory_ImgBit", &BitmapAsset_class, (void *(*)(void))FlxFactory_ImgBit_new,
 	.gvt = &FlxFactory_ImgBit_gvt,
+	.gcRefs = FlxFactory_ImgBit_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxFactory_ImgBit *FlxFactory_ImgBit_new(void)
 {
 	if (!FlxFactory_ImgBit_inited)
 		FlxFactory_ImgBit_static_init();
-	FlxFactory_ImgBit *self = as3_alloc_obj(sizeof *self);
+	FlxFactory_ImgBit *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxFactory_ImgBit_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

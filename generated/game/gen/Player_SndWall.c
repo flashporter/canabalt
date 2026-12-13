@@ -12,16 +12,25 @@ static const GameVT Player_SndWall_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Player_SndWall_gcRefs[] = {
+	{(uint16_t)offsetof(Player_SndWall, _listeners), 1},
+	{(uint16_t)offsetof(Player_SndWall, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Player_SndWall, _pcm), 0},
+	{(uint16_t)offsetof(Player_SndWall, url), 0},
+	{(uint16_t)offsetof(Player_SndWall, id3), 1},
+};
 const As3Class Player_SndWall_class = {
 	"Player_SndWall", &SoundAsset_class, (void *(*)(void))Player_SndWall_new,
 	.gvt = &Player_SndWall_gvt,
+	.gcRefs = Player_SndWall_gcRefs,
+	.gcRefCount = 5,
 };
 
 Player_SndWall *Player_SndWall_new(void)
 {
 	if (!Player_SndWall_inited)
 		Player_SndWall_static_init();
-	Player_SndWall *self = as3_alloc_obj(sizeof *self);
+	Player_SndWall *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Player_SndWall_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

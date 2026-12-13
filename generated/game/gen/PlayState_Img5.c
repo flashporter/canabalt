@@ -43,6 +43,8 @@ static const GameVT PlayState_Img5_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT PlayState_Img5_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef PlayState_Img5_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState_Img5, _listeners), 1},
+	{(uint16_t)offsetof(PlayState_Img5, _dispatchTarget), 1},
+	{(uint16_t)offsetof(PlayState_Img5, name), 0},
+	{(uint16_t)offsetof(PlayState_Img5, _mask), 0},
+	{(uint16_t)offsetof(PlayState_Img5, _maskOwner), 0},
+	{(uint16_t)offsetof(PlayState_Img5, _parent), 0},
+	{(uint16_t)offsetof(PlayState_Img5, loadedBy), 0},
+	{(uint16_t)offsetof(PlayState_Img5, blendMode), 0},
+	{(uint16_t)offsetof(PlayState_Img5, filters), 0},
+	{(uint16_t)offsetof(PlayState_Img5, scrollRect), 0},
+	{(uint16_t)offsetof(PlayState_Img5, opaqueBackground), 1},
+	{(uint16_t)offsetof(PlayState_Img5, accessibilityProperties), 1},
+	{(uint16_t)offsetof(PlayState_Img5, scale9Grid), 0},
+	{(uint16_t)offsetof(PlayState_Img5, _cacheBd), 0},
+	{(uint16_t)offsetof(PlayState_Img5, _cacheM), 0},
+	{(uint16_t)offsetof(PlayState_Img5, _ct), 0},
+	{(uint16_t)offsetof(PlayState_Img5, bitmapData), 0},
+	{(uint16_t)offsetof(PlayState_Img5, pixelSnapping), 0},
+};
 const As3Class PlayState_Img5_class = {
 	"PlayState_Img5", &BitmapAsset_class, (void *(*)(void))PlayState_Img5_new,
 	.gvt = &PlayState_Img5_gvt,
+	.gcRefs = PlayState_Img5_gcRefs,
+	.gcRefCount = 18,
 };
 
 PlayState_Img5 *PlayState_Img5_new(void)
 {
 	if (!PlayState_Img5_inited)
 		PlayState_Img5_static_init();
-	PlayState_Img5 *self = as3_alloc_obj(sizeof *self);
+	PlayState_Img5 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState_Img5_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

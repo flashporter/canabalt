@@ -43,6 +43,8 @@ static const GameVT Canabalt_ImgFrame_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Canabalt_ImgFrame_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Canabalt_ImgFrame_gcRefs[] = {
+	{(uint16_t)offsetof(Canabalt_ImgFrame, _listeners), 1},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, name), 0},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, _mask), 0},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, _maskOwner), 0},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, _parent), 0},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, loadedBy), 0},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, blendMode), 0},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, filters), 0},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, scrollRect), 0},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, opaqueBackground), 1},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, scale9Grid), 0},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, _cacheBd), 0},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, _cacheM), 0},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, _ct), 0},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, bitmapData), 0},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, pixelSnapping), 0},
+};
 const As3Class Canabalt_ImgFrame_class = {
 	"Canabalt_ImgFrame", &BitmapAsset_class, (void *(*)(void))Canabalt_ImgFrame_new,
 	.gvt = &Canabalt_ImgFrame_gvt,
+	.gcRefs = Canabalt_ImgFrame_gcRefs,
+	.gcRefCount = 18,
 };
 
 Canabalt_ImgFrame *Canabalt_ImgFrame_new(void)
 {
 	if (!Canabalt_ImgFrame_inited)
 		Canabalt_ImgFrame_static_init();
-	Canabalt_ImgFrame *self = as3_alloc_obj(sizeof *self);
+	Canabalt_ImgFrame *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Canabalt_ImgFrame_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -43,6 +43,8 @@ static const GameVT Sequence_ImgAccess_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Sequence_ImgAccess_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Sequence_ImgAccess_gcRefs[] = {
+	{(uint16_t)offsetof(Sequence_ImgAccess, _listeners), 1},
+	{(uint16_t)offsetof(Sequence_ImgAccess, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sequence_ImgAccess, name), 0},
+	{(uint16_t)offsetof(Sequence_ImgAccess, _mask), 0},
+	{(uint16_t)offsetof(Sequence_ImgAccess, _maskOwner), 0},
+	{(uint16_t)offsetof(Sequence_ImgAccess, _parent), 0},
+	{(uint16_t)offsetof(Sequence_ImgAccess, loadedBy), 0},
+	{(uint16_t)offsetof(Sequence_ImgAccess, blendMode), 0},
+	{(uint16_t)offsetof(Sequence_ImgAccess, filters), 0},
+	{(uint16_t)offsetof(Sequence_ImgAccess, scrollRect), 0},
+	{(uint16_t)offsetof(Sequence_ImgAccess, opaqueBackground), 1},
+	{(uint16_t)offsetof(Sequence_ImgAccess, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Sequence_ImgAccess, scale9Grid), 0},
+	{(uint16_t)offsetof(Sequence_ImgAccess, _cacheBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgAccess, _cacheM), 0},
+	{(uint16_t)offsetof(Sequence_ImgAccess, _ct), 0},
+	{(uint16_t)offsetof(Sequence_ImgAccess, bitmapData), 0},
+	{(uint16_t)offsetof(Sequence_ImgAccess, pixelSnapping), 0},
+};
 const As3Class Sequence_ImgAccess_class = {
 	"Sequence_ImgAccess", &BitmapAsset_class, (void *(*)(void))Sequence_ImgAccess_new,
 	.gvt = &Sequence_ImgAccess_gvt,
+	.gcRefs = Sequence_ImgAccess_gcRefs,
+	.gcRefCount = 18,
 };
 
 Sequence_ImgAccess *Sequence_ImgAccess_new(void)
 {
 	if (!Sequence_ImgAccess_inited)
 		Sequence_ImgAccess_static_init();
-	Sequence_ImgAccess *self = as3_alloc_obj(sizeof *self);
+	Sequence_ImgAccess *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sequence_ImgAccess_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

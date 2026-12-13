@@ -43,6 +43,8 @@ static const GameVT Sequence_ImgDoors_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Sequence_ImgDoors_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Sequence_ImgDoors_gcRefs[] = {
+	{(uint16_t)offsetof(Sequence_ImgDoors, _listeners), 1},
+	{(uint16_t)offsetof(Sequence_ImgDoors, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sequence_ImgDoors, name), 0},
+	{(uint16_t)offsetof(Sequence_ImgDoors, _mask), 0},
+	{(uint16_t)offsetof(Sequence_ImgDoors, _maskOwner), 0},
+	{(uint16_t)offsetof(Sequence_ImgDoors, _parent), 0},
+	{(uint16_t)offsetof(Sequence_ImgDoors, loadedBy), 0},
+	{(uint16_t)offsetof(Sequence_ImgDoors, blendMode), 0},
+	{(uint16_t)offsetof(Sequence_ImgDoors, filters), 0},
+	{(uint16_t)offsetof(Sequence_ImgDoors, scrollRect), 0},
+	{(uint16_t)offsetof(Sequence_ImgDoors, opaqueBackground), 1},
+	{(uint16_t)offsetof(Sequence_ImgDoors, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Sequence_ImgDoors, scale9Grid), 0},
+	{(uint16_t)offsetof(Sequence_ImgDoors, _cacheBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgDoors, _cacheM), 0},
+	{(uint16_t)offsetof(Sequence_ImgDoors, _ct), 0},
+	{(uint16_t)offsetof(Sequence_ImgDoors, bitmapData), 0},
+	{(uint16_t)offsetof(Sequence_ImgDoors, pixelSnapping), 0},
+};
 const As3Class Sequence_ImgDoors_class = {
 	"Sequence_ImgDoors", &BitmapAsset_class, (void *(*)(void))Sequence_ImgDoors_new,
 	.gvt = &Sequence_ImgDoors_gvt,
+	.gcRefs = Sequence_ImgDoors_gcRefs,
+	.gcRefCount = 18,
 };
 
 Sequence_ImgDoors *Sequence_ImgDoors_new(void)
 {
 	if (!Sequence_ImgDoors_inited)
 		Sequence_ImgDoors_static_init();
-	Sequence_ImgDoors *self = as3_alloc_obj(sizeof *self);
+	Sequence_ImgDoors *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sequence_ImgDoors_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

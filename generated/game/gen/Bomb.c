@@ -15,14 +15,42 @@ static const GameVT Bomb_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxSprite_hitCeiling,
 	.FlxCore_hitWall = (void *)FlxSprite_hitWall,
 };
+static const As3GcRef Bomb_gcRefs[] = {
+	{(uint16_t)offsetof(Bomb, scrollFactor), 0},
+	{(uint16_t)offsetof(Bomb, acceleration), 0},
+	{(uint16_t)offsetof(Bomb, _animations), 0},
+	{(uint16_t)offsetof(Bomb, offset), 0},
+	{(uint16_t)offsetof(Bomb, _callback), 1},
+	{(uint16_t)offsetof(Bomb, _curAnim), 0},
+	{(uint16_t)offsetof(Bomb, drag), 0},
+	{(uint16_t)offsetof(Bomb, _pZero), 0},
+	{(uint16_t)offsetof(Bomb, pixels), 0},
+	{(uint16_t)offsetof(Bomb, scale), 0},
+	{(uint16_t)offsetof(Bomb, _pixels), 0},
+	{(uint16_t)offsetof(Bomb, velocity), 0},
+	{(uint16_t)offsetof(Bomb, maxVelocity), 0},
+	{(uint16_t)offsetof(Bomb, _p), 0},
+	{(uint16_t)offsetof(Bomb, _r), 0},
+	{(uint16_t)offsetof(Bomb, ImgBomb), 0},
+	{(uint16_t)offsetof(Bomb, _e), 0},
+	{(uint16_t)offsetof(Bomb, SndBombHit), 0},
+	{(uint16_t)offsetof(Bomb, _en), 0},
+	{(uint16_t)offsetof(Bomb, Bomb___p), 0},
+	{(uint16_t)offsetof(Bomb, SndBombExplode), 0},
+	{(uint16_t)offsetof(Bomb, SndBombPre), 0},
+	{(uint16_t)offsetof(Bomb, _s), 0},
+	{(uint16_t)offsetof(Bomb, SndBombLaunch), 0},
+};
 const As3Class Bomb_class = {
 	"Bomb", &FlxSprite_class, NULL,
 	.gvt = &Bomb_gvt,
+	.gcRefs = Bomb_gcRefs,
+	.gcRefCount = 24,
 };
 
 Bomb *Bomb_new(int32_t param1, int32_t param2, Player *param3, FlxArray *param4, Sequence *param5)
 {
-	Bomb *self = as3_alloc_obj(sizeof *self);
+	Bomb *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Bomb_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

@@ -43,6 +43,8 @@ static const GameVT MenuState_ImgTitle3_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT MenuState_ImgTitle3_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef MenuState_ImgTitle3_gcRefs[] = {
+	{(uint16_t)offsetof(MenuState_ImgTitle3, _listeners), 1},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, _dispatchTarget), 1},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, name), 0},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, _mask), 0},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, _maskOwner), 0},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, _parent), 0},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, loadedBy), 0},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, blendMode), 0},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, filters), 0},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, scrollRect), 0},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, opaqueBackground), 1},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, accessibilityProperties), 1},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, scale9Grid), 0},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, _cacheBd), 0},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, _cacheM), 0},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, _ct), 0},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, bitmapData), 0},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, pixelSnapping), 0},
+};
 const As3Class MenuState_ImgTitle3_class = {
 	"MenuState_ImgTitle3", &BitmapAsset_class, (void *(*)(void))MenuState_ImgTitle3_new,
 	.gvt = &MenuState_ImgTitle3_gvt,
+	.gcRefs = MenuState_ImgTitle3_gcRefs,
+	.gcRefCount = 18,
 };
 
 MenuState_ImgTitle3 *MenuState_ImgTitle3_new(void)
 {
 	if (!MenuState_ImgTitle3_inited)
 		MenuState_ImgTitle3_static_init();
-	MenuState_ImgTitle3 *self = as3_alloc_obj(sizeof *self);
+	MenuState_ImgTitle3 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MenuState_ImgTitle3_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

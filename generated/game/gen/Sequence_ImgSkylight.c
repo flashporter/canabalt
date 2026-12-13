@@ -43,6 +43,8 @@ static const GameVT Sequence_ImgSkylight_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Sequence_ImgSkylight_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Sequence_ImgSkylight_gcRefs[] = {
+	{(uint16_t)offsetof(Sequence_ImgSkylight, _listeners), 1},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, name), 0},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, _mask), 0},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, _maskOwner), 0},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, _parent), 0},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, loadedBy), 0},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, blendMode), 0},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, filters), 0},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, scrollRect), 0},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, opaqueBackground), 1},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, scale9Grid), 0},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, _cacheBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, _cacheM), 0},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, _ct), 0},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, bitmapData), 0},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, pixelSnapping), 0},
+};
 const As3Class Sequence_ImgSkylight_class = {
 	"Sequence_ImgSkylight", &BitmapAsset_class, (void *(*)(void))Sequence_ImgSkylight_new,
 	.gvt = &Sequence_ImgSkylight_gvt,
+	.gcRefs = Sequence_ImgSkylight_gcRefs,
+	.gcRefCount = 18,
 };
 
 Sequence_ImgSkylight *Sequence_ImgSkylight_new(void)
 {
 	if (!Sequence_ImgSkylight_inited)
 		Sequence_ImgSkylight_static_init();
-	Sequence_ImgSkylight *self = as3_alloc_obj(sizeof *self);
+	Sequence_ImgSkylight *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sequence_ImgSkylight_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

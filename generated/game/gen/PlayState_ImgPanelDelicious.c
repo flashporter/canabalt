@@ -43,6 +43,8 @@ static const GameVT PlayState_ImgPanelDelicious_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT PlayState_ImgPanelDelicious_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef PlayState_ImgPanelDelicious_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, _listeners), 1},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, _dispatchTarget), 1},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, name), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, _mask), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, _maskOwner), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, _parent), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, loadedBy), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, blendMode), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, filters), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, scrollRect), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, opaqueBackground), 1},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, accessibilityProperties), 1},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, scale9Grid), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, _cacheBd), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, _cacheM), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, _ct), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, bitmapData), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, pixelSnapping), 0},
+};
 const As3Class PlayState_ImgPanelDelicious_class = {
 	"PlayState_ImgPanelDelicious", &BitmapAsset_class, (void *(*)(void))PlayState_ImgPanelDelicious_new,
 	.gvt = &PlayState_ImgPanelDelicious_gvt,
+	.gcRefs = PlayState_ImgPanelDelicious_gcRefs,
+	.gcRefCount = 18,
 };
 
 PlayState_ImgPanelDelicious *PlayState_ImgPanelDelicious_new(void)
 {
 	if (!PlayState_ImgPanelDelicious_inited)
 		PlayState_ImgPanelDelicious_static_init();
-	PlayState_ImgPanelDelicious *self = as3_alloc_obj(sizeof *self);
+	PlayState_ImgPanelDelicious *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState_ImgPanelDelicious_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

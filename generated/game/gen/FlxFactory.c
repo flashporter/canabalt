@@ -16,6 +16,8 @@ static const GameVT FlxFactory_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -28,16 +30,57 @@ static const GameVT FlxFactory_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef FlxFactory_gcRefs[] = {
+	{(uint16_t)offsetof(FlxFactory, _dyn), 0},
+	{(uint16_t)offsetof(FlxFactory, _listeners), 1},
+	{(uint16_t)offsetof(FlxFactory, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxFactory, name), 0},
+	{(uint16_t)offsetof(FlxFactory, _mask), 0},
+	{(uint16_t)offsetof(FlxFactory, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxFactory, _parent), 0},
+	{(uint16_t)offsetof(FlxFactory, loadedBy), 0},
+	{(uint16_t)offsetof(FlxFactory, blendMode), 0},
+	{(uint16_t)offsetof(FlxFactory, filters), 0},
+	{(uint16_t)offsetof(FlxFactory, scrollRect), 0},
+	{(uint16_t)offsetof(FlxFactory, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxFactory, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxFactory, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxFactory, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxFactory, _cacheM), 0},
+	{(uint16_t)offsetof(FlxFactory, _ct), 0},
+	{(uint16_t)offsetof(FlxFactory, focusRect), 1},
+	{(uint16_t)offsetof(FlxFactory, contextMenu), 1},
+	{(uint16_t)offsetof(FlxFactory, _children), 0},
+	{(uint16_t)offsetof(FlxFactory, hitArea), 0},
+	{(uint16_t)offsetof(FlxFactory, soundTransform), 1},
+	{(uint16_t)offsetof(FlxFactory, _graphics), 0},
+	{(uint16_t)offsetof(FlxFactory, _swfShow), 1},
+	{(uint16_t)offsetof(FlxFactory, _swfDraw), 1},
+	{(uint16_t)offsetof(FlxFactory, _labelNames), 0},
+	{(uint16_t)offsetof(FlxFactory, _labelFrames), 0},
+	{(uint16_t)offsetof(FlxFactory, _scripts), 1},
+	{(uint16_t)offsetof(FlxFactory, currentScene), 1},
+	{(uint16_t)offsetof(FlxFactory, scenes), 0},
+	{(uint16_t)offsetof(FlxFactory, className), 0},
+	{(uint16_t)offsetof(FlxFactory, bits), 0},
+	{(uint16_t)offsetof(FlxFactory, ImgBit), 0},
+	{(uint16_t)offsetof(FlxFactory, bmpBar), 0},
+	{(uint16_t)offsetof(FlxFactory, Buffer), 0},
+	{(uint16_t)offsetof(FlxFactory, ImgBar), 0},
+	{(uint16_t)offsetof(FlxFactory, myURL), 0},
+};
 const As3Class FlxFactory_class = {
 	"FlxFactory", &MovieClip_class, (void *(*)(void))FlxFactory_new,
 	.gvt = &FlxFactory_gvt,
+	.gcRefs = FlxFactory_gcRefs,
+	.gcRefCount = 37,
 };
 
 FlxFactory *FlxFactory_new(void)
 {
 	if (!FlxFactory_inited)
 		FlxFactory_static_init();
-	FlxFactory *self = as3_alloc_obj(sizeof *self);
+	FlxFactory *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxFactory_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

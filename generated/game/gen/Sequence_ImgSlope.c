@@ -43,6 +43,8 @@ static const GameVT Sequence_ImgSlope_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Sequence_ImgSlope_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Sequence_ImgSlope_gcRefs[] = {
+	{(uint16_t)offsetof(Sequence_ImgSlope, _listeners), 1},
+	{(uint16_t)offsetof(Sequence_ImgSlope, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sequence_ImgSlope, name), 0},
+	{(uint16_t)offsetof(Sequence_ImgSlope, _mask), 0},
+	{(uint16_t)offsetof(Sequence_ImgSlope, _maskOwner), 0},
+	{(uint16_t)offsetof(Sequence_ImgSlope, _parent), 0},
+	{(uint16_t)offsetof(Sequence_ImgSlope, loadedBy), 0},
+	{(uint16_t)offsetof(Sequence_ImgSlope, blendMode), 0},
+	{(uint16_t)offsetof(Sequence_ImgSlope, filters), 0},
+	{(uint16_t)offsetof(Sequence_ImgSlope, scrollRect), 0},
+	{(uint16_t)offsetof(Sequence_ImgSlope, opaqueBackground), 1},
+	{(uint16_t)offsetof(Sequence_ImgSlope, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Sequence_ImgSlope, scale9Grid), 0},
+	{(uint16_t)offsetof(Sequence_ImgSlope, _cacheBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgSlope, _cacheM), 0},
+	{(uint16_t)offsetof(Sequence_ImgSlope, _ct), 0},
+	{(uint16_t)offsetof(Sequence_ImgSlope, bitmapData), 0},
+	{(uint16_t)offsetof(Sequence_ImgSlope, pixelSnapping), 0},
+};
 const As3Class Sequence_ImgSlope_class = {
 	"Sequence_ImgSlope", &BitmapAsset_class, (void *(*)(void))Sequence_ImgSlope_new,
 	.gvt = &Sequence_ImgSlope_gvt,
+	.gcRefs = Sequence_ImgSlope_gcRefs,
+	.gcRefCount = 18,
 };
 
 Sequence_ImgSlope *Sequence_ImgSlope_new(void)
 {
 	if (!Sequence_ImgSlope_inited)
 		Sequence_ImgSlope_static_init();
-	Sequence_ImgSlope *self = as3_alloc_obj(sizeof *self);
+	Sequence_ImgSlope *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sequence_ImgSlope_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

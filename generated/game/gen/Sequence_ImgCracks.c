@@ -43,6 +43,8 @@ static const GameVT Sequence_ImgCracks_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Sequence_ImgCracks_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Sequence_ImgCracks_gcRefs[] = {
+	{(uint16_t)offsetof(Sequence_ImgCracks, _listeners), 1},
+	{(uint16_t)offsetof(Sequence_ImgCracks, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sequence_ImgCracks, name), 0},
+	{(uint16_t)offsetof(Sequence_ImgCracks, _mask), 0},
+	{(uint16_t)offsetof(Sequence_ImgCracks, _maskOwner), 0},
+	{(uint16_t)offsetof(Sequence_ImgCracks, _parent), 0},
+	{(uint16_t)offsetof(Sequence_ImgCracks, loadedBy), 0},
+	{(uint16_t)offsetof(Sequence_ImgCracks, blendMode), 0},
+	{(uint16_t)offsetof(Sequence_ImgCracks, filters), 0},
+	{(uint16_t)offsetof(Sequence_ImgCracks, scrollRect), 0},
+	{(uint16_t)offsetof(Sequence_ImgCracks, opaqueBackground), 1},
+	{(uint16_t)offsetof(Sequence_ImgCracks, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Sequence_ImgCracks, scale9Grid), 0},
+	{(uint16_t)offsetof(Sequence_ImgCracks, _cacheBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgCracks, _cacheM), 0},
+	{(uint16_t)offsetof(Sequence_ImgCracks, _ct), 0},
+	{(uint16_t)offsetof(Sequence_ImgCracks, bitmapData), 0},
+	{(uint16_t)offsetof(Sequence_ImgCracks, pixelSnapping), 0},
+};
 const As3Class Sequence_ImgCracks_class = {
 	"Sequence_ImgCracks", &BitmapAsset_class, (void *(*)(void))Sequence_ImgCracks_new,
 	.gvt = &Sequence_ImgCracks_gvt,
+	.gcRefs = Sequence_ImgCracks_gcRefs,
+	.gcRefCount = 18,
 };
 
 Sequence_ImgCracks *Sequence_ImgCracks_new(void)
 {
 	if (!Sequence_ImgCracks_inited)
 		Sequence_ImgCracks_static_init();
-	Sequence_ImgCracks *self = as3_alloc_obj(sizeof *self);
+	Sequence_ImgCracks *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sequence_ImgCracks_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

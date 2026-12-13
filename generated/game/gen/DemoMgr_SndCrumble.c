@@ -12,16 +12,25 @@ static const GameVT DemoMgr_SndCrumble_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef DemoMgr_SndCrumble_gcRefs[] = {
+	{(uint16_t)offsetof(DemoMgr_SndCrumble, _listeners), 1},
+	{(uint16_t)offsetof(DemoMgr_SndCrumble, _dispatchTarget), 1},
+	{(uint16_t)offsetof(DemoMgr_SndCrumble, _pcm), 0},
+	{(uint16_t)offsetof(DemoMgr_SndCrumble, url), 0},
+	{(uint16_t)offsetof(DemoMgr_SndCrumble, id3), 1},
+};
 const As3Class DemoMgr_SndCrumble_class = {
 	"DemoMgr_SndCrumble", &SoundAsset_class, (void *(*)(void))DemoMgr_SndCrumble_new,
 	.gvt = &DemoMgr_SndCrumble_gvt,
+	.gcRefs = DemoMgr_SndCrumble_gcRefs,
+	.gcRefCount = 5,
 };
 
 DemoMgr_SndCrumble *DemoMgr_SndCrumble_new(void)
 {
 	if (!DemoMgr_SndCrumble_inited)
 		DemoMgr_SndCrumble_static_init();
-	DemoMgr_SndCrumble *self = as3_alloc_obj(sizeof *self);
+	DemoMgr_SndCrumble *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DemoMgr_SndCrumble_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

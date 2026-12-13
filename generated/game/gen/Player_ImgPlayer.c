@@ -43,6 +43,8 @@ static const GameVT Player_ImgPlayer_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Player_ImgPlayer_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Player_ImgPlayer_gcRefs[] = {
+	{(uint16_t)offsetof(Player_ImgPlayer, _listeners), 1},
+	{(uint16_t)offsetof(Player_ImgPlayer, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Player_ImgPlayer, name), 0},
+	{(uint16_t)offsetof(Player_ImgPlayer, _mask), 0},
+	{(uint16_t)offsetof(Player_ImgPlayer, _maskOwner), 0},
+	{(uint16_t)offsetof(Player_ImgPlayer, _parent), 0},
+	{(uint16_t)offsetof(Player_ImgPlayer, loadedBy), 0},
+	{(uint16_t)offsetof(Player_ImgPlayer, blendMode), 0},
+	{(uint16_t)offsetof(Player_ImgPlayer, filters), 0},
+	{(uint16_t)offsetof(Player_ImgPlayer, scrollRect), 0},
+	{(uint16_t)offsetof(Player_ImgPlayer, opaqueBackground), 1},
+	{(uint16_t)offsetof(Player_ImgPlayer, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Player_ImgPlayer, scale9Grid), 0},
+	{(uint16_t)offsetof(Player_ImgPlayer, _cacheBd), 0},
+	{(uint16_t)offsetof(Player_ImgPlayer, _cacheM), 0},
+	{(uint16_t)offsetof(Player_ImgPlayer, _ct), 0},
+	{(uint16_t)offsetof(Player_ImgPlayer, bitmapData), 0},
+	{(uint16_t)offsetof(Player_ImgPlayer, pixelSnapping), 0},
+};
 const As3Class Player_ImgPlayer_class = {
 	"Player_ImgPlayer", &BitmapAsset_class, (void *(*)(void))Player_ImgPlayer_new,
 	.gvt = &Player_ImgPlayer_gvt,
+	.gcRefs = Player_ImgPlayer_gcRefs,
+	.gcRefCount = 18,
 };
 
 Player_ImgPlayer *Player_ImgPlayer_new(void)
 {
 	if (!Player_ImgPlayer_inited)
 		Player_ImgPlayer_static_init();
-	Player_ImgPlayer *self = as3_alloc_obj(sizeof *self);
+	Player_ImgPlayer *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Player_ImgPlayer_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -43,6 +43,8 @@ static const GameVT Sequence_ImgDemoGibs_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Sequence_ImgDemoGibs_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Sequence_ImgDemoGibs_gcRefs[] = {
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, _listeners), 1},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, name), 0},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, _mask), 0},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, _maskOwner), 0},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, _parent), 0},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, loadedBy), 0},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, blendMode), 0},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, filters), 0},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, scrollRect), 0},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, opaqueBackground), 1},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, scale9Grid), 0},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, _cacheBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, _cacheM), 0},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, _ct), 0},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, bitmapData), 0},
+	{(uint16_t)offsetof(Sequence_ImgDemoGibs, pixelSnapping), 0},
+};
 const As3Class Sequence_ImgDemoGibs_class = {
 	"Sequence_ImgDemoGibs", &BitmapAsset_class, (void *(*)(void))Sequence_ImgDemoGibs_new,
 	.gvt = &Sequence_ImgDemoGibs_gvt,
+	.gcRefs = Sequence_ImgDemoGibs_gcRefs,
+	.gcRefCount = 18,
 };
 
 Sequence_ImgDemoGibs *Sequence_ImgDemoGibs_new(void)
 {
 	if (!Sequence_ImgDemoGibs_inited)
 		Sequence_ImgDemoGibs_static_init();
-	Sequence_ImgDemoGibs *self = as3_alloc_obj(sizeof *self);
+	Sequence_ImgDemoGibs *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sequence_ImgDemoGibs_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

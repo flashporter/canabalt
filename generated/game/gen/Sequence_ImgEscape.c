@@ -43,6 +43,8 @@ static const GameVT Sequence_ImgEscape_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Sequence_ImgEscape_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Sequence_ImgEscape_gcRefs[] = {
+	{(uint16_t)offsetof(Sequence_ImgEscape, _listeners), 1},
+	{(uint16_t)offsetof(Sequence_ImgEscape, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sequence_ImgEscape, name), 0},
+	{(uint16_t)offsetof(Sequence_ImgEscape, _mask), 0},
+	{(uint16_t)offsetof(Sequence_ImgEscape, _maskOwner), 0},
+	{(uint16_t)offsetof(Sequence_ImgEscape, _parent), 0},
+	{(uint16_t)offsetof(Sequence_ImgEscape, loadedBy), 0},
+	{(uint16_t)offsetof(Sequence_ImgEscape, blendMode), 0},
+	{(uint16_t)offsetof(Sequence_ImgEscape, filters), 0},
+	{(uint16_t)offsetof(Sequence_ImgEscape, scrollRect), 0},
+	{(uint16_t)offsetof(Sequence_ImgEscape, opaqueBackground), 1},
+	{(uint16_t)offsetof(Sequence_ImgEscape, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Sequence_ImgEscape, scale9Grid), 0},
+	{(uint16_t)offsetof(Sequence_ImgEscape, _cacheBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgEscape, _cacheM), 0},
+	{(uint16_t)offsetof(Sequence_ImgEscape, _ct), 0},
+	{(uint16_t)offsetof(Sequence_ImgEscape, bitmapData), 0},
+	{(uint16_t)offsetof(Sequence_ImgEscape, pixelSnapping), 0},
+};
 const As3Class Sequence_ImgEscape_class = {
 	"Sequence_ImgEscape", &BitmapAsset_class, (void *(*)(void))Sequence_ImgEscape_new,
 	.gvt = &Sequence_ImgEscape_gvt,
+	.gcRefs = Sequence_ImgEscape_gcRefs,
+	.gcRefCount = 18,
 };
 
 Sequence_ImgEscape *Sequence_ImgEscape_new(void)
 {
 	if (!Sequence_ImgEscape_inited)
 		Sequence_ImgEscape_static_init();
-	Sequence_ImgEscape *self = as3_alloc_obj(sizeof *self);
+	Sequence_ImgEscape *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sequence_ImgEscape_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

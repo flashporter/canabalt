@@ -12,16 +12,25 @@ static const GameVT Jet_SndFlyby_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Jet_SndFlyby_gcRefs[] = {
+	{(uint16_t)offsetof(Jet_SndFlyby, _listeners), 1},
+	{(uint16_t)offsetof(Jet_SndFlyby, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Jet_SndFlyby, _pcm), 0},
+	{(uint16_t)offsetof(Jet_SndFlyby, url), 0},
+	{(uint16_t)offsetof(Jet_SndFlyby, id3), 1},
+};
 const As3Class Jet_SndFlyby_class = {
 	"Jet_SndFlyby", &SoundAsset_class, (void *(*)(void))Jet_SndFlyby_new,
 	.gvt = &Jet_SndFlyby_gvt,
+	.gcRefs = Jet_SndFlyby_gcRefs,
+	.gcRefCount = 5,
 };
 
 Jet_SndFlyby *Jet_SndFlyby_new(void)
 {
 	if (!Jet_SndFlyby_inited)
 		Jet_SndFlyby_static_init();
-	Jet_SndFlyby *self = as3_alloc_obj(sizeof *self);
+	Jet_SndFlyby *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Jet_SndFlyby_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

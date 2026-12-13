@@ -11,14 +11,22 @@ static const GameVT CBlock_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxCore_hitCeiling,
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 };
+static const As3GcRef CBlock_gcRefs[] = {
+	{(uint16_t)offsetof(CBlock, scrollFactor), 0},
+	{(uint16_t)offsetof(CBlock, _p), 0},
+	{(uint16_t)offsetof(CBlock, _pixels), 0},
+	{(uint16_t)offsetof(CBlock, _rects), 0},
+};
 const As3Class CBlock_class = {
 	"CBlock", &FlxBlock_class, NULL,
 	.gvt = &CBlock_gvt,
+	.gcRefs = CBlock_gcRefs,
+	.gcRefCount = 4,
 };
 
 CBlock *CBlock_new(int32_t param1, int32_t param2, uint32_t param3, uint32_t param4, const void *param5)
 {
-	CBlock *self = as3_alloc_obj(sizeof *self);
+	CBlock *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CBlock_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

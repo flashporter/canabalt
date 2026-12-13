@@ -43,6 +43,8 @@ static const GameVT PlayState_ImgMothership_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT PlayState_ImgMothership_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef PlayState_ImgMothership_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState_ImgMothership, _listeners), 1},
+	{(uint16_t)offsetof(PlayState_ImgMothership, _dispatchTarget), 1},
+	{(uint16_t)offsetof(PlayState_ImgMothership, name), 0},
+	{(uint16_t)offsetof(PlayState_ImgMothership, _mask), 0},
+	{(uint16_t)offsetof(PlayState_ImgMothership, _maskOwner), 0},
+	{(uint16_t)offsetof(PlayState_ImgMothership, _parent), 0},
+	{(uint16_t)offsetof(PlayState_ImgMothership, loadedBy), 0},
+	{(uint16_t)offsetof(PlayState_ImgMothership, blendMode), 0},
+	{(uint16_t)offsetof(PlayState_ImgMothership, filters), 0},
+	{(uint16_t)offsetof(PlayState_ImgMothership, scrollRect), 0},
+	{(uint16_t)offsetof(PlayState_ImgMothership, opaqueBackground), 1},
+	{(uint16_t)offsetof(PlayState_ImgMothership, accessibilityProperties), 1},
+	{(uint16_t)offsetof(PlayState_ImgMothership, scale9Grid), 0},
+	{(uint16_t)offsetof(PlayState_ImgMothership, _cacheBd), 0},
+	{(uint16_t)offsetof(PlayState_ImgMothership, _cacheM), 0},
+	{(uint16_t)offsetof(PlayState_ImgMothership, _ct), 0},
+	{(uint16_t)offsetof(PlayState_ImgMothership, bitmapData), 0},
+	{(uint16_t)offsetof(PlayState_ImgMothership, pixelSnapping), 0},
+};
 const As3Class PlayState_ImgMothership_class = {
 	"PlayState_ImgMothership", &BitmapAsset_class, (void *(*)(void))PlayState_ImgMothership_new,
 	.gvt = &PlayState_ImgMothership_gvt,
+	.gcRefs = PlayState_ImgMothership_gcRefs,
+	.gcRefCount = 18,
 };
 
 PlayState_ImgMothership *PlayState_ImgMothership_new(void)
 {
 	if (!PlayState_ImgMothership_inited)
 		PlayState_ImgMothership_static_init();
-	PlayState_ImgMothership *self = as3_alloc_obj(sizeof *self);
+	PlayState_ImgMothership *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState_ImgMothership_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

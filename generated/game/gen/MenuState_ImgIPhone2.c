@@ -43,6 +43,8 @@ static const GameVT MenuState_ImgIPhone2_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT MenuState_ImgIPhone2_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef MenuState_ImgIPhone2_gcRefs[] = {
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, _listeners), 1},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, _dispatchTarget), 1},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, name), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, _mask), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, _maskOwner), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, _parent), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, loadedBy), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, blendMode), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, filters), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, scrollRect), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, opaqueBackground), 1},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, accessibilityProperties), 1},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, scale9Grid), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, _cacheBd), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, _cacheM), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, _ct), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, bitmapData), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, pixelSnapping), 0},
+};
 const As3Class MenuState_ImgIPhone2_class = {
 	"MenuState_ImgIPhone2", &BitmapAsset_class, (void *(*)(void))MenuState_ImgIPhone2_new,
 	.gvt = &MenuState_ImgIPhone2_gvt,
+	.gcRefs = MenuState_ImgIPhone2_gcRefs,
+	.gcRefCount = 18,
 };
 
 MenuState_ImgIPhone2 *MenuState_ImgIPhone2_new(void)
 {
 	if (!MenuState_ImgIPhone2_inited)
 		MenuState_ImgIPhone2_static_init();
-	MenuState_ImgIPhone2 *self = as3_alloc_obj(sizeof *self);
+	MenuState_ImgIPhone2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MenuState_ImgIPhone2_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

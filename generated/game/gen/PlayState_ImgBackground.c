@@ -43,6 +43,8 @@ static const GameVT PlayState_ImgBackground_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT PlayState_ImgBackground_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef PlayState_ImgBackground_gcRefs[] = {
+	{(uint16_t)offsetof(PlayState_ImgBackground, _listeners), 1},
+	{(uint16_t)offsetof(PlayState_ImgBackground, _dispatchTarget), 1},
+	{(uint16_t)offsetof(PlayState_ImgBackground, name), 0},
+	{(uint16_t)offsetof(PlayState_ImgBackground, _mask), 0},
+	{(uint16_t)offsetof(PlayState_ImgBackground, _maskOwner), 0},
+	{(uint16_t)offsetof(PlayState_ImgBackground, _parent), 0},
+	{(uint16_t)offsetof(PlayState_ImgBackground, loadedBy), 0},
+	{(uint16_t)offsetof(PlayState_ImgBackground, blendMode), 0},
+	{(uint16_t)offsetof(PlayState_ImgBackground, filters), 0},
+	{(uint16_t)offsetof(PlayState_ImgBackground, scrollRect), 0},
+	{(uint16_t)offsetof(PlayState_ImgBackground, opaqueBackground), 1},
+	{(uint16_t)offsetof(PlayState_ImgBackground, accessibilityProperties), 1},
+	{(uint16_t)offsetof(PlayState_ImgBackground, scale9Grid), 0},
+	{(uint16_t)offsetof(PlayState_ImgBackground, _cacheBd), 0},
+	{(uint16_t)offsetof(PlayState_ImgBackground, _cacheM), 0},
+	{(uint16_t)offsetof(PlayState_ImgBackground, _ct), 0},
+	{(uint16_t)offsetof(PlayState_ImgBackground, bitmapData), 0},
+	{(uint16_t)offsetof(PlayState_ImgBackground, pixelSnapping), 0},
+};
 const As3Class PlayState_ImgBackground_class = {
 	"PlayState_ImgBackground", &BitmapAsset_class, (void *(*)(void))PlayState_ImgBackground_new,
 	.gvt = &PlayState_ImgBackground_gvt,
+	.gcRefs = PlayState_ImgBackground_gcRefs,
+	.gcRefCount = 18,
 };
 
 PlayState_ImgBackground *PlayState_ImgBackground_new(void)
 {
 	if (!PlayState_ImgBackground_inited)
 		PlayState_ImgBackground_static_init();
-	PlayState_ImgBackground *self = as3_alloc_obj(sizeof *self);
+	PlayState_ImgBackground *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PlayState_ImgBackground_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -11,14 +11,20 @@ static const GameVT CraneTrigger_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxCore_hitCeiling,
 	.FlxCore_hitWall = (void *)FlxCore_hitWall,
 };
+static const As3GcRef CraneTrigger_gcRefs[] = {
+	{(uint16_t)offsetof(CraneTrigger, scrollFactor), 0},
+	{(uint16_t)offsetof(CraneTrigger, _p), 0},
+};
 const As3Class CraneTrigger_class = {
 	"CraneTrigger", &FlxCore_class, NULL,
 	.gvt = &CraneTrigger_gvt,
+	.gcRefs = CraneTrigger_gcRefs,
+	.gcRefCount = 2,
 };
 
 CraneTrigger *CraneTrigger_new(int32_t param1, int32_t param2, int32_t param3, int32_t param4, Player *param5)
 {
-	CraneTrigger *self = as3_alloc_obj(sizeof *self);
+	CraneTrigger *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &CraneTrigger_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

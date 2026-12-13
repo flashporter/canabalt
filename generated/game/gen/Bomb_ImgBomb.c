@@ -43,6 +43,8 @@ static const GameVT Bomb_ImgBomb_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Bomb_ImgBomb_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Bomb_ImgBomb_gcRefs[] = {
+	{(uint16_t)offsetof(Bomb_ImgBomb, _listeners), 1},
+	{(uint16_t)offsetof(Bomb_ImgBomb, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Bomb_ImgBomb, name), 0},
+	{(uint16_t)offsetof(Bomb_ImgBomb, _mask), 0},
+	{(uint16_t)offsetof(Bomb_ImgBomb, _maskOwner), 0},
+	{(uint16_t)offsetof(Bomb_ImgBomb, _parent), 0},
+	{(uint16_t)offsetof(Bomb_ImgBomb, loadedBy), 0},
+	{(uint16_t)offsetof(Bomb_ImgBomb, blendMode), 0},
+	{(uint16_t)offsetof(Bomb_ImgBomb, filters), 0},
+	{(uint16_t)offsetof(Bomb_ImgBomb, scrollRect), 0},
+	{(uint16_t)offsetof(Bomb_ImgBomb, opaqueBackground), 1},
+	{(uint16_t)offsetof(Bomb_ImgBomb, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Bomb_ImgBomb, scale9Grid), 0},
+	{(uint16_t)offsetof(Bomb_ImgBomb, _cacheBd), 0},
+	{(uint16_t)offsetof(Bomb_ImgBomb, _cacheM), 0},
+	{(uint16_t)offsetof(Bomb_ImgBomb, _ct), 0},
+	{(uint16_t)offsetof(Bomb_ImgBomb, bitmapData), 0},
+	{(uint16_t)offsetof(Bomb_ImgBomb, pixelSnapping), 0},
+};
 const As3Class Bomb_ImgBomb_class = {
 	"Bomb_ImgBomb", &BitmapAsset_class, (void *(*)(void))Bomb_ImgBomb_new,
 	.gvt = &Bomb_ImgBomb_gvt,
+	.gcRefs = Bomb_ImgBomb_gcRefs,
+	.gcRefCount = 18,
 };
 
 Bomb_ImgBomb *Bomb_ImgBomb_new(void)
 {
 	if (!Bomb_ImgBomb_inited)
 		Bomb_ImgBomb_static_init();
-	Bomb_ImgBomb *self = as3_alloc_obj(sizeof *self);
+	Bomb_ImgBomb *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Bomb_ImgBomb_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

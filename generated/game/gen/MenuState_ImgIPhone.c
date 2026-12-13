@@ -43,6 +43,8 @@ static const GameVT MenuState_ImgIPhone_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT MenuState_ImgIPhone_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef MenuState_ImgIPhone_gcRefs[] = {
+	{(uint16_t)offsetof(MenuState_ImgIPhone, _listeners), 1},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, _dispatchTarget), 1},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, name), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, _mask), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, _maskOwner), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, _parent), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, loadedBy), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, blendMode), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, filters), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, scrollRect), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, opaqueBackground), 1},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, accessibilityProperties), 1},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, scale9Grid), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, _cacheBd), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, _cacheM), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, _ct), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, bitmapData), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone, pixelSnapping), 0},
+};
 const As3Class MenuState_ImgIPhone_class = {
 	"MenuState_ImgIPhone", &BitmapAsset_class, (void *(*)(void))MenuState_ImgIPhone_new,
 	.gvt = &MenuState_ImgIPhone_gvt,
+	.gcRefs = MenuState_ImgIPhone_gcRefs,
+	.gcRefCount = 18,
 };
 
 MenuState_ImgIPhone *MenuState_ImgIPhone_new(void)
 {
 	if (!MenuState_ImgIPhone_inited)
 		MenuState_ImgIPhone_static_init();
-	MenuState_ImgIPhone *self = as3_alloc_obj(sizeof *self);
+	MenuState_ImgIPhone *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MenuState_ImgIPhone_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -13,14 +13,37 @@ static const GameVT Window_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxSprite_hitCeiling,
 	.FlxCore_hitWall = (void *)FlxSprite_hitWall,
 };
+static const As3GcRef Window_gcRefs[] = {
+	{(uint16_t)offsetof(Window, scrollFactor), 0},
+	{(uint16_t)offsetof(Window, acceleration), 0},
+	{(uint16_t)offsetof(Window, _animations), 0},
+	{(uint16_t)offsetof(Window, offset), 0},
+	{(uint16_t)offsetof(Window, _callback), 1},
+	{(uint16_t)offsetof(Window, _curAnim), 0},
+	{(uint16_t)offsetof(Window, drag), 0},
+	{(uint16_t)offsetof(Window, _pZero), 0},
+	{(uint16_t)offsetof(Window, pixels), 0},
+	{(uint16_t)offsetof(Window, scale), 0},
+	{(uint16_t)offsetof(Window, _pixels), 0},
+	{(uint16_t)offsetof(Window, velocity), 0},
+	{(uint16_t)offsetof(Window, maxVelocity), 0},
+	{(uint16_t)offsetof(Window, _p), 0},
+	{(uint16_t)offsetof(Window, _r), 0},
+	{(uint16_t)offsetof(Window, _shards), 0},
+	{(uint16_t)offsetof(Window, _player), 0},
+	{(uint16_t)offsetof(Window, SndWindow1), 0},
+	{(uint16_t)offsetof(Window, SndWindow2), 0},
+};
 const As3Class Window_class = {
 	"Window", &FlxSprite_class, NULL,
 	.gvt = &Window_gvt,
+	.gcRefs = Window_gcRefs,
+	.gcRefCount = 19,
 };
 
 Window *Window_new(int32_t param1, int32_t param2, uint32_t param3, FlxLayer *param4, Player *param5, FlxArray *param6)
 {
-	Window *self = as3_alloc_obj(sizeof *self);
+	Window *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Window_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

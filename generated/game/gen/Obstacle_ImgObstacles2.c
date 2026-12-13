@@ -43,6 +43,8 @@ static const GameVT Obstacle_ImgObstacles2_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Obstacle_ImgObstacles2_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Obstacle_ImgObstacles2_gcRefs[] = {
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, _listeners), 1},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, name), 0},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, _mask), 0},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, _maskOwner), 0},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, _parent), 0},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, loadedBy), 0},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, blendMode), 0},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, filters), 0},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, scrollRect), 0},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, opaqueBackground), 1},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, scale9Grid), 0},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, _cacheBd), 0},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, _cacheM), 0},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, _ct), 0},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, bitmapData), 0},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles2, pixelSnapping), 0},
+};
 const As3Class Obstacle_ImgObstacles2_class = {
 	"Obstacle_ImgObstacles2", &BitmapAsset_class, (void *(*)(void))Obstacle_ImgObstacles2_new,
 	.gvt = &Obstacle_ImgObstacles2_gvt,
+	.gcRefs = Obstacle_ImgObstacles2_gcRefs,
+	.gcRefCount = 18,
 };
 
 Obstacle_ImgObstacles2 *Obstacle_ImgObstacles2_new(void)
 {
 	if (!Obstacle_ImgObstacles2_inited)
 		Obstacle_ImgObstacles2_static_init();
-	Obstacle_ImgObstacles2 *self = as3_alloc_obj(sizeof *self);
+	Obstacle_ImgObstacles2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Obstacle_ImgObstacles2_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

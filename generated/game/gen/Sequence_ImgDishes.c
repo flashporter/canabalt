@@ -43,6 +43,8 @@ static const GameVT Sequence_ImgDishes_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT Sequence_ImgDishes_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef Sequence_ImgDishes_gcRefs[] = {
+	{(uint16_t)offsetof(Sequence_ImgDishes, _listeners), 1},
+	{(uint16_t)offsetof(Sequence_ImgDishes, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Sequence_ImgDishes, name), 0},
+	{(uint16_t)offsetof(Sequence_ImgDishes, _mask), 0},
+	{(uint16_t)offsetof(Sequence_ImgDishes, _maskOwner), 0},
+	{(uint16_t)offsetof(Sequence_ImgDishes, _parent), 0},
+	{(uint16_t)offsetof(Sequence_ImgDishes, loadedBy), 0},
+	{(uint16_t)offsetof(Sequence_ImgDishes, blendMode), 0},
+	{(uint16_t)offsetof(Sequence_ImgDishes, filters), 0},
+	{(uint16_t)offsetof(Sequence_ImgDishes, scrollRect), 0},
+	{(uint16_t)offsetof(Sequence_ImgDishes, opaqueBackground), 1},
+	{(uint16_t)offsetof(Sequence_ImgDishes, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Sequence_ImgDishes, scale9Grid), 0},
+	{(uint16_t)offsetof(Sequence_ImgDishes, _cacheBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgDishes, _cacheM), 0},
+	{(uint16_t)offsetof(Sequence_ImgDishes, _ct), 0},
+	{(uint16_t)offsetof(Sequence_ImgDishes, bitmapData), 0},
+	{(uint16_t)offsetof(Sequence_ImgDishes, pixelSnapping), 0},
+};
 const As3Class Sequence_ImgDishes_class = {
 	"Sequence_ImgDishes", &BitmapAsset_class, (void *(*)(void))Sequence_ImgDishes_new,
 	.gvt = &Sequence_ImgDishes_gvt,
+	.gcRefs = Sequence_ImgDishes_gcRefs,
+	.gcRefCount = 18,
 };
 
 Sequence_ImgDishes *Sequence_ImgDishes_new(void)
 {
 	if (!Sequence_ImgDishes_inited)
 		Sequence_ImgDishes_static_init();
-	Sequence_ImgDishes *self = as3_alloc_obj(sizeof *self);
+	Sequence_ImgDishes *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Sequence_ImgDishes_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

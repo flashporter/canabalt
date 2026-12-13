@@ -11,14 +11,50 @@ static const GameVT Player_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxSprite_hitCeiling,
 	.FlxCore_hitWall = (void *)Player_hitWall,
 };
+static const As3GcRef Player_gcRefs[] = {
+	{(uint16_t)offsetof(Player, scrollFactor), 0},
+	{(uint16_t)offsetof(Player, acceleration), 0},
+	{(uint16_t)offsetof(Player, _animations), 0},
+	{(uint16_t)offsetof(Player, offset), 0},
+	{(uint16_t)offsetof(Player, _callback), 1},
+	{(uint16_t)offsetof(Player, _curAnim), 0},
+	{(uint16_t)offsetof(Player, drag), 0},
+	{(uint16_t)offsetof(Player, _pZero), 0},
+	{(uint16_t)offsetof(Player, pixels), 0},
+	{(uint16_t)offsetof(Player, scale), 0},
+	{(uint16_t)offsetof(Player, _pixels), 0},
+	{(uint16_t)offsetof(Player, velocity), 0},
+	{(uint16_t)offsetof(Player, maxVelocity), 0},
+	{(uint16_t)offsetof(Player, _p), 0},
+	{(uint16_t)offsetof(Player, _r), 0},
+	{(uint16_t)offsetof(Player, SndJump1), 0},
+	{(uint16_t)offsetof(Player, _feet), 0},
+	{(uint16_t)offsetof(Player, SndWall), 0},
+	{(uint16_t)offsetof(Player, SndFoot1), 0},
+	{(uint16_t)offsetof(Player, SndFoot2), 0},
+	{(uint16_t)offsetof(Player, SndFoot3), 0},
+	{(uint16_t)offsetof(Player, SndFoot4), 0},
+	{(uint16_t)offsetof(Player, epitaph), 0},
+	{(uint16_t)offsetof(Player, _feetC), 0},
+	{(uint16_t)offsetof(Player, ImgPlayer), 0},
+	{(uint16_t)offsetof(Player, SndFootC1), 0},
+	{(uint16_t)offsetof(Player, SndFootC2), 0},
+	{(uint16_t)offsetof(Player, SndFootC3), 0},
+	{(uint16_t)offsetof(Player, SndFootC4), 0},
+	{(uint16_t)offsetof(Player, SndJump2), 0},
+	{(uint16_t)offsetof(Player, SndJump3), 0},
+	{(uint16_t)offsetof(Player, SndTumble), 0},
+};
 const As3Class Player_class = {
 	"Player", &FlxSprite_class, (void *(*)(void))Player_new,
 	.gvt = &Player_gvt,
+	.gcRefs = Player_gcRefs,
+	.gcRefCount = 32,
 };
 
 Player *Player_new(void)
 {
-	Player *self = as3_alloc_obj(sizeof *self);
+	Player *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Player_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

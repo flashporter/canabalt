@@ -11,14 +11,36 @@ static const GameVT Shard_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxSprite_hitCeiling,
 	.FlxCore_hitWall = (void *)FlxSprite_hitWall,
 };
+static const As3GcRef Shard_gcRefs[] = {
+	{(uint16_t)offsetof(Shard, scrollFactor), 0},
+	{(uint16_t)offsetof(Shard, acceleration), 0},
+	{(uint16_t)offsetof(Shard, _animations), 0},
+	{(uint16_t)offsetof(Shard, offset), 0},
+	{(uint16_t)offsetof(Shard, _callback), 1},
+	{(uint16_t)offsetof(Shard, _curAnim), 0},
+	{(uint16_t)offsetof(Shard, drag), 0},
+	{(uint16_t)offsetof(Shard, _pZero), 0},
+	{(uint16_t)offsetof(Shard, pixels), 0},
+	{(uint16_t)offsetof(Shard, scale), 0},
+	{(uint16_t)offsetof(Shard, _pixels), 0},
+	{(uint16_t)offsetof(Shard, velocity), 0},
+	{(uint16_t)offsetof(Shard, maxVelocity), 0},
+	{(uint16_t)offsetof(Shard, _p), 0},
+	{(uint16_t)offsetof(Shard, _r), 0},
+	{(uint16_t)offsetof(Shard, _s), 0},
+	{(uint16_t)offsetof(Shard, SndGlass1), 0},
+	{(uint16_t)offsetof(Shard, SndGlass2), 0},
+};
 const As3Class Shard_class = {
 	"Shard", &FlxSprite_class, (void *(*)(void))Shard_new,
 	.gvt = &Shard_gvt,
+	.gcRefs = Shard_gcRefs,
+	.gcRefCount = 18,
 };
 
 Shard *Shard_new(void)
 {
-	Shard *self = as3_alloc_obj(sizeof *self);
+	Shard *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Shard_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;

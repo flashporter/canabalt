@@ -12,16 +12,25 @@ static const GameVT Obstacle_SndOb2_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Obstacle_SndOb2_gcRefs[] = {
+	{(uint16_t)offsetof(Obstacle_SndOb2, _listeners), 1},
+	{(uint16_t)offsetof(Obstacle_SndOb2, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Obstacle_SndOb2, _pcm), 0},
+	{(uint16_t)offsetof(Obstacle_SndOb2, url), 0},
+	{(uint16_t)offsetof(Obstacle_SndOb2, id3), 1},
+};
 const As3Class Obstacle_SndOb2_class = {
 	"Obstacle_SndOb2", &SoundAsset_class, (void *(*)(void))Obstacle_SndOb2_new,
 	.gvt = &Obstacle_SndOb2_gvt,
+	.gcRefs = Obstacle_SndOb2_gcRefs,
+	.gcRefCount = 5,
 };
 
 Obstacle_SndOb2 *Obstacle_SndOb2_new(void)
 {
 	if (!Obstacle_SndOb2_inited)
 		Obstacle_SndOb2_static_init();
-	Obstacle_SndOb2 *self = as3_alloc_obj(sizeof *self);
+	Obstacle_SndOb2 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Obstacle_SndOb2_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

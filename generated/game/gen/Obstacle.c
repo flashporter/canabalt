@@ -11,14 +11,39 @@ static const GameVT Obstacle_gvt = {
 	.FlxCore_hitCeiling = (void *)FlxSprite_hitCeiling,
 	.FlxCore_hitWall = (void *)FlxSprite_hitWall,
 };
+static const As3GcRef Obstacle_gcRefs[] = {
+	{(uint16_t)offsetof(Obstacle, scrollFactor), 0},
+	{(uint16_t)offsetof(Obstacle, acceleration), 0},
+	{(uint16_t)offsetof(Obstacle, _animations), 0},
+	{(uint16_t)offsetof(Obstacle, offset), 0},
+	{(uint16_t)offsetof(Obstacle, _callback), 1},
+	{(uint16_t)offsetof(Obstacle, _curAnim), 0},
+	{(uint16_t)offsetof(Obstacle, drag), 0},
+	{(uint16_t)offsetof(Obstacle, _pZero), 0},
+	{(uint16_t)offsetof(Obstacle, pixels), 0},
+	{(uint16_t)offsetof(Obstacle, scale), 0},
+	{(uint16_t)offsetof(Obstacle, _pixels), 0},
+	{(uint16_t)offsetof(Obstacle, velocity), 0},
+	{(uint16_t)offsetof(Obstacle, maxVelocity), 0},
+	{(uint16_t)offsetof(Obstacle, _p), 0},
+	{(uint16_t)offsetof(Obstacle, _r), 0},
+	{(uint16_t)offsetof(Obstacle, ImgObstacles), 0},
+	{(uint16_t)offsetof(Obstacle, Obstacle___p), 0},
+	{(uint16_t)offsetof(Obstacle, SndOb1), 0},
+	{(uint16_t)offsetof(Obstacle, SndOb2), 0},
+	{(uint16_t)offsetof(Obstacle, SndOb3), 0},
+	{(uint16_t)offsetof(Obstacle, ImgObstacles2), 0},
+};
 const As3Class Obstacle_class = {
 	"Obstacle", &FlxSprite_class, NULL,
 	.gvt = &Obstacle_gvt,
+	.gcRefs = Obstacle_gcRefs,
+	.gcRefCount = 21,
 };
 
 Obstacle *Obstacle_new(int32_t param1, int32_t param2, Player *param3, bool param4)
 {
-	Obstacle *self = as3_alloc_obj(sizeof *self);
+	Obstacle *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Obstacle_class;
 	self->_flickerTimer = NAN;
 	self->x = NAN;
