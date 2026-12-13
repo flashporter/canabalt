@@ -50,6 +50,7 @@ static const GameVT PlayState_ImgQ_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef PlayState_ImgQ_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_ImgQ, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_ImgQ, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState_ImgQ, _cacheBd), 0},
-	{(uint16_t)offsetof(PlayState_ImgQ, _cacheM), 0},
 	{(uint16_t)offsetof(PlayState_ImgQ, _ct), 0},
 	{(uint16_t)offsetof(PlayState_ImgQ, bitmapData), 0},
 	{(uint16_t)offsetof(PlayState_ImgQ, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class PlayState_ImgQ_class = {
 	"PlayState_ImgQ", &BitmapAsset_class, (void *(*)(void))PlayState_ImgQ_new,
 	.gvt = &PlayState_ImgQ_gvt,
 	.gcRefs = PlayState_ImgQ_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 PlayState_ImgQ *PlayState_ImgQ_new(void)

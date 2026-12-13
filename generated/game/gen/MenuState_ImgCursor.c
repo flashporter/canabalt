@@ -50,6 +50,7 @@ static const GameVT MenuState_ImgCursor_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef MenuState_ImgCursor_gcRefs[] = {
 	{(uint16_t)offsetof(MenuState_ImgCursor, accessibilityProperties), 1},
 	{(uint16_t)offsetof(MenuState_ImgCursor, scale9Grid), 0},
 	{(uint16_t)offsetof(MenuState_ImgCursor, _cacheBd), 0},
-	{(uint16_t)offsetof(MenuState_ImgCursor, _cacheM), 0},
 	{(uint16_t)offsetof(MenuState_ImgCursor, _ct), 0},
 	{(uint16_t)offsetof(MenuState_ImgCursor, bitmapData), 0},
 	{(uint16_t)offsetof(MenuState_ImgCursor, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class MenuState_ImgCursor_class = {
 	"MenuState_ImgCursor", &BitmapAsset_class, (void *(*)(void))MenuState_ImgCursor_new,
 	.gvt = &MenuState_ImgCursor_gvt,
 	.gcRefs = MenuState_ImgCursor_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 MenuState_ImgCursor *MenuState_ImgCursor_new(void)

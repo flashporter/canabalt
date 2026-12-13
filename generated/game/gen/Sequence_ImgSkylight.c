@@ -50,6 +50,7 @@ static const GameVT Sequence_ImgSkylight_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Sequence_ImgSkylight_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgSkylight, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgSkylight, scale9Grid), 0},
 	{(uint16_t)offsetof(Sequence_ImgSkylight, _cacheBd), 0},
-	{(uint16_t)offsetof(Sequence_ImgSkylight, _cacheM), 0},
 	{(uint16_t)offsetof(Sequence_ImgSkylight, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgSkylight, bitmapData), 0},
 	{(uint16_t)offsetof(Sequence_ImgSkylight, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Sequence_ImgSkylight_class = {
 	"Sequence_ImgSkylight", &BitmapAsset_class, (void *(*)(void))Sequence_ImgSkylight_new,
 	.gvt = &Sequence_ImgSkylight_gvt,
 	.gcRefs = Sequence_ImgSkylight_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Sequence_ImgSkylight *Sequence_ImgSkylight_new(void)

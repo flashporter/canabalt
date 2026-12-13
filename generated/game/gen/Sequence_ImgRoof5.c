@@ -50,6 +50,7 @@ static const GameVT Sequence_ImgRoof5_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Sequence_ImgRoof5_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgRoof5, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgRoof5, scale9Grid), 0},
 	{(uint16_t)offsetof(Sequence_ImgRoof5, _cacheBd), 0},
-	{(uint16_t)offsetof(Sequence_ImgRoof5, _cacheM), 0},
 	{(uint16_t)offsetof(Sequence_ImgRoof5, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgRoof5, bitmapData), 0},
 	{(uint16_t)offsetof(Sequence_ImgRoof5, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Sequence_ImgRoof5_class = {
 	"Sequence_ImgRoof5", &BitmapAsset_class, (void *(*)(void))Sequence_ImgRoof5_new,
 	.gvt = &Sequence_ImgRoof5_gvt,
 	.gcRefs = Sequence_ImgRoof5_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Sequence_ImgRoof5 *Sequence_ImgRoof5_new(void)

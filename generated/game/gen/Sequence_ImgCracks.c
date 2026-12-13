@@ -50,6 +50,7 @@ static const GameVT Sequence_ImgCracks_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Sequence_ImgCracks_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgCracks, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgCracks, scale9Grid), 0},
 	{(uint16_t)offsetof(Sequence_ImgCracks, _cacheBd), 0},
-	{(uint16_t)offsetof(Sequence_ImgCracks, _cacheM), 0},
 	{(uint16_t)offsetof(Sequence_ImgCracks, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgCracks, bitmapData), 0},
 	{(uint16_t)offsetof(Sequence_ImgCracks, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Sequence_ImgCracks_class = {
 	"Sequence_ImgCracks", &BitmapAsset_class, (void *(*)(void))Sequence_ImgCracks_new,
 	.gvt = &Sequence_ImgCracks_gvt,
 	.gcRefs = Sequence_ImgCracks_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Sequence_ImgCracks *Sequence_ImgCracks_new(void)

@@ -50,6 +50,7 @@ static const GameVT Sequence_ImgAntenna1_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Sequence_ImgAntenna1_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgAntenna1, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgAntenna1, scale9Grid), 0},
 	{(uint16_t)offsetof(Sequence_ImgAntenna1, _cacheBd), 0},
-	{(uint16_t)offsetof(Sequence_ImgAntenna1, _cacheM), 0},
 	{(uint16_t)offsetof(Sequence_ImgAntenna1, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgAntenna1, bitmapData), 0},
 	{(uint16_t)offsetof(Sequence_ImgAntenna1, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Sequence_ImgAntenna1_class = {
 	"Sequence_ImgAntenna1", &BitmapAsset_class, (void *(*)(void))Sequence_ImgAntenna1_new,
 	.gvt = &Sequence_ImgAntenna1_gvt,
 	.gcRefs = Sequence_ImgAntenna1_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Sequence_ImgAntenna1 *Sequence_ImgAntenna1_new(void)

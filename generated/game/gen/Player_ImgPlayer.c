@@ -50,6 +50,7 @@ static const GameVT Player_ImgPlayer_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Player_ImgPlayer_gcRefs[] = {
 	{(uint16_t)offsetof(Player_ImgPlayer, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Player_ImgPlayer, scale9Grid), 0},
 	{(uint16_t)offsetof(Player_ImgPlayer, _cacheBd), 0},
-	{(uint16_t)offsetof(Player_ImgPlayer, _cacheM), 0},
 	{(uint16_t)offsetof(Player_ImgPlayer, _ct), 0},
 	{(uint16_t)offsetof(Player_ImgPlayer, bitmapData), 0},
 	{(uint16_t)offsetof(Player_ImgPlayer, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Player_ImgPlayer_class = {
 	"Player_ImgPlayer", &BitmapAsset_class, (void *(*)(void))Player_ImgPlayer_new,
 	.gvt = &Player_ImgPlayer_gvt,
 	.gcRefs = Player_ImgPlayer_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Player_ImgPlayer *Player_ImgPlayer_new(void)

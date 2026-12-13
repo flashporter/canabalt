@@ -50,6 +50,7 @@ static const GameVT Sequence_ImgFloor2_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Sequence_ImgFloor2_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgFloor2, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgFloor2, scale9Grid), 0},
 	{(uint16_t)offsetof(Sequence_ImgFloor2, _cacheBd), 0},
-	{(uint16_t)offsetof(Sequence_ImgFloor2, _cacheM), 0},
 	{(uint16_t)offsetof(Sequence_ImgFloor2, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgFloor2, bitmapData), 0},
 	{(uint16_t)offsetof(Sequence_ImgFloor2, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Sequence_ImgFloor2_class = {
 	"Sequence_ImgFloor2", &BitmapAsset_class, (void *(*)(void))Sequence_ImgFloor2_new,
 	.gvt = &Sequence_ImgFloor2_gvt,
 	.gcRefs = Sequence_ImgFloor2_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Sequence_ImgFloor2 *Sequence_ImgFloor2_new(void)

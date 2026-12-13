@@ -50,6 +50,7 @@ static const GameVT Sequence_ImgFence_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Sequence_ImgFence_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgFence, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgFence, scale9Grid), 0},
 	{(uint16_t)offsetof(Sequence_ImgFence, _cacheBd), 0},
-	{(uint16_t)offsetof(Sequence_ImgFence, _cacheM), 0},
 	{(uint16_t)offsetof(Sequence_ImgFence, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgFence, bitmapData), 0},
 	{(uint16_t)offsetof(Sequence_ImgFence, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Sequence_ImgFence_class = {
 	"Sequence_ImgFence", &BitmapAsset_class, (void *(*)(void))Sequence_ImgFence_new,
 	.gvt = &Sequence_ImgFence_gvt,
 	.gcRefs = Sequence_ImgFence_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Sequence_ImgFence *Sequence_ImgFence_new(void)

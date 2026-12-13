@@ -50,6 +50,7 @@ static const GameVT PlayState_ImgGirder1_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef PlayState_ImgGirder1_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_ImgGirder1, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_ImgGirder1, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState_ImgGirder1, _cacheBd), 0},
-	{(uint16_t)offsetof(PlayState_ImgGirder1, _cacheM), 0},
 	{(uint16_t)offsetof(PlayState_ImgGirder1, _ct), 0},
 	{(uint16_t)offsetof(PlayState_ImgGirder1, bitmapData), 0},
 	{(uint16_t)offsetof(PlayState_ImgGirder1, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class PlayState_ImgGirder1_class = {
 	"PlayState_ImgGirder1", &BitmapAsset_class, (void *(*)(void))PlayState_ImgGirder1_new,
 	.gvt = &PlayState_ImgGirder1_gvt,
 	.gcRefs = PlayState_ImgGirder1_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 PlayState_ImgGirder1 *PlayState_ImgGirder1_new(void)

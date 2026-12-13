@@ -50,6 +50,7 @@ static const GameVT Sequence_ImgEscape_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Sequence_ImgEscape_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgEscape, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgEscape, scale9Grid), 0},
 	{(uint16_t)offsetof(Sequence_ImgEscape, _cacheBd), 0},
-	{(uint16_t)offsetof(Sequence_ImgEscape, _cacheM), 0},
 	{(uint16_t)offsetof(Sequence_ImgEscape, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgEscape, bitmapData), 0},
 	{(uint16_t)offsetof(Sequence_ImgEscape, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Sequence_ImgEscape_class = {
 	"Sequence_ImgEscape", &BitmapAsset_class, (void *(*)(void))Sequence_ImgEscape_new,
 	.gvt = &Sequence_ImgEscape_gvt,
 	.gcRefs = Sequence_ImgEscape_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Sequence_ImgEscape *Sequence_ImgEscape_new(void)

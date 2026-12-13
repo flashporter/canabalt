@@ -50,6 +50,7 @@ static const GameVT Bomb_ImgBomb_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Bomb_ImgBomb_gcRefs[] = {
 	{(uint16_t)offsetof(Bomb_ImgBomb, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Bomb_ImgBomb, scale9Grid), 0},
 	{(uint16_t)offsetof(Bomb_ImgBomb, _cacheBd), 0},
-	{(uint16_t)offsetof(Bomb_ImgBomb, _cacheM), 0},
 	{(uint16_t)offsetof(Bomb_ImgBomb, _ct), 0},
 	{(uint16_t)offsetof(Bomb_ImgBomb, bitmapData), 0},
 	{(uint16_t)offsetof(Bomb_ImgBomb, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Bomb_ImgBomb_class = {
 	"Bomb_ImgBomb", &BitmapAsset_class, (void *(*)(void))Bomb_ImgBomb_new,
 	.gvt = &Bomb_ImgBomb_gvt,
 	.gcRefs = Bomb_ImgBomb_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Bomb_ImgBomb *Bomb_ImgBomb_new(void)

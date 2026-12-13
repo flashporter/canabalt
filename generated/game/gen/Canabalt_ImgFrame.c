@@ -50,6 +50,7 @@ static const GameVT Canabalt_ImgFrame_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Canabalt_ImgFrame_gcRefs[] = {
 	{(uint16_t)offsetof(Canabalt_ImgFrame, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Canabalt_ImgFrame, scale9Grid), 0},
 	{(uint16_t)offsetof(Canabalt_ImgFrame, _cacheBd), 0},
-	{(uint16_t)offsetof(Canabalt_ImgFrame, _cacheM), 0},
 	{(uint16_t)offsetof(Canabalt_ImgFrame, _ct), 0},
 	{(uint16_t)offsetof(Canabalt_ImgFrame, bitmapData), 0},
 	{(uint16_t)offsetof(Canabalt_ImgFrame, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Canabalt_ImgFrame_class = {
 	"Canabalt_ImgFrame", &BitmapAsset_class, (void *(*)(void))Canabalt_ImgFrame_new,
 	.gvt = &Canabalt_ImgFrame_gvt,
 	.gcRefs = Canabalt_ImgFrame_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Canabalt_ImgFrame *Canabalt_ImgFrame_new(void)

@@ -50,6 +50,7 @@ static const GameVT Jet_ImgJet_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Jet_ImgJet_gcRefs[] = {
 	{(uint16_t)offsetof(Jet_ImgJet, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Jet_ImgJet, scale9Grid), 0},
 	{(uint16_t)offsetof(Jet_ImgJet, _cacheBd), 0},
-	{(uint16_t)offsetof(Jet_ImgJet, _cacheM), 0},
 	{(uint16_t)offsetof(Jet_ImgJet, _ct), 0},
 	{(uint16_t)offsetof(Jet_ImgJet, bitmapData), 0},
 	{(uint16_t)offsetof(Jet_ImgJet, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Jet_ImgJet_class = {
 	"Jet_ImgJet", &BitmapAsset_class, (void *(*)(void))Jet_ImgJet_new,
 	.gvt = &Jet_ImgJet_gvt,
 	.gcRefs = Jet_ImgJet_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Jet_ImgJet *Jet_ImgJet_new(void)

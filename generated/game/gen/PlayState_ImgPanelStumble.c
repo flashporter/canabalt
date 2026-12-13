@@ -50,6 +50,7 @@ static const GameVT PlayState_ImgPanelStumble_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef PlayState_ImgPanelStumble_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_ImgPanelStumble, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_ImgPanelStumble, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelStumble, _cacheBd), 0},
-	{(uint16_t)offsetof(PlayState_ImgPanelStumble, _cacheM), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelStumble, _ct), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelStumble, bitmapData), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelStumble, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class PlayState_ImgPanelStumble_class = {
 	"PlayState_ImgPanelStumble", &BitmapAsset_class, (void *(*)(void))PlayState_ImgPanelStumble_new,
 	.gvt = &PlayState_ImgPanelStumble_gvt,
 	.gcRefs = PlayState_ImgPanelStumble_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 PlayState_ImgPanelStumble *PlayState_ImgPanelStumble_new(void)

@@ -50,6 +50,7 @@ static const GameVT PlayState_ImgBackground_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef PlayState_ImgBackground_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_ImgBackground, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_ImgBackground, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState_ImgBackground, _cacheBd), 0},
-	{(uint16_t)offsetof(PlayState_ImgBackground, _cacheM), 0},
 	{(uint16_t)offsetof(PlayState_ImgBackground, _ct), 0},
 	{(uint16_t)offsetof(PlayState_ImgBackground, bitmapData), 0},
 	{(uint16_t)offsetof(PlayState_ImgBackground, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class PlayState_ImgBackground_class = {
 	"PlayState_ImgBackground", &BitmapAsset_class, (void *(*)(void))PlayState_ImgBackground_new,
 	.gvt = &PlayState_ImgBackground_gvt,
 	.gcRefs = PlayState_ImgBackground_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 PlayState_ImgBackground *PlayState_ImgBackground_new(void)

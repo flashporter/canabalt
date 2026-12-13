@@ -50,6 +50,7 @@ static const GameVT PlayState_ImgPanelDelicious_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef PlayState_ImgPanelDelicious_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, _cacheBd), 0},
-	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, _cacheM), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, _ct), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, bitmapData), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class PlayState_ImgPanelDelicious_class = {
 	"PlayState_ImgPanelDelicious", &BitmapAsset_class, (void *(*)(void))PlayState_ImgPanelDelicious_new,
 	.gvt = &PlayState_ImgPanelDelicious_gvt,
 	.gcRefs = PlayState_ImgPanelDelicious_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 PlayState_ImgPanelDelicious *PlayState_ImgPanelDelicious_new(void)

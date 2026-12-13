@@ -50,6 +50,7 @@ static const GameVT MenuState_ImgTitle_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef MenuState_ImgTitle_gcRefs[] = {
 	{(uint16_t)offsetof(MenuState_ImgTitle, accessibilityProperties), 1},
 	{(uint16_t)offsetof(MenuState_ImgTitle, scale9Grid), 0},
 	{(uint16_t)offsetof(MenuState_ImgTitle, _cacheBd), 0},
-	{(uint16_t)offsetof(MenuState_ImgTitle, _cacheM), 0},
 	{(uint16_t)offsetof(MenuState_ImgTitle, _ct), 0},
 	{(uint16_t)offsetof(MenuState_ImgTitle, bitmapData), 0},
 	{(uint16_t)offsetof(MenuState_ImgTitle, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class MenuState_ImgTitle_class = {
 	"MenuState_ImgTitle", &BitmapAsset_class, (void *(*)(void))MenuState_ImgTitle_new,
 	.gvt = &MenuState_ImgTitle_gvt,
 	.gcRefs = MenuState_ImgTitle_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 MenuState_ImgTitle *MenuState_ImgTitle_new(void)

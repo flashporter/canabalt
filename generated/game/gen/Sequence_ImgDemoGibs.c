@@ -50,6 +50,7 @@ static const GameVT Sequence_ImgDemoGibs_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Sequence_ImgDemoGibs_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgDemoGibs, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgDemoGibs, scale9Grid), 0},
 	{(uint16_t)offsetof(Sequence_ImgDemoGibs, _cacheBd), 0},
-	{(uint16_t)offsetof(Sequence_ImgDemoGibs, _cacheM), 0},
 	{(uint16_t)offsetof(Sequence_ImgDemoGibs, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgDemoGibs, bitmapData), 0},
 	{(uint16_t)offsetof(Sequence_ImgDemoGibs, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Sequence_ImgDemoGibs_class = {
 	"Sequence_ImgDemoGibs", &BitmapAsset_class, (void *(*)(void))Sequence_ImgDemoGibs_new,
 	.gvt = &Sequence_ImgDemoGibs_gvt,
 	.gcRefs = Sequence_ImgDemoGibs_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Sequence_ImgDemoGibs *Sequence_ImgDemoGibs_new(void)

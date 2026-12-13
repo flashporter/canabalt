@@ -50,6 +50,7 @@ static const GameVT Sequence_ImgSlope_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef Sequence_ImgSlope_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgSlope, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgSlope, scale9Grid), 0},
 	{(uint16_t)offsetof(Sequence_ImgSlope, _cacheBd), 0},
-	{(uint16_t)offsetof(Sequence_ImgSlope, _cacheM), 0},
 	{(uint16_t)offsetof(Sequence_ImgSlope, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgSlope, bitmapData), 0},
 	{(uint16_t)offsetof(Sequence_ImgSlope, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class Sequence_ImgSlope_class = {
 	"Sequence_ImgSlope", &BitmapAsset_class, (void *(*)(void))Sequence_ImgSlope_new,
 	.gvt = &Sequence_ImgSlope_gvt,
 	.gcRefs = Sequence_ImgSlope_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 Sequence_ImgSlope *Sequence_ImgSlope_new(void)

@@ -50,6 +50,7 @@ static const GameVT MenuState_ImgIPhone_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef MenuState_ImgIPhone_gcRefs[] = {
 	{(uint16_t)offsetof(MenuState_ImgIPhone, accessibilityProperties), 1},
 	{(uint16_t)offsetof(MenuState_ImgIPhone, scale9Grid), 0},
 	{(uint16_t)offsetof(MenuState_ImgIPhone, _cacheBd), 0},
-	{(uint16_t)offsetof(MenuState_ImgIPhone, _cacheM), 0},
 	{(uint16_t)offsetof(MenuState_ImgIPhone, _ct), 0},
 	{(uint16_t)offsetof(MenuState_ImgIPhone, bitmapData), 0},
 	{(uint16_t)offsetof(MenuState_ImgIPhone, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class MenuState_ImgIPhone_class = {
 	"MenuState_ImgIPhone", &BitmapAsset_class, (void *(*)(void))MenuState_ImgIPhone_new,
 	.gvt = &MenuState_ImgIPhone_gvt,
 	.gcRefs = MenuState_ImgIPhone_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 MenuState_ImgIPhone *MenuState_ImgIPhone_new(void)

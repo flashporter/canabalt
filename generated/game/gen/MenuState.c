@@ -22,6 +22,7 @@ static const GameVT MenuState_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -44,7 +45,6 @@ static const As3GcRef MenuState_gcRefs[] = {
 	{(uint16_t)offsetof(MenuState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(MenuState, scale9Grid), 0},
 	{(uint16_t)offsetof(MenuState, _cacheBd), 0},
-	{(uint16_t)offsetof(MenuState, _cacheM), 0},
 	{(uint16_t)offsetof(MenuState, _ct), 0},
 	{(uint16_t)offsetof(MenuState, focusRect), 1},
 	{(uint16_t)offsetof(MenuState, contextMenu), 1},
@@ -69,7 +69,7 @@ const As3Class MenuState_class = {
 	"MenuState", &FlxState_class, (void *(*)(void))MenuState_new,
 	.gvt = &MenuState_gvt,
 	.gcRefs = MenuState_gcRefs,
-	.gcRefCount = 34,
+	.gcRefCount = 33,
 };
 
 MenuState *MenuState_new(void)

@@ -50,6 +50,7 @@ static const GameVT FlxFactory_ImgBit_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef FlxFactory_ImgBit_gcRefs[] = {
 	{(uint16_t)offsetof(FlxFactory_ImgBit, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxFactory_ImgBit, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxFactory_ImgBit, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxFactory_ImgBit, _cacheM), 0},
 	{(uint16_t)offsetof(FlxFactory_ImgBit, _ct), 0},
 	{(uint16_t)offsetof(FlxFactory_ImgBit, bitmapData), 0},
 	{(uint16_t)offsetof(FlxFactory_ImgBit, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class FlxFactory_ImgBit_class = {
 	"FlxFactory_ImgBit", &BitmapAsset_class, (void *(*)(void))FlxFactory_ImgBit_new,
 	.gvt = &FlxFactory_ImgBit_gvt,
 	.gcRefs = FlxFactory_ImgBit_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 FlxFactory_ImgBit *FlxFactory_ImgBit_new(void)
