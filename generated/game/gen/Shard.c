@@ -76,10 +76,11 @@ void Shard_ctor(Shard *self)
 
 bool Shard_hitFloor(Shard *self)
 {
-	const void *_t1;
+	Any _t1;
+	const void *_t2;
 	AS3_SELF(self);
 	if ((((int64_t)self->width + self->height) > 6) && (self->velocity->y > 150)) {
-		_t1 = any_to_classref(FlxArray_getRandom((As3List *)self->_s)), FlxG_play(_t1, 0.5);
+		_t2 = ((_t1 = FlxArray_getRandom((As3List *)self->_s)), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL), FlxG_play(_t2, 0.5);
 	}
 	self->velocity->y = ((-self->velocity->y) * 0.35);
 	self->velocity->x *= 0.65;

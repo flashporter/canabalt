@@ -83,7 +83,8 @@ void Obstacle_ctor(Obstacle *self, int32_t param1, int32_t param2, Player *param
 void Obstacle_update(Obstacle *self)
 {
 	int32_t _loc1_ = 0;
-	Number _t1;
+	Point *_t1;
+	Number _t2;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	if (!self->dead && FlxCore_overlaps((FlxCore *)self, (FlxCore *)self->Obstacle___p)) {
@@ -101,7 +102,7 @@ void Obstacle_update(Obstacle *self)
 			FlxG_play(self->SndOb3, 1);
 			;
 		}
-		self->velocity->x = ((_t1 = (AS3_NN(Player *, self->Obstacle___p)->velocity)->x, (_t1 + (Math_random() * 100))) - 50);
+		_t1 = self->velocity, _t1->x = ((_t2 = (AS3_NN(Player *, self->Obstacle___p)->velocity)->x, (_t2 + (Math_random() * 100))) - 50);
 		self->velocity->y = (-120);
 		self->acceleration->y = 320;
 		V_FlxCore_kill(self);

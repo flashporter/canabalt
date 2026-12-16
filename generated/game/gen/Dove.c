@@ -89,18 +89,21 @@ void Dove_ctor(Dove *self, int32_t param1, int32_t param2, Player *param3, int32
 void Dove_update(Dove *self)
 {
 	int32_t _loc1_ = 0;
-	int32_t _t1;
-	int32_t _t2;
+	Any _t1;
+	Point *_t2;
+	int32_t _t3;
+	Point *_t4;
+	int32_t _t5;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	if (AS3_NN(Player *, self->_player)->x > self->_trigger) {
 		if (self->velocity->y == 0) {
 			if (Math_random() < 0.5) {
-				FlxG_play(any_to_classref(FlxArray_getRandom((As3List *)self->_flaps)), 1);
+				FlxG_play(((_t1 = FlxArray_getRandom((As3List *)self->_flaps)), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL), 1);
 			}
 			FlxSprite_play((FlxSprite *)self, "fly", false);
-			self->velocity->y = (_t1 = (-50), (_t1 - (Math_random() * 50)));
-			self->acceleration->y = (_t2 = (-50), (_t2 - (Math_random() * 300)));
+			_t2 = self->velocity, _t2->y = (_t3 = (-50), (_t3 - (Math_random() * 50)));
+			_t4 = self->acceleration, _t4->y = (_t5 = (-50), (_t5 - (Math_random() * 300)));
 			_loc1_ = AS3_INT((Math_random() * 300));
 			self->acceleration->x = ((FlxSprite_get_facing((FlxSprite *)self) == FlxSprite_LEFT) ? _loc1_ : (-(Number)_loc1_));
 		}

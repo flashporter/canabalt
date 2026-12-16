@@ -98,7 +98,8 @@ void Bomb_add(Bomb *self, FlxEmitter *param1)
 void Bomb_update(Bomb *self)
 {
 	uint32_t _loc1_ = 0;
-	int64_t _t1;
+	Any _t1;
+	int64_t _t2;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	if (self->y <= (-64)) {
@@ -120,7 +121,7 @@ void Bomb_update(Bomb *self)
 			_loc1_ = 0;
 			while (_loc1_ < AS3_NN(As3List *, ((As3List *)self->_en))->length) {
 				dyn_set_site(&_dx1, &Bomb_class, List_get(((As3List *)self->_en), (int32_t)(_loc1_)), "x", any_num(((self->x - 16) + ((Number)_loc1_ * 8))));
-				dyn_set_site(&_dx2, &Bomb_class, List_get(((As3List *)self->_en), (int32_t)(_loc1_)), "y", any_num((_t1 = ((int64_t)self->_y + 12), (_t1 + (Math_random() * 8)))));
+				_t1 = List_get(((As3List *)self->_en), (int32_t)(_loc1_)), dyn_set_site(&_dx2, &Bomb_class, _t1, "y", any_num((_t2 = ((int64_t)self->_y + 12), (_t2 + (Math_random() * 8)))));
 				dyn_callv_site(&_dx3, &Bomb_class, List_get(((As3List *)self->_en), (int32_t)(_loc1_)), "randomFrame", 0, NULL);
 				_loc1_++;
 			}

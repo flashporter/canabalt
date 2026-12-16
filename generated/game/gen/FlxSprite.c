@@ -117,11 +117,13 @@ void FlxSprite_ctor(FlxSprite *self, const void *param1, int32_t param2, int32_t
 
 void FlxSprite_getScreenXY(FlxSprite *self, Point *param1)
 {
-	Number _t1;
+	Point *_t1;
 	Number _t2;
+	Point *_t3;
+	Number _t4;
 	AS3_SELF(self);
-	param1->x = (_t1 = as3_floor((self->x - self->offset->x)), (_t1 + as3_floor((FlxG_scroll->x * self->scrollFactor->x))));
-	param1->y = (_t2 = as3_floor((self->y - self->offset->y)), (_t2 + as3_floor((FlxG_scroll->y * self->scrollFactor->y))));
+	_t1 = param1, _t1->x = (_t2 = as3_floor((self->x - self->offset->x)), (_t2 + as3_floor((FlxG_scroll->x * self->scrollFactor->x))));
+	_t3 = param1, _t3->y = (_t4 = as3_floor((self->y - self->offset->y)), (_t4 + as3_floor((FlxG_scroll->y * self->scrollFactor->y))));
 }
 
 void FlxSprite_hurt(FlxSprite *self, Number param1)
@@ -230,6 +232,10 @@ void FlxSprite_update(FlxSprite *self)
 {
 	Point *_loc1_ = NULL;
 	Point *_loc2_ = NULL;
+	Point *_t1;
+	Point *_t2;
+	Point *_t3;
+	Point *_t4;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc2_ = NULL;
@@ -256,13 +262,13 @@ void FlxSprite_update(FlxSprite *self)
 	if (self->thrust != 0) {
 		_loc1_ = FlxG_rotatePoint((-self->thrust), 0, 0, 0, self->angle);
 		_loc2_ = FlxG_rotatePoint((-self->maxThrust), 0, 0, 0, self->angle);
-		self->maxVelocity->x = Math_abs(_loc2_->x);
-		self->maxVelocity->y = Math_abs(_loc2_->y);
+		_t1 = self->maxVelocity, _t1->x = Math_abs(_loc2_->x);
+		_t2 = self->maxVelocity, _t2->y = Math_abs(_loc2_->y);
 	} else {
 		_loc1_ = self->_pZero;
 	}
-	self->x += ((self->velocity->x = FlxG_computeVelocity(self->velocity->x, (self->acceleration->x + _loc1_->x), self->drag->x, self->maxVelocity->x)) * FlxG_elapsed);
-	self->y += ((self->velocity->y = FlxG_computeVelocity(self->velocity->y, (self->acceleration->y + _loc1_->y), self->drag->y, self->maxVelocity->y)) * FlxG_elapsed);
+	self->x += (((_t3 = self->velocity, _t3->x = FlxG_computeVelocity(self->velocity->x, (self->acceleration->x + _loc1_->x), self->drag->x, self->maxVelocity->x))) * FlxG_elapsed);
+	self->y += (((_t4 = self->velocity, _t4->y = FlxG_computeVelocity(self->velocity->y, (self->acceleration->y + _loc1_->y), self->drag->y, self->maxVelocity->y))) * FlxG_elapsed);
 }
 
 void FlxSprite_set_alpha(FlxSprite *self, Number param1)

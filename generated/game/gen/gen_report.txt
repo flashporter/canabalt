@@ -1,8 +1,8 @@
 as2c report
-classes written: 248
+classes written: 257
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 148
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 146
   Accessibility
   ApplicationDomain
   AsyncErrorEvent
@@ -29,7 +29,6 @@ classes not linked (nothing the document classes reach names them; the Flash com
   DefinitionError
   DisplacementMapFilter
   DropShadowFilter
-  EOFError
   ElementFormat
   Endian
   EvalError
@@ -52,7 +51,6 @@ classes not linked (nothing the document classes reach names them; the Flash com
   GradientType
   GraphicsTrianglePath
   HTTPStatusEvent
-  IOError
   IllegalOperationError
   InterpolationMethod
   InvalidSWFError
@@ -163,5 +161,5 @@ untranslated places (AS2C_TODO): 0
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 52
-  A B C I L LEFT R T X Z active alpha api_path apply bitmapData cancel clear close connect content enterFrame exists id3 index init input keyDown kill length m mouseDown mouseMove mouseUp name open play randomFrame render reset roof scroll services slice stats submitArray unload update visible w width x y
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 59
+  A B C I L LEFT R T X Z active align alpha api_path apply bitmapData cancel clear close color connect content enterFrame exists font id3 indent index init input keyDown kill leading length m mouseDown mouseMove mouseUp name open play randomFrame render reset roof scroll services size split stats submitArray target unload update visible w width x y

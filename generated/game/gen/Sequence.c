@@ -191,7 +191,8 @@ void Sequence_decorate(Sequence *self, int32_t param1, int32_t param2, int32_t p
 	int32_t _loc4_ = 0;
 	int32_t _loc5_ = 0;
 	int32_t _loc6_ = 0;
-	const void *_t1;
+	Any _t1;
+	const void *_t2;
 	AS3_SELF(self);
 	_loc4_ = 0;
 	_loc5_ = 0;
@@ -230,7 +231,7 @@ void Sequence_decorate(Sequence *self, int32_t param1, int32_t param2, int32_t p
 			_loc4_ = 0;
 			while (_loc4_ < _loc5_) {
 				if (Math_random() < 0.3) {
-					FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)(_t1 = any_to_classref(FlxArray_getRandom((As3List *)self->_antennas)), FlxSprite_new(_t1, AS3_INT((((int64_t)param1 + self->_tileSize) + ((Number)_loc6_ * _loc4_))), (int32_t)(uint32_t)(((int64_t)param2 - 128)), false, false, 0, 0, 0)));
+					FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)(_t2 = ((_t1 = FlxArray_getRandom((As3List *)self->_antennas)), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL), FlxSprite_new(_t2, AS3_INT((((int64_t)param1 + self->_tileSize) + ((Number)_loc6_ * _loc4_))), (int32_t)(uint32_t)(((int64_t)param2 - 128)), false, false, 0, 0, 0)));
 				}
 				_loc4_++;
 			}
@@ -304,11 +305,11 @@ void Sequence_reset(Sequence *self)
 	int32_t _loc17_ = 0;
 	int32_t _loc18_ = 0;
 	int32_t _loc19_ = 0;
-	uint32_t _t1;
-	Number _t2;
-	int32_t _t3;
-	Number _t4;
-	Number _t5;
+	Any _t1;
+	Any _t2;
+	uint32_t _t3;
+	int32_t _t4;
+	Any _t5;
 	const void *_t6;
 	const void *_t7;
 	Number _t8;
@@ -320,21 +321,21 @@ void Sequence_reset(Sequence *self)
 	int32_t _t14;
 	uint32_t _t15;
 	uint32_t _t16;
-	int32_t _t17;
+	Any _t17;
 	int32_t _t18;
-	uint32_t _t19;
+	int32_t _t19;
 	uint32_t _t20;
-	Number _t21;
-	Number _t22;
-	int32_t _t23;
-	int32_t _t24;
-	Player *_t25;
-	Number _t26;
-	int32_t _t27;
+	uint32_t _t21;
+	Any _t22;
+	Number _t23;
+	Number _t24;
+	int32_t _t25;
+	int32_t _t26;
+	Player *_t27;
 	Number _t28;
-	Number _t29;
-	int32_t _t30;
-	Number _t31;
+	int32_t _t29;
+	Number _t30;
+	int32_t _t31;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = 0;
@@ -354,13 +355,13 @@ void Sequence_reset(Sequence *self)
 	_loc31_ = NULL;
 	_loc32_ = 0;
 	Sequence_clear((Sequence *)self);
-	_loc4_ = any_to_classref(FlxArray_getRandom((As3List *)self->_walls));
-	_loc5_ = any_to_classref(FlxArray_getRandom((As3List *)self->_windows));
+	_loc4_ = ((_t1 = FlxArray_getRandom((As3List *)self->_walls)), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL);
+	_loc5_ = ((_t2 = FlxArray_getRandom((As3List *)self->_windows)), _t2.tag == ANY_T_CLASS ? any_to_classref(_t2) : NULL);
 	_loc6_ = "roof";
 	_loc7_ = LIST(any_str("hallway"), any_str("collapse"), any_str("bomb"), any_str("crane"));
 	if (Sequence_curIndex == Sequence_nextIndex) {
 		_loc6_ = any_coerce_str(List_get(_loc7_, (int32_t)(Sequence_nextType)));
-		_t2 = (_t1 = Sequence_nextIndex, (_t1 + (3 + (Math_random() * 5)))), Sequence_nextIndex = AS3_UINT(_t2), _t2;
+		Sequence_nextIndex = AS3_UINT((_t3 = Sequence_nextIndex, (_t3 + (3 + (Math_random() * 5)))));
 		Sequence_nextType = AS3_UINT((Math_random() * AS3_NN(As3List *, _loc7_)->length));
 	}
 	if ((int64_t)Sequence_curIndex == (int64_t)0) {
@@ -422,21 +423,21 @@ void Sequence_reset(Sequence *self)
 		}
 		self->y = (AS3_NN(Sequence *, self->_seq)->y + (_loc22_ * self->_tileSize));
 		self->height = AS3_UINT((320 - self->y));
-		self->width = AS3_UINT((as3_floor((_t3 = _loc15_, (_t3 + (Math_random() * _loc16_)))) * self->_tileSize));
+		self->width = AS3_UINT((as3_floor((_t4 = _loc15_, (_t4 + (Math_random() * _loc16_)))) * self->_tileSize));
 	}
 	if (((as3_streq(_loc6_, "collapse") && (((Number)self->width / self->height) > ((Number)((AS3_NN(Player *, self->_player)->velocity)->x) / 75))) || (as3_streq(_loc6_, "bomb") && (self->width < (AS3_NN(Player *, self->_player)->velocity)->x))) || (as3_streq(_loc6_, "crane") && ((((int64_t)self->height < (int64_t)32) || ((int64_t)self->width < (int64_t)400))))) {
 		_loc6_ = "roof";
 		Sequence_nextIndex = (uint32_t)(((int64_t)Sequence_curIndex + 1));
 	}
 	if (as3_streq(_loc6_, "crane")) {
-		_t4 = ((Number)self->width / 32), self->width = AS3_UINT(_t4), _t4;
-		_t5 = ((Number)self->width * 32), self->width = AS3_UINT(_t5), _t5;
+		self->width = AS3_UINT(((Number)self->width / 32));
+		self->width = AS3_UINT(((Number)self->width * 32));
 	}
 	_loc9_ = FlxBlock_new(AS3_INT(self->x), AS3_INT(self->y), (uint32_t)(((int64_t)self->width + 8)), self->height, NULL, 0);
 	FlxArray_add((FlxArray *)self->blocks, any_obj(_loc9_));
 	if ((as3_streq(_loc6_, "roof") || as3_streq(_loc6_, "collapse")) || as3_streq(_loc6_, "bomb")) {
 		if (self->y > AS3_NN(Sequence *, self->_seq)->y) {
-			FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)(_t6 = any_to_classref(FlxArray_getRandom((As3List *)self->_antennas)), FlxSprite_new(_t6, AS3_INT((self->x + self->_tileSize)), AS3_INT((self->y - 128)), false, false, 0, 0, 0)));
+			FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)(_t6 = ((_t5 = FlxArray_getRandom((As3List *)self->_antennas)), _t5.tag == ANY_T_CLASS ? any_to_classref(_t5) : NULL), FlxSprite_new(_t6, AS3_INT((self->x + self->_tileSize)), AS3_INT((self->y - 128)), false, false, 0, 0, 0)));
 		}
 		_loc23_ = Math_random();
 		if (_loc23_ < 0.2) {
@@ -512,9 +513,9 @@ void Sequence_reset(Sequence *self)
 		}
 	} else {
 		if (as3_streq(_loc6_, "hallway")) {
-			FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)(_t13 = AS3_INT(self->x), _t14 = AS3_INT(self->y), _t15 = self->width, _t16 = self->_tileSize, CBlock_new(_t13, _t14, _t15, _t16, any_to_classref(FlxArray_getRandom((As3List *)self->_floors)))));
+			FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)(_t13 = AS3_INT(self->x), _t14 = AS3_INT(self->y), _t15 = self->width, _t16 = self->_tileSize, CBlock_new(_t13, _t14, _t15, _t16, ((_t17 = FlxArray_getRandom((As3List *)self->_floors)), _t17.tag == ANY_T_CLASS ? any_to_classref(_t17) : NULL))));
 		} else {
-			FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)(_t17 = AS3_INT(self->x), _t18 = AS3_INT(self->y), _t19 = self->width, _t20 = self->_tileSize, CBlock_new(_t17, _t18, _t19, _t20, any_to_classref(FlxArray_getRandom((As3List *)self->_roofs)))));
+			FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)(_t18 = AS3_INT(self->x), _t19 = AS3_INT(self->y), _t20 = self->width, _t21 = self->_tileSize, CBlock_new(_t18, _t19, _t20, _t21, ((_t22 = FlxArray_getRandom((As3List *)self->_roofs)), _t22.tag == ANY_T_CLASS ? any_to_classref(_t22) : NULL))));
 		}
 		FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)CBlock_new(AS3_INT(self->x), AS3_INT((self->y + self->_tileSize)), self->width, (uint32_t)(((int64_t)self->height - self->_tileSize)), _loc4_));
 		if (as3_streq(_loc6_, "collapse")) {
@@ -529,10 +530,10 @@ void Sequence_reset(Sequence *self)
 	}
 	if (!as3_streq(_loc6_, "hallway")) {
 		if (Math_random() < 0.35) {
-			_loc2_ = AS3_INT((_t21 = ((Number)self->width / 120), (_t21 * ((2 + (Math_random() * 12))))));
+			_loc2_ = AS3_INT((_t23 = ((Number)self->width / 120), (_t23 * ((2 + (Math_random() * 12))))));
 			_loc1_ = 0;
 			while (_loc1_ < _loc2_) {
-				FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)(_t23 = AS3_INT((_t22 = self->x, (_t22 + AS3_INT((Math_random() * (((int64_t)self->width - 8))))))), Dove_new(_t23, AS3_INT((self->y - 8)), self->_player, AS3_INT(self->x))));
+				FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)(_t25 = AS3_INT((_t24 = self->x, (_t24 + AS3_INT((Math_random() * (((int64_t)self->width - 8))))))), Dove_new(_t25, AS3_INT((self->y - 8)), self->_player, AS3_INT(self->x))));
 				_loc1_++;
 			}
 		}
@@ -544,7 +545,7 @@ void Sequence_reset(Sequence *self)
 		FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)_loc21_);
 	}
 	if (as3_streq(_loc6_, "collapse")) {
-		_loc31_ = (_t24 = AS3_INT(self->x), _t25 = self->_player, DemoMgr_new(_t24, _t25, FlxLayer_children((FlxLayer *)self->_layer)));
+		_loc31_ = (_t26 = AS3_INT(self->x), _t27 = self->_player, DemoMgr_new(_t26, _t27, FlxLayer_children((FlxLayer *)self->_layer)));
 		DemoMgr_add((DemoMgr *)_loc31_, (FlxCore *)_loc9_);
 		_loc21_ = FlxEmitter_new(self->x, self->y, self->width, self->height, NULL, 0.01, (-200), 200, (-120), 0, (-720), 720, 400, 0, self->ImgDemoGibs, 50, true, self->_layer);
 		V_FlxCore_kill(_loc21_);
@@ -555,13 +556,13 @@ void Sequence_reset(Sequence *self)
 		_loc1_ = 0;
 		while (_loc1_ < 3) {
 			if (Math_random() < 0.15) {
-				FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)(_t27 = AS3_INT((_t26 = (self->x + ((Number)self->width / 8)), (_t26 + (Math_random() * (((Number)self->width / 2)))))), Obstacle_new(_t27, AS3_INT(self->y), self->_player, true)));
+				FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)(_t29 = AS3_INT((_t28 = (self->x + ((Number)self->width / 8)), (_t28 + (Math_random() * (((Number)self->width / 2)))))), Obstacle_new(_t29, AS3_INT(self->y), self->_player, true)));
 			}
 			_loc1_++;
 		}
 	}
 	if (as3_streq(_loc6_, "hallway")) {
-		_t28 = ((Number)_loc8_ * self->_tileSize), _loc8_ = AS3_INT(_t28), _t28;
+		_loc8_ = AS3_INT(((Number)_loc8_ * self->_tileSize));
 		FlxArray_add((FlxArray *)self->blocks, any_obj(FlxBlock_new(AS3_INT(self->x), (-128), self->width, AS3_UINT(((self->y - _loc8_) + 128)), NULL, 0)));
 		FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)CBlock_new(AS3_INT(self->x), 0, self->width, AS3_UINT((self->y - _loc8_)), _loc4_));
 		_loc2_ = AS3_INT(((Number)((Number)((self->y - _loc8_)) / self->_tileSize) / 2));
@@ -592,7 +593,7 @@ void Sequence_reset(Sequence *self)
 			_loc1_ = 0;
 			while (_loc1_ < 3) {
 				if (Math_random() < 0.65) {
-					FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)(_t30 = AS3_INT((_t29 = (self->x + ((Number)self->width / 8)), (_t29 + (Math_random() * (((Number)self->width / 2)))))), Obstacle_new(_t30, AS3_INT(self->y), self->_player, false)));
+					FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)(_t31 = AS3_INT((_t30 = (self->x + ((Number)self->width / 8)), (_t30 + (Math_random() * (((Number)self->width / 2)))))), Obstacle_new(_t31, AS3_INT(self->y), self->_player, false)));
 				}
 				_loc1_++;
 			}
@@ -603,7 +604,7 @@ void Sequence_reset(Sequence *self)
 		if (_loc32_ > (((Number)self->height / self->_tileSize) - 1)) {
 			_loc32_ = AS3_INT((((Number)self->height / self->_tileSize) - 1));
 		}
-		_t31 = (self->height - ((Number)_loc32_ * self->_tileSize)), self->height = AS3_UINT(_t31), _t31;
+		self->height = AS3_UINT((self->height - ((Number)_loc32_ * self->_tileSize)));
 		self->y += ((Number)_loc32_ * self->_tileSize);
 	}
 	++Sequence_curIndex;

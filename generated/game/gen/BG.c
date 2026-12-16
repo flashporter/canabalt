@@ -68,12 +68,13 @@ void BG_ctor(BG *self, const void *param1, int32_t param2, int32_t param3, bool 
 void BG_update(BG *self)
 {
 	Number _t1;
+	Point *_t2;
 	AS3_SELF(self);
 	V_FlxCore_getScreenXY(self, self->BG___p);
 	if ((self->BG___p->x + self->width) < 0) {
 		if (self->BG___r) {
 			self->x += (_t1 = ((Number)FlxG_width * 10), (_t1 + ((Math_random() * FlxG_width) * 10)));
-			self->scrollFactor->x = (2 + (Math_random() * 3));
+			_t2 = self->scrollFactor, _t2->x = (2 + (Math_random() * 3));
 		} else {
 			self->x += ((Number)self->width * 2);
 		}

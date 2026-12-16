@@ -150,8 +150,9 @@ void Player_stumble(Player *self)
 
 bool Player_hitWall(Player *self)
 {
+	Point *_t1;
 	AS3_SELF(self);
-	self->acceleration->x = (self->velocity->x = 0);
+	_t1 = self->acceleration, _t1->x = (self->velocity->x = 0);
 	FlxG_play(self->SndWall, 1);
 	AS3_STORE_FIELD(const char *, self, self->epitaph, "hitting a wall and tumbling to your death.");
 	return SUPER(FlxSprite_hitWall((FlxSprite *)self));
@@ -176,6 +177,8 @@ bool Player_hitFloor(Player *self)
 void Player_update(Player *self)
 {
 	int32_t _loc1_ = 0;
+	Any _t1;
+	Any _t2;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	if (self->y > 340) {
@@ -246,10 +249,10 @@ void Player_update(Player *self)
 		if (self->_fc > self->_ft) {
 			self->_fc = 0;
 			if (self->_craneFeet) {
-				FlxG_play(any_to_classref(FlxArray_getRandom((As3List *)self->_feetC)), 1);
+				FlxG_play(((_t1 = FlxArray_getRandom((As3List *)self->_feetC)), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL), 1);
 				self->_craneFeet = false;
 			} else {
-				FlxG_play(any_to_classref(FlxArray_getRandom((As3List *)self->_feet)), 1);
+				FlxG_play(((_t2 = FlxArray_getRandom((As3List *)self->_feet)), _t2.tag == ANY_T_CLASS ? any_to_classref(_t2) : NULL), 1);
 			}
 		}
 		if (self->_stumble && self->finished) {

@@ -123,6 +123,8 @@ void PlayState_ctor(PlayState *self)
 	uint32_t _loc8_ = 0;
 	uint32_t _loc6_ = 0;
 	uint32_t _loc7_ = 0;
+	const void *_t1;
+	Number _t2;
 	AS3_STORE_FIELD(const void *, self, self->ImgMothership, &PlayState_ImgMothership_class);
 	AS3_STORE_FIELD(const void *, self, self->ImgPanelDelicious, &PlayState_ImgPanelDelicious_class);
 	AS3_STORE_FIELD(const void *, self, self->Img10, &PlayState_Img10_class);
@@ -216,7 +218,7 @@ void PlayState_ctor(PlayState *self)
 		_loc1_++;
 	}
 	Sequence_curIndex = 0;
-	Sequence_nextIndex = AS3_UINT((3 + (Math_random() * 3)));
+	_t1 = &Sequence_class, (_t2 = (3 + (Math_random() * 3)), Sequence_nextIndex = AS3_UINT(_t2), _t2);
 	Sequence_nextType = 1;
 	AS3_STORE_FIELD(Sequence *, self, self->_seqA, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)Sequence_new(self->_player, self->_shardsA, self->_shardsB)), Sequence));
 	AS3_STORE_FIELD(Sequence *, self, self->_seqB, AS3_AS((void *)FlxState_add((FlxState *)self, (FlxCore *)Sequence_new(self->_player, self->_shardsA, self->_shardsB)), Sequence));

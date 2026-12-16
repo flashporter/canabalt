@@ -76,7 +76,8 @@ void Window_ctor(Window *self, int32_t param1, int32_t param2, uint32_t param3, 
 void Window_update(Window *self)
 {
 	Number _loc1_ = NAN;
-	Number _t1;
+	Point *_t1;
+	Number _t2;
 	AS3_SELF(self);
 	_loc1_ = NAN;
 	if (FlxCore_overlaps((FlxCore *)self, (FlxCore *)self->_player)) {
@@ -92,7 +93,7 @@ void Window_update(Window *self)
 		if (_loc1_ > 0) {
 			_loc1_ = 0;
 		}
-		(AS3_NN(FlxEmitter *, self->_shards)->minVelocity)->y = (_t1 = ((Number)((AS3_NN(Player *, self->_player)->velocity)->y) / 2), (_t1 - (Math_random() * 40)));
+		_t1 = AS3_NN(FlxEmitter *, self->_shards)->minVelocity, _t1->y = (_t2 = ((Number)((AS3_NN(Player *, self->_player)->velocity)->y) / 2), (_t2 - (Math_random() * 40)));
 		(AS3_NN(FlxEmitter *, self->_shards)->maxVelocity)->y = ((AS3_NN(FlxEmitter *, self->_shards)->minVelocity)->y * 3);
 		FlxEmitter_reset((FlxEmitter *)self->_shards);
 	}

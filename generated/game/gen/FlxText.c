@@ -40,7 +40,9 @@ FlxText *FlxText_new(Number param1, Number param2, uint32_t param3, uint32_t par
 
 void FlxText_ctor(FlxText *self, Number param1, Number param2, uint32_t param3, uint32_t param4, const char *param5, uint32_t param6, const char *param7, uint32_t param8, const char *param9, Number param10)
 {
-	Number _t1;
+	TextField *_t1;
+	TextFormat *_t2;
+	Number _t3;
 	SUPER(FlxCore_ctor((FlxCore *)self));
 	self->_ox = (self->x = param1);
 	self->_oy = (self->y = param2);
@@ -59,12 +61,12 @@ void FlxText_ctor(FlxText *self, Number param1, Number param2, uint32_t param3, 
 	AS3_NN(TextField *, self->_tf)->embedFonts = true;
 	AS3_NN(TextField *, self->_tf)->selectable = false;
 	AS3_NN(TextField *, self->_tf)->sharpness = 100;
-	TextField_set_defaultTextFormat(self->_tf, TextFormat_new(param7, any_num(param8), any_num(param6), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, param9, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	_t1 = self->_tf, TextField_set_defaultTextFormat(_t1, (_t2 = TextFormat_new(param7, any_num(param8), any_num(param6), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, param9, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 	TextField_set_text(self->_tf, param5);
 	AS3_STORE_FIELD(Matrix *, self, self->_mtx, as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)));
 	Matrix_translate((Matrix *)self->_mtx, (-(Number)(AS3_SAR((int32_t)(self->width), 1))), (-(Number)(AS3_SAR((int32_t)(self->height), 1))));
 	Matrix_rotate((Matrix *)self->_mtx, ((Math_PI * 2) * (((Number)self->angle / 360))));
-	_t1 = (as3_floor(self->x) + (AS3_SAR((int32_t)(self->width), 1))), Matrix_translate((Matrix *)self->_mtx, _t1, (as3_floor(self->y) + (AS3_SAR((int32_t)(self->height), 1))));
+	_t3 = (as3_floor(self->x) + (AS3_SAR((int32_t)(self->width), 1))), Matrix_translate((Matrix *)self->_mtx, _t3, (as3_floor(self->y) + (AS3_SAR((int32_t)(self->height), 1))));
 }
 
 void FlxText_setColor(FlxText *self, uint32_t param1)
