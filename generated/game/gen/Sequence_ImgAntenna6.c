@@ -126,6 +126,7 @@ static const As3GcRef Sequence_ImgAntenna6_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgAntenna6, opaqueBackground), 1},
 	{(uint16_t)offsetof(Sequence_ImgAntenna6, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgAntenna6, scale9Grid), 0},
+	{(uint16_t)offsetof(Sequence_ImgAntenna6, _clipBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgAntenna6, _cacheBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgAntenna6, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgAntenna6, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Sequence_ImgAntenna6_class = {
 	"Sequence_ImgAntenna6", &BitmapAsset_class, (void *(*)(void))Sequence_ImgAntenna6_new,
 	.gvt = &Sequence_ImgAntenna6_gvt,
 	.gcRefs = Sequence_ImgAntenna6_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Sequence_ImgAntenna6 *Sequence_ImgAntenna6_new(void)

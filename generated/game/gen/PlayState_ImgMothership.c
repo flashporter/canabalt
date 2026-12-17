@@ -126,6 +126,7 @@ static const As3GcRef PlayState_ImgMothership_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_ImgMothership, opaqueBackground), 1},
 	{(uint16_t)offsetof(PlayState_ImgMothership, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_ImgMothership, scale9Grid), 0},
+	{(uint16_t)offsetof(PlayState_ImgMothership, _clipBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgMothership, _cacheBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgMothership, _ct), 0},
 	{(uint16_t)offsetof(PlayState_ImgMothership, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class PlayState_ImgMothership_class = {
 	"PlayState_ImgMothership", &BitmapAsset_class, (void *(*)(void))PlayState_ImgMothership_new,
 	.gvt = &PlayState_ImgMothership_gvt,
 	.gcRefs = PlayState_ImgMothership_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 PlayState_ImgMothership *PlayState_ImgMothership_new(void)

@@ -126,6 +126,7 @@ static const As3GcRef PlayState_ImgGameOver_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_ImgGameOver, opaqueBackground), 1},
 	{(uint16_t)offsetof(PlayState_ImgGameOver, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_ImgGameOver, scale9Grid), 0},
+	{(uint16_t)offsetof(PlayState_ImgGameOver, _clipBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgGameOver, _cacheBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgGameOver, _ct), 0},
 	{(uint16_t)offsetof(PlayState_ImgGameOver, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class PlayState_ImgGameOver_class = {
 	"PlayState_ImgGameOver", &BitmapAsset_class, (void *(*)(void))PlayState_ImgGameOver_new,
 	.gvt = &PlayState_ImgGameOver_gvt,
 	.gcRefs = PlayState_ImgGameOver_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 PlayState_ImgGameOver *PlayState_ImgGameOver_new(void)

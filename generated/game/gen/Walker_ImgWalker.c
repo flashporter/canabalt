@@ -126,6 +126,7 @@ static const As3GcRef Walker_ImgWalker_gcRefs[] = {
 	{(uint16_t)offsetof(Walker_ImgWalker, opaqueBackground), 1},
 	{(uint16_t)offsetof(Walker_ImgWalker, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Walker_ImgWalker, scale9Grid), 0},
+	{(uint16_t)offsetof(Walker_ImgWalker, _clipBd), 0},
 	{(uint16_t)offsetof(Walker_ImgWalker, _cacheBd), 0},
 	{(uint16_t)offsetof(Walker_ImgWalker, _ct), 0},
 	{(uint16_t)offsetof(Walker_ImgWalker, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Walker_ImgWalker_class = {
 	"Walker_ImgWalker", &BitmapAsset_class, (void *(*)(void))Walker_ImgWalker_new,
 	.gvt = &Walker_ImgWalker_gvt,
 	.gcRefs = Walker_ImgWalker_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Walker_ImgWalker *Walker_ImgWalker_new(void)

@@ -43,6 +43,7 @@ static const As3GcRef Canabalt_gcRefs[] = {
 	{(uint16_t)offsetof(Canabalt, opaqueBackground), 1},
 	{(uint16_t)offsetof(Canabalt, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Canabalt, scale9Grid), 0},
+	{(uint16_t)offsetof(Canabalt, _clipBd), 0},
 	{(uint16_t)offsetof(Canabalt, _cacheBd), 0},
 	{(uint16_t)offsetof(Canabalt, _ct), 0},
 	{(uint16_t)offsetof(Canabalt, focusRect), 1},
@@ -95,7 +96,7 @@ const As3Class Canabalt_class = {
 	"Canabalt", &FlxGame_class, (void *(*)(void))Canabalt_new,
 	.gvt = &Canabalt_gvt,
 	.gcRefs = Canabalt_gcRefs,
-	.gcRefCount = 60,
+	.gcRefCount = 61,
 };
 
 Canabalt *Canabalt_new(void)

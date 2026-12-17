@@ -126,6 +126,7 @@ static const As3GcRef FlxFactory_ImgBit_gcRefs[] = {
 	{(uint16_t)offsetof(FlxFactory_ImgBit, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxFactory_ImgBit, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxFactory_ImgBit, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxFactory_ImgBit, _clipBd), 0},
 	{(uint16_t)offsetof(FlxFactory_ImgBit, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxFactory_ImgBit, _ct), 0},
 	{(uint16_t)offsetof(FlxFactory_ImgBit, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class FlxFactory_ImgBit_class = {
 	"FlxFactory_ImgBit", &BitmapAsset_class, (void *(*)(void))FlxFactory_ImgBit_new,
 	.gvt = &FlxFactory_ImgBit_gvt,
 	.gcRefs = FlxFactory_ImgBit_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 FlxFactory_ImgBit *FlxFactory_ImgBit_new(void)

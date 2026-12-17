@@ -126,6 +126,7 @@ static const As3GcRef MenuState_ImgIPhone2_gcRefs[] = {
 	{(uint16_t)offsetof(MenuState_ImgIPhone2, opaqueBackground), 1},
 	{(uint16_t)offsetof(MenuState_ImgIPhone2, accessibilityProperties), 1},
 	{(uint16_t)offsetof(MenuState_ImgIPhone2, scale9Grid), 0},
+	{(uint16_t)offsetof(MenuState_ImgIPhone2, _clipBd), 0},
 	{(uint16_t)offsetof(MenuState_ImgIPhone2, _cacheBd), 0},
 	{(uint16_t)offsetof(MenuState_ImgIPhone2, _ct), 0},
 	{(uint16_t)offsetof(MenuState_ImgIPhone2, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class MenuState_ImgIPhone2_class = {
 	"MenuState_ImgIPhone2", &BitmapAsset_class, (void *(*)(void))MenuState_ImgIPhone2_new,
 	.gvt = &MenuState_ImgIPhone2_gvt,
 	.gcRefs = MenuState_ImgIPhone2_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 MenuState_ImgIPhone2 *MenuState_ImgIPhone2_new(void)

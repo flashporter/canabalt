@@ -46,6 +46,7 @@ static const As3GcRef FlxFactory_gcRefs[] = {
 	{(uint16_t)offsetof(FlxFactory, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxFactory, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxFactory, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxFactory, _clipBd), 0},
 	{(uint16_t)offsetof(FlxFactory, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxFactory, _ct), 0},
 	{(uint16_t)offsetof(FlxFactory, focusRect), 1},
@@ -73,7 +74,7 @@ const As3Class FlxFactory_class = {
 	"FlxFactory", &MovieClip_class, (void *(*)(void))FlxFactory_new,
 	.gvt = &FlxFactory_gvt,
 	.gcRefs = FlxFactory_gcRefs,
-	.gcRefCount = 36,
+	.gcRefCount = 37,
 };
 
 FlxFactory *FlxFactory_new(void)

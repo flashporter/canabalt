@@ -126,6 +126,7 @@ static const As3GcRef Sequence_ImgCrane2_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgCrane2, opaqueBackground), 1},
 	{(uint16_t)offsetof(Sequence_ImgCrane2, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgCrane2, scale9Grid), 0},
+	{(uint16_t)offsetof(Sequence_ImgCrane2, _clipBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgCrane2, _cacheBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgCrane2, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgCrane2, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Sequence_ImgCrane2_class = {
 	"Sequence_ImgCrane2", &BitmapAsset_class, (void *(*)(void))Sequence_ImgCrane2_new,
 	.gvt = &Sequence_ImgCrane2_gvt,
 	.gcRefs = Sequence_ImgCrane2_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Sequence_ImgCrane2 *Sequence_ImgCrane2_new(void)

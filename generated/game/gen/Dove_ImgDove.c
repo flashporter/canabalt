@@ -126,6 +126,7 @@ static const As3GcRef Dove_ImgDove_gcRefs[] = {
 	{(uint16_t)offsetof(Dove_ImgDove, opaqueBackground), 1},
 	{(uint16_t)offsetof(Dove_ImgDove, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Dove_ImgDove, scale9Grid), 0},
+	{(uint16_t)offsetof(Dove_ImgDove, _clipBd), 0},
 	{(uint16_t)offsetof(Dove_ImgDove, _cacheBd), 0},
 	{(uint16_t)offsetof(Dove_ImgDove, _ct), 0},
 	{(uint16_t)offsetof(Dove_ImgDove, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Dove_ImgDove_class = {
 	"Dove_ImgDove", &BitmapAsset_class, (void *(*)(void))Dove_ImgDove_new,
 	.gvt = &Dove_ImgDove_gvt,
 	.gcRefs = Dove_ImgDove_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Dove_ImgDove *Dove_ImgDove_new(void)

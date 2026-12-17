@@ -126,6 +126,7 @@ static const As3GcRef FlxFactory_ImgBar_gcRefs[] = {
 	{(uint16_t)offsetof(FlxFactory_ImgBar, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxFactory_ImgBar, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxFactory_ImgBar, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxFactory_ImgBar, _clipBd), 0},
 	{(uint16_t)offsetof(FlxFactory_ImgBar, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxFactory_ImgBar, _ct), 0},
 	{(uint16_t)offsetof(FlxFactory_ImgBar, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class FlxFactory_ImgBar_class = {
 	"FlxFactory_ImgBar", &BitmapAsset_class, (void *(*)(void))FlxFactory_ImgBar_new,
 	.gvt = &FlxFactory_ImgBar_gvt,
 	.gcRefs = FlxFactory_ImgBar_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 FlxFactory_ImgBar *FlxFactory_ImgBar_new(void)

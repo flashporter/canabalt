@@ -126,6 +126,7 @@ static const As3GcRef MenuState_ImgCursor_gcRefs[] = {
 	{(uint16_t)offsetof(MenuState_ImgCursor, opaqueBackground), 1},
 	{(uint16_t)offsetof(MenuState_ImgCursor, accessibilityProperties), 1},
 	{(uint16_t)offsetof(MenuState_ImgCursor, scale9Grid), 0},
+	{(uint16_t)offsetof(MenuState_ImgCursor, _clipBd), 0},
 	{(uint16_t)offsetof(MenuState_ImgCursor, _cacheBd), 0},
 	{(uint16_t)offsetof(MenuState_ImgCursor, _ct), 0},
 	{(uint16_t)offsetof(MenuState_ImgCursor, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class MenuState_ImgCursor_class = {
 	"MenuState_ImgCursor", &BitmapAsset_class, (void *(*)(void))MenuState_ImgCursor_new,
 	.gvt = &MenuState_ImgCursor_gvt,
 	.gcRefs = MenuState_ImgCursor_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 MenuState_ImgCursor *MenuState_ImgCursor_new(void)

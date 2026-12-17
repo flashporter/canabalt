@@ -126,6 +126,7 @@ static const As3GcRef PlayState_ImgPanelDelicious_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, opaqueBackground), 1},
 	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, scale9Grid), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, _clipBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, _cacheBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, _ct), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelDelicious, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class PlayState_ImgPanelDelicious_class = {
 	"PlayState_ImgPanelDelicious", &BitmapAsset_class, (void *(*)(void))PlayState_ImgPanelDelicious_new,
 	.gvt = &PlayState_ImgPanelDelicious_gvt,
 	.gcRefs = PlayState_ImgPanelDelicious_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 PlayState_ImgPanelDelicious *PlayState_ImgPanelDelicious_new(void)

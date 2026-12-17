@@ -126,6 +126,7 @@ static const As3GcRef Canabalt_ImgFrame_gcRefs[] = {
 	{(uint16_t)offsetof(Canabalt_ImgFrame, opaqueBackground), 1},
 	{(uint16_t)offsetof(Canabalt_ImgFrame, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Canabalt_ImgFrame, scale9Grid), 0},
+	{(uint16_t)offsetof(Canabalt_ImgFrame, _clipBd), 0},
 	{(uint16_t)offsetof(Canabalt_ImgFrame, _cacheBd), 0},
 	{(uint16_t)offsetof(Canabalt_ImgFrame, _ct), 0},
 	{(uint16_t)offsetof(Canabalt_ImgFrame, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class Canabalt_ImgFrame_class = {
 	"Canabalt_ImgFrame", &BitmapAsset_class, (void *(*)(void))Canabalt_ImgFrame_new,
 	.gvt = &Canabalt_ImgFrame_gvt,
 	.gcRefs = Canabalt_ImgFrame_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 Canabalt_ImgFrame *Canabalt_ImgFrame_new(void)
