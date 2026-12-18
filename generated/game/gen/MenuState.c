@@ -45,6 +45,7 @@ static const As3GcRef MenuState_gcRefs[] = {
 	{(uint16_t)offsetof(MenuState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(MenuState, scale9Grid), 0},
 	{(uint16_t)offsetof(MenuState, _clipBd), 0},
+	{(uint16_t)offsetof(MenuState, _filterBd), 0},
 	{(uint16_t)offsetof(MenuState, _cacheBd), 0},
 	{(uint16_t)offsetof(MenuState, _ct), 0},
 	{(uint16_t)offsetof(MenuState, focusRect), 1},
@@ -70,7 +71,7 @@ const As3Class MenuState_class = {
 	"MenuState", &FlxState_class, (void *(*)(void))MenuState_new,
 	.gvt = &MenuState_gvt,
 	.gcRefs = MenuState_gcRefs,
-	.gcRefCount = 34,
+	.gcRefCount = 35,
 };
 
 MenuState *MenuState_new(void)

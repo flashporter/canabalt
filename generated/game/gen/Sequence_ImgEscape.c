@@ -127,6 +127,7 @@ static const As3GcRef Sequence_ImgEscape_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgEscape, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgEscape, scale9Grid), 0},
 	{(uint16_t)offsetof(Sequence_ImgEscape, _clipBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgEscape, _filterBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgEscape, _cacheBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgEscape, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgEscape, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Sequence_ImgEscape_class = {
 	"Sequence_ImgEscape", &BitmapAsset_class, (void *(*)(void))Sequence_ImgEscape_new,
 	.gvt = &Sequence_ImgEscape_gvt,
 	.gcRefs = Sequence_ImgEscape_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Sequence_ImgEscape *Sequence_ImgEscape_new(void)

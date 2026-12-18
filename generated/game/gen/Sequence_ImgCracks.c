@@ -127,6 +127,7 @@ static const As3GcRef Sequence_ImgCracks_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgCracks, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgCracks, scale9Grid), 0},
 	{(uint16_t)offsetof(Sequence_ImgCracks, _clipBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgCracks, _filterBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgCracks, _cacheBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgCracks, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgCracks, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Sequence_ImgCracks_class = {
 	"Sequence_ImgCracks", &BitmapAsset_class, (void *(*)(void))Sequence_ImgCracks_new,
 	.gvt = &Sequence_ImgCracks_gvt,
 	.gcRefs = Sequence_ImgCracks_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Sequence_ImgCracks *Sequence_ImgCracks_new(void)

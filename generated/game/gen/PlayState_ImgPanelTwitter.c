@@ -127,6 +127,7 @@ static const As3GcRef PlayState_ImgPanelTwitter_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, _clipBd), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, _filterBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, _cacheBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, _ct), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelTwitter, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class PlayState_ImgPanelTwitter_class = {
 	"PlayState_ImgPanelTwitter", &BitmapAsset_class, (void *(*)(void))PlayState_ImgPanelTwitter_new,
 	.gvt = &PlayState_ImgPanelTwitter_gvt,
 	.gcRefs = PlayState_ImgPanelTwitter_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 PlayState_ImgPanelTwitter *PlayState_ImgPanelTwitter_new(void)

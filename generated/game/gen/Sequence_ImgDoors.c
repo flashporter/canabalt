@@ -127,6 +127,7 @@ static const As3GcRef Sequence_ImgDoors_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgDoors, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgDoors, scale9Grid), 0},
 	{(uint16_t)offsetof(Sequence_ImgDoors, _clipBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgDoors, _filterBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgDoors, _cacheBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgDoors, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgDoors, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Sequence_ImgDoors_class = {
 	"Sequence_ImgDoors", &BitmapAsset_class, (void *(*)(void))Sequence_ImgDoors_new,
 	.gvt = &Sequence_ImgDoors_gvt,
 	.gcRefs = Sequence_ImgDoors_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Sequence_ImgDoors *Sequence_ImgDoors_new(void)

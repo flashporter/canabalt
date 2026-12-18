@@ -127,6 +127,7 @@ static const As3GcRef Jet_ImgJet_gcRefs[] = {
 	{(uint16_t)offsetof(Jet_ImgJet, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Jet_ImgJet, scale9Grid), 0},
 	{(uint16_t)offsetof(Jet_ImgJet, _clipBd), 0},
+	{(uint16_t)offsetof(Jet_ImgJet, _filterBd), 0},
 	{(uint16_t)offsetof(Jet_ImgJet, _cacheBd), 0},
 	{(uint16_t)offsetof(Jet_ImgJet, _ct), 0},
 	{(uint16_t)offsetof(Jet_ImgJet, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Jet_ImgJet_class = {
 	"Jet_ImgJet", &BitmapAsset_class, (void *(*)(void))Jet_ImgJet_new,
 	.gvt = &Jet_ImgJet_gvt,
 	.gcRefs = Jet_ImgJet_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Jet_ImgJet *Jet_ImgJet_new(void)

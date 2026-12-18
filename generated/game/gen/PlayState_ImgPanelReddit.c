@@ -127,6 +127,7 @@ static const As3GcRef PlayState_ImgPanelReddit_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_ImgPanelReddit, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_ImgPanelReddit, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelReddit, _clipBd), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelReddit, _filterBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelReddit, _cacheBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelReddit, _ct), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelReddit, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class PlayState_ImgPanelReddit_class = {
 	"PlayState_ImgPanelReddit", &BitmapAsset_class, (void *(*)(void))PlayState_ImgPanelReddit_new,
 	.gvt = &PlayState_ImgPanelReddit_gvt,
 	.gcRefs = PlayState_ImgPanelReddit_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 PlayState_ImgPanelReddit *PlayState_ImgPanelReddit_new(void)

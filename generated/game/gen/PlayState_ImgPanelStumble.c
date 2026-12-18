@@ -127,6 +127,7 @@ static const As3GcRef PlayState_ImgPanelStumble_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_ImgPanelStumble, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_ImgPanelStumble, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelStumble, _clipBd), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelStumble, _filterBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelStumble, _cacheBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelStumble, _ct), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelStumble, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class PlayState_ImgPanelStumble_class = {
 	"PlayState_ImgPanelStumble", &BitmapAsset_class, (void *(*)(void))PlayState_ImgPanelStumble_new,
 	.gvt = &PlayState_ImgPanelStumble_gvt,
 	.gcRefs = PlayState_ImgPanelStumble_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 PlayState_ImgPanelStumble *PlayState_ImgPanelStumble_new(void)

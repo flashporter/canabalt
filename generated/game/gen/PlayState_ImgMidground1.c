@@ -127,6 +127,7 @@ static const As3GcRef PlayState_ImgMidground1_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_ImgMidground1, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_ImgMidground1, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState_ImgMidground1, _clipBd), 0},
+	{(uint16_t)offsetof(PlayState_ImgMidground1, _filterBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgMidground1, _cacheBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgMidground1, _ct), 0},
 	{(uint16_t)offsetof(PlayState_ImgMidground1, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class PlayState_ImgMidground1_class = {
 	"PlayState_ImgMidground1", &BitmapAsset_class, (void *(*)(void))PlayState_ImgMidground1_new,
 	.gvt = &PlayState_ImgMidground1_gvt,
 	.gcRefs = PlayState_ImgMidground1_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 PlayState_ImgMidground1 *PlayState_ImgMidground1_new(void)

@@ -72,8 +72,8 @@ void DemoMgr_ctor(DemoMgr *self, int32_t param1, Player *param2, FlxArray *param
 	AS3_STORE_FIELD(Player *, self, self->DemoMgr___p, param2);
 	AS3_STORE_FIELD(FlxArray *, self, self->_c, FlxArray_new());
 	_loc4_ = 0;
-	while (_loc4_ < AS3_NN(As3List *, ((As3List *)param3))->length) {
-		List_push(AS3_NN(As3List *, ((As3List *)self->_c)), List_get(((As3List *)param3), (int32_t)(_loc4_)));
+	while (_loc4_ < List_length(AS3_NN(As3List *, ((As3List *)param3)))) {
+		List_push(AS3_NN(As3List *, ((As3List *)self->_c)), List_getU(((As3List *)param3), _loc4_));
 		_loc4_++;
 	}
 	self->maxVelocity->y = 300;
@@ -100,15 +100,15 @@ void DemoMgr_update(DemoMgr *self)
 			self->_go = true;
 			FlxG_play(self->SndCrumble, 1);
 			FlxG_quake(0.005, 3);
-			dyn_callv_site(&_dx1, &DemoMgr_class, List_get(((As3List *)self->_c), (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, ((As3List *)self->_c))->length) - 1))), "reset", 0, NULL);
+			dyn_callv_site(&_dx1, &DemoMgr_class, List_getN(((As3List *)self->_c), (Number)(((int64_t)(List_length(AS3_NN(As3List *, ((As3List *)self->_c)))) - 1))), "reset", 0, NULL);
 		}
 	}
 	if (self->_go) {
 		_loc1_ = self->y;
 		SUPER(FlxSprite_update((FlxSprite *)self));
 		_loc2_ = 0;
-		while (_loc2_ < AS3_NN(As3List *, ((As3List *)self->_c))->length) {
-			dyn_set_site(&_dx2, &DemoMgr_class, List_get(((As3List *)self->_c), (int32_t)(_loc2_)), "y", any_add(dyn_get_site(&_dx2, &DemoMgr_class, List_get(((As3List *)self->_c), (int32_t)(_loc2_)), "y"), any_num((self->y - _loc1_))));
+		while (_loc2_ < List_length(AS3_NN(As3List *, ((As3List *)self->_c)))) {
+			dyn_set_site(&_dx2, &DemoMgr_class, List_getU(((As3List *)self->_c), _loc2_), "y", any_add(dyn_get_site(&_dx2, &DemoMgr_class, List_getU(((As3List *)self->_c), _loc2_), "y"), any_num((self->y - _loc1_))));
 			_loc2_++;
 		}
 	}

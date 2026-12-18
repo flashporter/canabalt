@@ -47,6 +47,7 @@ static const As3GcRef FlxFactory_gcRefs[] = {
 	{(uint16_t)offsetof(FlxFactory, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxFactory, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxFactory, _clipBd), 0},
+	{(uint16_t)offsetof(FlxFactory, _filterBd), 0},
 	{(uint16_t)offsetof(FlxFactory, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxFactory, _ct), 0},
 	{(uint16_t)offsetof(FlxFactory, focusRect), 1},
@@ -74,7 +75,7 @@ const As3Class FlxFactory_class = {
 	"FlxFactory", &MovieClip_class, (void *(*)(void))FlxFactory_new,
 	.gvt = &FlxFactory_gvt,
 	.gcRefs = FlxFactory_gcRefs,
-	.gcRefCount = 37,
+	.gcRefCount = 38,
 };
 
 FlxFactory *FlxFactory_new(void)
@@ -177,7 +178,7 @@ void FlxFactory_onEnterFrame(FlxFactory *self, Event *param1)
 			_loc4_ = as3_newv(_loc3_, 0, NULL);
 			DisplayObjectContainer_addChild((DisplayObjectContainer *)self, AS3_AS(any_to_inst(_loc4_), DisplayObject));
 		}
-		_loc2_ = (int32_t)(uint32_t)(((int64_t)(AS3_NN(As3List *, self->bits)->length) - 1));
+		_loc2_ = (int32_t)(uint32_t)(((int64_t)(List_length(AS3_NN(As3List *, self->bits))) - 1));
 		while (_loc2_ >= 0) {
 			List_pop(AS3_NN(As3List *, self->bits));
 			_loc2_--;
@@ -186,8 +187,8 @@ void FlxFactory_onEnterFrame(FlxFactory *self, Event *param1)
 	} else {
 		_loc5_ = AS3_UINT((((Number)(AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)self)))->bytesLoaded) / (AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)self)))->bytesTotal)) * 10));
 		_loc2_ = 0;
-		while ((_loc2_ < _loc5_) && (_loc2_ < AS3_NN(As3List *, self->bits)->length)) {
-			dyn_set_site(&_dx1, &FlxFactory_class, List_get(self->bits, AS3_INT(_loc2_)), "visible", any_bool(true));
+		while ((_loc2_ < _loc5_) && (_loc2_ < List_length(AS3_NN(As3List *, self->bits)))) {
+			dyn_set_site(&_dx1, &FlxFactory_class, List_getN(self->bits, _loc2_), "visible", any_bool(true));
 			_loc2_++;
 		}
 	}

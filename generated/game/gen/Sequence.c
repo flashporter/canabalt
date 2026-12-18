@@ -360,9 +360,9 @@ void Sequence_reset(Sequence *self)
 	_loc6_ = "roof";
 	_loc7_ = LIST(any_str("hallway"), any_str("collapse"), any_str("bomb"), any_str("crane"));
 	if (Sequence_curIndex == Sequence_nextIndex) {
-		_loc6_ = any_coerce_str(List_get(_loc7_, (int32_t)(Sequence_nextType)));
+		_loc6_ = any_coerce_str(List_getU(_loc7_, Sequence_nextType));
 		Sequence_nextIndex = AS3_UINT((_t3 = Sequence_nextIndex, (_t3 + (3 + (Math_random() * 5)))));
-		Sequence_nextType = AS3_UINT((Math_random() * AS3_NN(As3List *, _loc7_)->length));
+		Sequence_nextType = AS3_UINT((Math_random() * List_length(AS3_NN(As3List *, _loc7_))));
 	}
 	if ((int64_t)Sequence_curIndex == (int64_t)0) {
 		self->x = ((Number)(-4) * self->_tileSize);
@@ -478,7 +478,7 @@ void Sequence_reset(Sequence *self)
 			_loc20_ = Bomb_new(AS3_INT((self->x + ((Number)self->width / 2))), AS3_INT(self->y), self->_player, _loc27_, self);
 			FlxLayer_add((FlxLayer *)self->_layer, (FlxCore *)_loc20_);
 			_loc1_ = 0;
-			while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, ((As3List *)_loc27_))->length)) {
+			while ((int64_t)_loc1_ < (int64_t)(List_length(AS3_NN(As3List *, ((As3List *)_loc27_))))) {
 				FlxLayer_add((FlxLayer *)self->_layer, AS3_ITEM_TO(FlxCore *, List_get(((As3List *)_loc27_), _loc1_), List_getObj(((As3List *)_loc27_), _loc1_), &FlxCore_class));
 				_loc1_++;
 			}

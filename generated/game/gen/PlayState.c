@@ -48,6 +48,7 @@ static const As3GcRef PlayState_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState, _clipBd), 0},
+	{(uint16_t)offsetof(PlayState, _filterBd), 0},
 	{(uint16_t)offsetof(PlayState, _cacheBd), 0},
 	{(uint16_t)offsetof(PlayState, _ct), 0},
 	{(uint16_t)offsetof(PlayState, focusRect), 1},
@@ -95,7 +96,7 @@ const As3Class PlayState_class = {
 	"PlayState", &FlxState_class, (void *(*)(void))PlayState_new,
 	.gvt = &PlayState_gvt,
 	.gcRefs = PlayState_gcRefs,
-	.gcRefCount = 56,
+	.gcRefCount = 57,
 };
 
 PlayState *PlayState_new(void)
@@ -227,8 +228,8 @@ void PlayState_ctor(PlayState *self)
 	Sequence_init((Sequence *)self->_seqB, self->_seqA);
 	_loc1_ = 0;
 	while (_loc1_ < _loc6_) {
-		FlxState_add((FlxState *)self, AS3_ITEM_TO(FlxCore *, List_get(((As3List *)self->_shardsA), (int32_t)(_loc1_)), List_getObj(((As3List *)self->_shardsA), (int32_t)(_loc1_)), &FlxCore_class));
-		FlxState_add((FlxState *)self, AS3_ITEM_TO(FlxCore *, List_get(((As3List *)self->_shardsB), (int32_t)(_loc1_)), List_getObj(((As3List *)self->_shardsB), (int32_t)(_loc1_)), &FlxCore_class));
+		FlxState_add((FlxState *)self, AS3_ANY_TO(FlxCore *, List_getU(((As3List *)self->_shardsA), _loc1_), &FlxCore_class));
+		FlxState_add((FlxState *)self, AS3_ANY_TO(FlxCore *, List_getU(((As3List *)self->_shardsB), _loc1_), &FlxCore_class));
 		_loc1_++;
 	}
 	FlxState_add((FlxState *)self, (FlxCore *)self->_player);

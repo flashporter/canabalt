@@ -127,6 +127,7 @@ static const As3GcRef Sequence_ImgSlope_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgSlope, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgSlope, scale9Grid), 0},
 	{(uint16_t)offsetof(Sequence_ImgSlope, _clipBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgSlope, _filterBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgSlope, _cacheBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgSlope, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgSlope, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Sequence_ImgSlope_class = {
 	"Sequence_ImgSlope", &BitmapAsset_class, (void *(*)(void))Sequence_ImgSlope_new,
 	.gvt = &Sequence_ImgSlope_gvt,
 	.gcRefs = Sequence_ImgSlope_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Sequence_ImgSlope *Sequence_ImgSlope_new(void)

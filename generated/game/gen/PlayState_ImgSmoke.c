@@ -127,6 +127,7 @@ static const As3GcRef PlayState_ImgSmoke_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_ImgSmoke, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_ImgSmoke, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState_ImgSmoke, _clipBd), 0},
+	{(uint16_t)offsetof(PlayState_ImgSmoke, _filterBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgSmoke, _cacheBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgSmoke, _ct), 0},
 	{(uint16_t)offsetof(PlayState_ImgSmoke, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class PlayState_ImgSmoke_class = {
 	"PlayState_ImgSmoke", &BitmapAsset_class, (void *(*)(void))PlayState_ImgSmoke_new,
 	.gvt = &PlayState_ImgSmoke_gvt,
 	.gcRefs = PlayState_ImgSmoke_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 PlayState_ImgSmoke *PlayState_ImgSmoke_new(void)

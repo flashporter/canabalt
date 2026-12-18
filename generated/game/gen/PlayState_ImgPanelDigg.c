@@ -127,6 +127,7 @@ static const As3GcRef PlayState_ImgPanelDigg_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_ImgPanelDigg, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_ImgPanelDigg, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelDigg, _clipBd), 0},
+	{(uint16_t)offsetof(PlayState_ImgPanelDigg, _filterBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelDigg, _cacheBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelDigg, _ct), 0},
 	{(uint16_t)offsetof(PlayState_ImgPanelDigg, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class PlayState_ImgPanelDigg_class = {
 	"PlayState_ImgPanelDigg", &BitmapAsset_class, (void *(*)(void))PlayState_ImgPanelDigg_new,
 	.gvt = &PlayState_ImgPanelDigg_gvt,
 	.gcRefs = PlayState_ImgPanelDigg_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 PlayState_ImgPanelDigg *PlayState_ImgPanelDigg_new(void)

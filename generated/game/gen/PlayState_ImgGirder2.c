@@ -127,6 +127,7 @@ static const As3GcRef PlayState_ImgGirder2_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_ImgGirder2, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_ImgGirder2, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState_ImgGirder2, _clipBd), 0},
+	{(uint16_t)offsetof(PlayState_ImgGirder2, _filterBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgGirder2, _cacheBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgGirder2, _ct), 0},
 	{(uint16_t)offsetof(PlayState_ImgGirder2, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class PlayState_ImgGirder2_class = {
 	"PlayState_ImgGirder2", &BitmapAsset_class, (void *(*)(void))PlayState_ImgGirder2_new,
 	.gvt = &PlayState_ImgGirder2_gvt,
 	.gcRefs = PlayState_ImgGirder2_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 PlayState_ImgGirder2 *PlayState_ImgGirder2_new(void)

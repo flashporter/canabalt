@@ -119,10 +119,10 @@ void Bomb_update(Bomb *self)
 			FlxEmitter_reset((FlxEmitter *)self->_e);
 			FlxG_quake(0.065, 0.15);
 			_loc1_ = 0;
-			while (_loc1_ < AS3_NN(As3List *, ((As3List *)self->_en))->length) {
-				dyn_set_site(&_dx1, &Bomb_class, List_get(((As3List *)self->_en), (int32_t)(_loc1_)), "x", any_num(((self->x - 16) + ((Number)_loc1_ * 8))));
-				_t1 = List_get(((As3List *)self->_en), (int32_t)(_loc1_)), dyn_set_site(&_dx2, &Bomb_class, _t1, "y", any_num((_t2 = ((int64_t)self->_y + 12), (_t2 + (Math_random() * 8)))));
-				dyn_callv_site(&_dx3, &Bomb_class, List_get(((As3List *)self->_en), (int32_t)(_loc1_)), "randomFrame", 0, NULL);
+			while (_loc1_ < List_length(AS3_NN(As3List *, ((As3List *)self->_en)))) {
+				dyn_set_site(&_dx1, &Bomb_class, List_getU(((As3List *)self->_en), _loc1_), "x", any_num(((self->x - 16) + ((Number)_loc1_ * 8))));
+				_t1 = List_getU(((As3List *)self->_en), _loc1_), dyn_set_site(&_dx2, &Bomb_class, _t1, "y", any_num((_t2 = ((int64_t)self->_y + 12), (_t2 + (Math_random() * 8)))));
+				dyn_callv_site(&_dx3, &Bomb_class, List_getU(((As3List *)self->_en), _loc1_), "randomFrame", 0, NULL);
 				_loc1_++;
 			}
 			FlxG_play(self->SndBombHit, 1);

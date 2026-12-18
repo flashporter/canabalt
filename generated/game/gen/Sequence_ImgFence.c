@@ -127,6 +127,7 @@ static const As3GcRef Sequence_ImgFence_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgFence, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgFence, scale9Grid), 0},
 	{(uint16_t)offsetof(Sequence_ImgFence, _clipBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgFence, _filterBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgFence, _cacheBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgFence, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgFence, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Sequence_ImgFence_class = {
 	"Sequence_ImgFence", &BitmapAsset_class, (void *(*)(void))Sequence_ImgFence_new,
 	.gvt = &Sequence_ImgFence_gvt,
 	.gcRefs = Sequence_ImgFence_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Sequence_ImgFence *Sequence_ImgFence_new(void)

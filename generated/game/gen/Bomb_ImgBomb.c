@@ -127,6 +127,7 @@ static const As3GcRef Bomb_ImgBomb_gcRefs[] = {
 	{(uint16_t)offsetof(Bomb_ImgBomb, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Bomb_ImgBomb, scale9Grid), 0},
 	{(uint16_t)offsetof(Bomb_ImgBomb, _clipBd), 0},
+	{(uint16_t)offsetof(Bomb_ImgBomb, _filterBd), 0},
 	{(uint16_t)offsetof(Bomb_ImgBomb, _cacheBd), 0},
 	{(uint16_t)offsetof(Bomb_ImgBomb, _ct), 0},
 	{(uint16_t)offsetof(Bomb_ImgBomb, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Bomb_ImgBomb_class = {
 	"Bomb_ImgBomb", &BitmapAsset_class, (void *(*)(void))Bomb_ImgBomb_new,
 	.gvt = &Bomb_ImgBomb_gvt,
 	.gcRefs = Bomb_ImgBomb_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Bomb_ImgBomb *Bomb_ImgBomb_new(void)

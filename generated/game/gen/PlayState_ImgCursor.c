@@ -127,6 +127,7 @@ static const As3GcRef PlayState_ImgCursor_gcRefs[] = {
 	{(uint16_t)offsetof(PlayState_ImgCursor, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PlayState_ImgCursor, scale9Grid), 0},
 	{(uint16_t)offsetof(PlayState_ImgCursor, _clipBd), 0},
+	{(uint16_t)offsetof(PlayState_ImgCursor, _filterBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgCursor, _cacheBd), 0},
 	{(uint16_t)offsetof(PlayState_ImgCursor, _ct), 0},
 	{(uint16_t)offsetof(PlayState_ImgCursor, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class PlayState_ImgCursor_class = {
 	"PlayState_ImgCursor", &BitmapAsset_class, (void *(*)(void))PlayState_ImgCursor_new,
 	.gvt = &PlayState_ImgCursor_gvt,
 	.gcRefs = PlayState_ImgCursor_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 PlayState_ImgCursor *PlayState_ImgCursor_new(void)

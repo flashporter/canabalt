@@ -127,6 +127,7 @@ static const As3GcRef Obstacle_ImgObstacles_gcRefs[] = {
 	{(uint16_t)offsetof(Obstacle_ImgObstacles, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Obstacle_ImgObstacles, scale9Grid), 0},
 	{(uint16_t)offsetof(Obstacle_ImgObstacles, _clipBd), 0},
+	{(uint16_t)offsetof(Obstacle_ImgObstacles, _filterBd), 0},
 	{(uint16_t)offsetof(Obstacle_ImgObstacles, _cacheBd), 0},
 	{(uint16_t)offsetof(Obstacle_ImgObstacles, _ct), 0},
 	{(uint16_t)offsetof(Obstacle_ImgObstacles, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Obstacle_ImgObstacles_class = {
 	"Obstacle_ImgObstacles", &BitmapAsset_class, (void *(*)(void))Obstacle_ImgObstacles_new,
 	.gvt = &Obstacle_ImgObstacles_gvt,
 	.gcRefs = Obstacle_ImgObstacles_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Obstacle_ImgObstacles *Obstacle_ImgObstacles_new(void)

@@ -127,6 +127,7 @@ static const As3GcRef Sequence_ImgRoof6_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgRoof6, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgRoof6, scale9Grid), 0},
 	{(uint16_t)offsetof(Sequence_ImgRoof6, _clipBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgRoof6, _filterBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgRoof6, _cacheBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgRoof6, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgRoof6, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Sequence_ImgRoof6_class = {
 	"Sequence_ImgRoof6", &BitmapAsset_class, (void *(*)(void))Sequence_ImgRoof6_new,
 	.gvt = &Sequence_ImgRoof6_gvt,
 	.gcRefs = Sequence_ImgRoof6_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Sequence_ImgRoof6 *Sequence_ImgRoof6_new(void)

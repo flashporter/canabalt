@@ -1,15 +1,14 @@
 as2c report
-classes written: 257
+classes written: 259
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 146
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 149
   Accessibility
   ApplicationDomain
   AsyncErrorEvent
   AudioPlaybackMode
   BevelFilter
   BitmapDataChannel
-  BitmapFilter
   BitmapFilterQuality
   BitmapFilterType
   BlendMode
@@ -48,8 +47,9 @@ classes not linked (nothing the document classes reach names them; the Flash com
   FontWeight
   GameInput
   GlowFilter
+  GradientBevelFilter
+  GradientGlowFilter
   GradientType
-  GraphicsTrianglePath
   HTTPStatusEvent
   IllegalOperationError
   InterpolationMethod
@@ -61,6 +61,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   LoaderContext
   LocalConnection
   MemoryError
+  MorphShape
   MouseCursor
   MouseCursorData
   Multitouch
@@ -73,6 +74,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   ObjectEncoding
   Orientation3D
   PixelSnapping
+  Proxy
   QName
   ScriptTimeoutError
   Security
@@ -93,6 +95,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   StageOrientation
   StageOrientationEvent
   StageQuality
+  StaticText
   StatusEvent
   SwfCharacter
   SwfChunk
@@ -150,8 +153,9 @@ classes not linked (nothing the document classes reach names them; the Flash com
   pkgfn_sxi8
   pkgvar__scratch
 
-class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 1
+class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 2
   FlxFactory.as:105: _loc3_ = Class(getDefinitionByName(className));
+  Loader.as:128: return getDefinitionByName(name) as Class;
 
 classes that crashed the tool: 0
 
@@ -161,5 +165,5 @@ untranslated places (AS2C_TODO): 0
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 59
-  A B C I L LEFT R T X Z active align alpha api_path apply bitmapData cancel clear close color connect content enterFrame exists font id3 indent index init input keyDown kill leading length m mouseDown mouseMove mouseUp name open play randomFrame render reset roof scroll services size split stats submitArray target unload update visible w width x y
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 60
+  A B C I L LEFT R T X Z active align alpha api_path apply bitmapData cancel clear close color connect content enterFrame exists font id3 indent index init input keyDown kill leading length m mouseDown mouseMove mouseUp name open play randomFrame render reset roof scroll services size split stats submitArray target unload update visible w width x y z

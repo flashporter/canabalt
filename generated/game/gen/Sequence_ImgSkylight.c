@@ -127,6 +127,7 @@ static const As3GcRef Sequence_ImgSkylight_gcRefs[] = {
 	{(uint16_t)offsetof(Sequence_ImgSkylight, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Sequence_ImgSkylight, scale9Grid), 0},
 	{(uint16_t)offsetof(Sequence_ImgSkylight, _clipBd), 0},
+	{(uint16_t)offsetof(Sequence_ImgSkylight, _filterBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgSkylight, _cacheBd), 0},
 	{(uint16_t)offsetof(Sequence_ImgSkylight, _ct), 0},
 	{(uint16_t)offsetof(Sequence_ImgSkylight, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class Sequence_ImgSkylight_class = {
 	"Sequence_ImgSkylight", &BitmapAsset_class, (void *(*)(void))Sequence_ImgSkylight_new,
 	.gvt = &Sequence_ImgSkylight_gvt,
 	.gcRefs = Sequence_ImgSkylight_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 Sequence_ImgSkylight *Sequence_ImgSkylight_new(void)

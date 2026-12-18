@@ -127,6 +127,7 @@ static const As3GcRef MenuState_ImgTitle3_gcRefs[] = {
 	{(uint16_t)offsetof(MenuState_ImgTitle3, accessibilityProperties), 1},
 	{(uint16_t)offsetof(MenuState_ImgTitle3, scale9Grid), 0},
 	{(uint16_t)offsetof(MenuState_ImgTitle3, _clipBd), 0},
+	{(uint16_t)offsetof(MenuState_ImgTitle3, _filterBd), 0},
 	{(uint16_t)offsetof(MenuState_ImgTitle3, _cacheBd), 0},
 	{(uint16_t)offsetof(MenuState_ImgTitle3, _ct), 0},
 	{(uint16_t)offsetof(MenuState_ImgTitle3, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class MenuState_ImgTitle3_class = {
 	"MenuState_ImgTitle3", &BitmapAsset_class, (void *(*)(void))MenuState_ImgTitle3_new,
 	.gvt = &MenuState_ImgTitle3_gvt,
 	.gcRefs = MenuState_ImgTitle3_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 MenuState_ImgTitle3 *MenuState_ImgTitle3_new(void)
