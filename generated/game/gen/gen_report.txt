@@ -1,8 +1,8 @@
 as2c report
-classes written: 259
+classes written: 264
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 149
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 144
   Accessibility
   ApplicationDomain
   AsyncErrorEvent
@@ -50,7 +50,6 @@ classes not linked (nothing the document classes reach names them; the Flash com
   GradientBevelFilter
   GradientGlowFilter
   GradientType
-  HTTPStatusEvent
   IllegalOperationError
   InterpolationMethod
   InvalidSWFError
@@ -117,12 +116,9 @@ classes not linked (nothing the document classes reach names them; the Flash com
   TouchEvent
   TransformGestureEvent
   TriangleCulling
-  URLLoader
-  URLLoaderDataFormat
   URLRequestHeader
   URLRequestMethod
   URLStream
-  URLVariables
   Utils3D
   VerifyError
   Video
@@ -130,7 +126,6 @@ classes not linked (nothing the document classes reach names them; the Flash com
   pkgfn_casi32
   pkgfn_clearInterval
   pkgfn_clearTimeout
-  pkgfn_decodeURIComponent
   pkgfn_domain
   pkgfn_lf32
   pkgfn_lf64
@@ -155,7 +150,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
 
 class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 2
   FlxFactory.as:105: _loc3_ = Class(getDefinitionByName(className));
-  Loader.as:128: return getDefinitionByName(name) as Class;
+  Loader.as:130: return getDefinitionByName(name) as Class;
 
 classes that crashed the tool: 0
 
@@ -165,5 +160,5 @@ untranslated places (AS2C_TODO): 0
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 60
-  A B C I L LEFT R T X Z active align alpha api_path apply bitmapData cancel clear close color connect content enterFrame exists font id3 indent index init input keyDown kill leading length m mouseDown mouseMove mouseUp name open play randomFrame render reset roof scroll services size split stats submitArray target unload update visible w width x y z
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 61
+  A B C I L LEFT R T X Z active align alpha api_path apply bitmapData cancel clear close color connect content enterFrame exists font id3 indent index init input keyDown kill leading length m mouseDown mouseMove mouseUp name open play randomFrame render reset roof scroll services size split stats submitArray target text unload update visible w width x y z

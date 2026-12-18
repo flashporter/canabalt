@@ -88,6 +88,7 @@ typedef struct GraphicsSolidFill GraphicsSolidFill;
 typedef struct GraphicsStroke GraphicsStroke;
 typedef struct GraphicsTrianglePath GraphicsTrianglePath;
 typedef struct GridFitType GridFitType;
+typedef struct HTTPStatusEvent HTTPStatusEvent;
 typedef struct IEventDispatcher IEventDispatcher;
 typedef struct IFlexAsset IFlexAsset;
 typedef struct IFlexDisplayObject IFlexDisplayObject;
@@ -252,7 +253,10 @@ typedef struct Transform Transform;
 typedef struct TypeError TypeError;
 typedef struct URICodec URICodec;
 typedef struct URIError URIError;
+typedef struct URLLoader URLLoader;
+typedef struct URLLoaderDataFormat URLLoaderDataFormat;
 typedef struct URLRequest URLRequest;
+typedef struct URLVariables URLVariables;
 typedef struct UnicodeFold UnicodeFold;
 typedef struct Vector3D Vector3D;
 typedef struct VertexBuffer3D VertexBuffer3D;
@@ -262,6 +266,7 @@ typedef struct Window Window;
 typedef struct Window_SndWindow1 Window_SndWindow1;
 typedef struct Window_SndWindow2 Window_SndWindow2;
 typedef struct pkgfn_decodeURI pkgfn_decodeURI;
+typedef struct pkgfn_decodeURIComponent pkgfn_decodeURIComponent;
 typedef struct pkgfn_encodeURI pkgfn_encodeURI;
 typedef struct pkgfn_encodeURIComponent pkgfn_encodeURIComponent;
 typedef struct pkgfn_escape pkgfn_escape;
@@ -628,6 +633,8 @@ typedef struct GameVT {
 	ERROR_FIELDS
 #define PKGFN_DECODEURI_FIELDS \
 	AS3_OBJECT_FIELDS
+#define PKGFN_DECODEURICOMPONENT_FIELDS \
+	AS3_OBJECT_FIELDS
 #define PKGFN_ENCODEURI_FIELDS \
 	AS3_OBJECT_FIELDS
 #define PKGFN_ENCODEURICOMPONENT_FIELDS \
@@ -959,6 +966,12 @@ typedef struct GameVT {
 	Any _dispatchTarget;
 #define EVENTPHASE_FIELDS \
 	AS3_OBJECT_FIELDS
+#define HTTPSTATUSEVENT_FIELDS \
+	EVENT_FIELDS \
+	int32_t status; \
+	const char *responseURL; \
+	As3List *responseHeaders; \
+	bool redirected;
 #define IOERROREVENT_FIELDS \
 	ERROREVENT_FIELDS
 #define KEYBOARDEVENT_FIELDS \
@@ -1056,6 +1069,15 @@ typedef struct GameVT {
 	int32_t _loops;
 #define PKGFN_NAVIGATETOURL_FIELDS \
 	AS3_OBJECT_FIELDS
+#define URLLOADER_FIELDS \
+	EVENTDISPATCHER_FIELDS \
+	Any data; \
+	const char *dataFormat; \
+	uint32_t bytesLoaded; \
+	uint32_t bytesTotal; \
+	int32_t _loading;
+#define URLLOADERDATAFORMAT_FIELDS \
+	AS3_OBJECT_FIELDS
 #define URLREQUEST_FIELDS \
 	AS3_OBJECT_FIELDS \
 	const char *url; \
@@ -1071,6 +1093,9 @@ typedef struct GameVT {
 	Number idleTimeout; \
 	const char *userAgent; \
 	bool authenticate;
+#define URLVARIABLES_FIELDS \
+	AS3_OBJECT_FIELDS \
+	struct As3Dict *_dyn;
 #define ANTIALIASTYPE_FIELDS \
 	AS3_OBJECT_FIELDS
 #define FONT_FIELDS \
@@ -2220,6 +2245,16 @@ void pkgfn_decodeURI_ctor(pkgfn_decodeURI *self);
 const char *pkgfn_decodeURI_call(const char *uri);
 void pkgfn_decodeURI_static_init(void);
 
+/* ---- decodeURIComponent.as ---- */
+struct pkgfn_decodeURIComponent {
+	PKGFN_DECODEURICOMPONENT_FIELDS
+};
+extern const As3Class pkgfn_decodeURIComponent_class;
+pkgfn_decodeURIComponent *pkgfn_decodeURIComponent_new(void);
+void pkgfn_decodeURIComponent_ctor(pkgfn_decodeURIComponent *self);
+const char *pkgfn_decodeURIComponent_call(const char *uri);
+void pkgfn_decodeURIComponent_static_init(void);
+
 /* ---- encodeURI.as ---- */
 struct pkgfn_encodeURI {
 	PKGFN_ENCODEURI_FIELDS
@@ -2353,6 +2388,7 @@ extern BitmapData *DisplayObject_layerTarget;
 extern As3List *DisplayObject_layerPool;
 extern int32_t DisplayObject_layerUsed;
 extern int32_t DisplayObject_BAKES_PER_FRAME;
+extern bool DisplayObject_bakeOff;
 extern int32_t DisplayObject_bakeBudget;
 extern int32_t DisplayObject_layerFrame;
 extern int32_t DisplayObject_CACHE_MAX_PIXELS;
@@ -3154,6 +3190,19 @@ void EventPhase_ctor(EventPhase *self);
 void EventPhase_static_init(void);
 void EventPhase_fields(EventPhase *self);
 
+/* ---- flash/events/HTTPStatusEvent.as ---- */
+struct HTTPStatusEvent {
+	HTTPSTATUSEVENT_FIELDS
+};
+extern const As3Class HTTPStatusEvent_class;
+extern const char *HTTPStatusEvent_HTTP_STATUS;
+extern const char *HTTPStatusEvent_HTTP_RESPONSE_STATUS;
+HTTPStatusEvent *HTTPStatusEvent_new(const char *type, bool bubbles, bool cancelable, int32_t status, bool redirected);
+void HTTPStatusEvent_ctor(HTTPStatusEvent *self, const char *type, bool bubbles, bool cancelable, int32_t status, bool redirected);
+Event *HTTPStatusEvent_clone(HTTPStatusEvent *self);
+void HTTPStatusEvent_static_init(void);
+void HTTPStatusEvent_fields(HTTPStatusEvent *self);
+
 /* ---- flash/events/IEventDispatcher.as ---- */
 
 /* ---- flash/events/IOErrorEvent.as ---- */
@@ -3512,6 +3561,35 @@ void pkgfn_navigateToURL_ctor(pkgfn_navigateToURL *self);
 void pkgfn_navigateToURL_call(URLRequest *request, const char *window);
 void pkgfn_navigateToURL_static_init(void);
 
+/* ---- flash/net/URLLoader.as ---- */
+struct URLLoader {
+	URLLOADER_FIELDS
+};
+extern const As3Class URLLoader_class;
+extern const char *URLLoader_GAME_FOLDER;
+URLLoader *URLLoader_new(URLRequest *request);
+void URLLoader_ctor(URLLoader *self, URLRequest *request);
+bool URLLoader_isLocal(const char *url);
+const char *URLLoader_gameFile(const char *url);
+void URLLoader_load(URLLoader *self, URLRequest *request);
+void URLLoader_close(URLLoader *self);
+void URLLoader_static_init(void);
+void URLLoader_fields(URLLoader *self);
+extern bool URLLoader_inited;
+
+/* ---- flash/net/URLLoaderDataFormat.as ---- */
+struct URLLoaderDataFormat {
+	URLLOADERDATAFORMAT_FIELDS
+};
+extern const As3Class URLLoaderDataFormat_class;
+extern const char *URLLoaderDataFormat_BINARY;
+extern const char *URLLoaderDataFormat_TEXT;
+extern const char *URLLoaderDataFormat_VARIABLES;
+URLLoaderDataFormat *URLLoaderDataFormat_new(void);
+void URLLoaderDataFormat_ctor(URLLoaderDataFormat *self);
+void URLLoaderDataFormat_static_init(void);
+void URLLoaderDataFormat_fields(URLLoaderDataFormat *self);
+
 /* ---- flash/net/URLRequest.as ---- */
 struct URLRequest {
 	URLREQUEST_FIELDS
@@ -3521,6 +3599,18 @@ URLRequest *URLRequest_new(const char *url);
 void URLRequest_ctor(URLRequest *self, const char *url);
 void URLRequest_static_init(void);
 void URLRequest_fields(URLRequest *self);
+
+/* ---- flash/net/URLVariables.as ---- */
+struct URLVariables {
+	URLVARIABLES_FIELDS
+};
+extern const As3Class URLVariables_class;
+URLVariables *URLVariables_new(const char *source);
+void URLVariables_ctor(URLVariables *self, const char *source);
+void URLVariables_decode(URLVariables *self, const char *source);
+const char *URLVariables_toString(URLVariables *self);
+void URLVariables_static_init(void);
+void URLVariables_fields(URLVariables *self);
 
 /* ---- flash/text/AntiAliasType.as ---- */
 struct AntiAliasType {

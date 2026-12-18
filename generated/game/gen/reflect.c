@@ -1449,6 +1449,7 @@ static const As3FieldInfo fields_DisplayObject[] = {
 	{"layerPool", 'o', 0, 0, &DisplayObject_layerPool, 'p', NULL},
 	{"layerUsed", 'i', 0, 0, &DisplayObject_layerUsed, 'p', NULL},
 	{"BAKES_PER_FRAME", 'i', 0, 0, &DisplayObject_BAKES_PER_FRAME, 0, NULL},
+	{"bakeOff", 'b', 0, 0, &DisplayObject_bakeOff, 0, NULL},
 	{"bakeBudget", 'i', 0, 0, &DisplayObject_bakeBudget, 0, NULL},
 	{"layerFrame", 'i', 0, 0, &DisplayObject_layerFrame, 'p', NULL},
 	{"CACHE_MAX_PIXELS", 'i', 0, 0, &DisplayObject_CACHE_MAX_PIXELS, 'p', NULL},
@@ -4369,6 +4370,30 @@ static const As3FieldInfo fields_GridFitType[] = {
 };
 static const As3MethodInfo methods_GridFitType[] = {
 	{"$new", (void *)GridFitType_new, thunk_GridFitType_new, true, 0},
+};
+static Any thunk_HTTPStatusEvent_clone(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(HTTPStatusEvent_clone((HTTPStatusEvent *)self));
+}
+
+static Any thunk_HTTPStatusEvent_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(HTTPStatusEvent_new((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)), (argc > 1 ? any_to_bool(argv[1]) : false), (argc > 2 ? any_to_bool(argv[2]) : false), (argc > 3 ? AS3_INT(any_to_num(argv[3])) : 0), (argc > 4 ? any_to_bool(argv[4]) : false)));
+}
+
+static const As3FieldInfo fields_HTTPStatusEvent[] = {
+	{"HTTP_STATUS", 's', 0, 0, &HTTPStatusEvent_HTTP_STATUS, 0, NULL},
+	{"HTTP_RESPONSE_STATUS", 's', 0, 0, &HTTPStatusEvent_HTTP_RESPONSE_STATUS, 0, NULL},
+	{"status", 'i', 0, offsetof(HTTPStatusEvent, status), NULL, 0, NULL},
+	{"responseURL", 's', 0, offsetof(HTTPStatusEvent, responseURL), NULL, 0, NULL},
+	{"responseHeaders", 'o', 0, offsetof(HTTPStatusEvent, responseHeaders), NULL, 0, NULL},
+	{"redirected", 'b', 0, offsetof(HTTPStatusEvent, redirected), NULL, 0, NULL},
+};
+static const As3MethodInfo methods_HTTPStatusEvent[] = {
+	{"clone", (void *)HTTPStatusEvent_clone, thunk_HTTPStatusEvent_clone, false, 0, 0},
+	{"$new", (void *)HTTPStatusEvent_new, thunk_HTTPStatusEvent_new, true, 0},
 };
 static Any thunk_IOError_new(void *self, int argc, const Any *argv)
 {
@@ -9132,6 +9157,67 @@ static Any thunk_URIError_new(void *self, int argc, const Any *argv)
 static const As3MethodInfo methods_URIError[] = {
 	{"$new", (void *)URIError_new, thunk_URIError_new, true, 0},
 };
+static Any thunk_URLLoader_isLocal(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_bool(URLLoader_isLocal((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF))));
+}
+
+static Any thunk_URLLoader_gameFile(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_str(URLLoader_gameFile((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF))));
+}
+
+static Any thunk_URLLoader_load(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	URLLoader_load((URLLoader *)self, (argc > 0 ? AS3_ANY_TO(URLRequest *, argv[0], &URLRequest_class) : AS3_ANY_TO(URLRequest *, ANY_UNDEF, &URLRequest_class)));
+	return ANY_UNDEF;
+}
+
+static Any thunk_URLLoader_close(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	URLLoader_close((URLLoader *)self);
+	return ANY_UNDEF;
+}
+
+static Any thunk_URLLoader_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(URLLoader_new((argc > 0 ? AS3_ANY_TO(URLRequest *, argv[0], &URLRequest_class) : NULL)));
+}
+
+static const As3FieldInfo fields_URLLoader[] = {
+	{"data", 'a', 0, offsetof(URLLoader, data), NULL, 0, NULL},
+	{"dataFormat", 's', 0, offsetof(URLLoader, dataFormat), NULL, 0, NULL},
+	{"bytesLoaded", 'u', 0, offsetof(URLLoader, bytesLoaded), NULL, 0, NULL},
+	{"bytesTotal", 'u', 0, offsetof(URLLoader, bytesTotal), NULL, 0, NULL},
+	{"_loading", 'i', 0, offsetof(URLLoader, _loading), NULL, 'p', NULL},
+	{"GAME_FOLDER", 's', 0, 0, &URLLoader_GAME_FOLDER, 0, NULL},
+};
+static const As3MethodInfo methods_URLLoader[] = {
+	{"isLocal", (void *)URLLoader_isLocal, thunk_URLLoader_isLocal, true, 1, 0},
+	{"gameFile", (void *)URLLoader_gameFile, thunk_URLLoader_gameFile, true, 1, 0},
+	{"load", (void *)URLLoader_load, thunk_URLLoader_load, false, 1, 0},
+	{"close", (void *)URLLoader_close, thunk_URLLoader_close, false, 0, 0},
+	{"$new", (void *)URLLoader_new, thunk_URLLoader_new, true, 0},
+};
+static Any thunk_URLLoaderDataFormat_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(URLLoaderDataFormat_new());
+}
+
+static const As3FieldInfo fields_URLLoaderDataFormat[] = {
+	{"BINARY", 's', 0, 0, &URLLoaderDataFormat_BINARY, 0, NULL},
+	{"TEXT", 's', 0, 0, &URLLoaderDataFormat_TEXT, 0, NULL},
+	{"VARIABLES", 's', 0, 0, &URLLoaderDataFormat_VARIABLES, 0, NULL},
+};
+static const As3MethodInfo methods_URLLoaderDataFormat[] = {
+	{"$new", (void *)URLLoaderDataFormat_new, thunk_URLLoaderDataFormat_new, true, 0},
+};
 static Any thunk_URLRequest_new(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -9155,6 +9241,30 @@ static const As3FieldInfo fields_URLRequest[] = {
 };
 static const As3MethodInfo methods_URLRequest[] = {
 	{"$new", (void *)URLRequest_new, thunk_URLRequest_new, true, 0},
+};
+static Any thunk_URLVariables_decode(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	URLVariables_decode((URLVariables *)self, (argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF)));
+	return ANY_UNDEF;
+}
+
+static Any thunk_URLVariables_toString(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_str(URLVariables_toString((URLVariables *)self));
+}
+
+static Any thunk_URLVariables_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(URLVariables_new((argc > 0 ? any_coerce_str(argv[0]) : NULL)));
+}
+
+static const As3MethodInfo methods_URLVariables[] = {
+	{"decode", (void *)URLVariables_decode, thunk_URLVariables_decode, false, 1, 0},
+	{"toString", (void *)URLVariables_toString, thunk_URLVariables_toString, false, 0, 0},
+	{"$new", (void *)URLVariables_new, thunk_URLVariables_new, true, 0},
 };
 static Any thunk_UnicodeFold_fold(void *self, int argc, const Any *argv)
 {
@@ -9478,6 +9588,22 @@ static const As3MethodInfo methods_pkgfn_decodeURI[] = {
 	{"call", (void *)pkgfn_decodeURI_call, thunk_pkgfn_decodeURI_call, true, 1, 0},
 	{"$new", (void *)pkgfn_decodeURI_new, thunk_pkgfn_decodeURI_new, true, 0},
 };
+static Any thunk_pkgfn_decodeURIComponent_call(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_str(pkgfn_decodeURIComponent_call((argc > 0 ? any_coerce_str(argv[0]) : any_coerce_str(ANY_UNDEF))));
+}
+
+static Any thunk_pkgfn_decodeURIComponent_new(void *self, int argc, const Any *argv)
+{
+	(void)self, (void)argc, (void)argv;
+	return any_obj(pkgfn_decodeURIComponent_new());
+}
+
+static const As3MethodInfo methods_pkgfn_decodeURIComponent[] = {
+	{"call", (void *)pkgfn_decodeURIComponent_call, thunk_pkgfn_decodeURIComponent_call, true, 1, 0},
+	{"$new", (void *)pkgfn_decodeURIComponent_new, thunk_pkgfn_decodeURIComponent_new, true, 0},
+};
 static Any thunk_pkgfn_encodeURI_call(void *self, int argc, const Any *argv)
 {
 	(void)self, (void)argc, (void)argv;
@@ -9585,7 +9711,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&CraneTrigger_class, fields_CraneTrigger, 1, methods_CraneTrigger, 3, 0, CraneTrigger_static_init},
 	{&DemoMgr_class, fields_DemoMgr, 4, methods_DemoMgr, 4, 0, DemoMgr_static_init},
 	{&DemoMgr_SndCrumble_class, NULL, 0, methods_DemoMgr_SndCrumble, 1, 0, DemoMgr_SndCrumble_static_init},
-	{&DisplayObject_class, fields_DisplayObject, 122, methods_DisplayObject, 92, 0, DisplayObject_static_init},
+	{&DisplayObject_class, fields_DisplayObject, 123, methods_DisplayObject, 92, 0, DisplayObject_static_init},
 	{&DisplayObjectContainer_class, fields_DisplayObjectContainer, 4, methods_DisplayObjectContainer, 28, 0, DisplayObjectContainer_static_init},
 	{&Dove_class, fields_Dove, 8, methods_Dove, 2, 0, Dove_static_init},
 	{&Dove_ImgDove_class, NULL, 0, methods_Dove_ImgDove, 1, 0, Dove_ImgDove_static_init},
@@ -9647,6 +9773,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&GraphicsStroke_class, fields_GraphicsStroke, 7, methods_GraphicsStroke, 1, 0, GraphicsStroke_static_init},
 	{&GraphicsTrianglePath_class, fields_GraphicsTrianglePath, 4, methods_GraphicsTrianglePath, 1, 0, GraphicsTrianglePath_static_init},
 	{&GridFitType_class, fields_GridFitType, 3, methods_GridFitType, 1, 0, GridFitType_static_init},
+	{&HTTPStatusEvent_class, fields_HTTPStatusEvent, 6, methods_HTTPStatusEvent, 2, 0, HTTPStatusEvent_static_init},
 	{&IOError_class, NULL, 0, methods_IOError, 1, (uint32_t)offsetof(IOError, _dyn), IOError_static_init},
 	{&IOErrorEvent_class, fields_IOErrorEvent, 4, methods_IOErrorEvent, 2, 0, IOErrorEvent_static_init},
 	{&IndexBuffer3D_class, fields_IndexBuffer3D, 2, methods_IndexBuffer3D, 4, 0, IndexBuffer3D_static_init},
@@ -9805,7 +9932,10 @@ const As3ClassInfo As3_reflect[] = {
 	{&TypeError_class, NULL, 0, methods_TypeError, 1, (uint32_t)offsetof(TypeError, _dyn), TypeError_static_init},
 	{&URICodec_class, fields_URICodec, 1, methods_URICodec, 7, 0, URICodec_static_init},
 	{&URIError_class, NULL, 0, methods_URIError, 1, (uint32_t)offsetof(URIError, _dyn), URIError_static_init},
+	{&URLLoader_class, fields_URLLoader, 6, methods_URLLoader, 5, 0, URLLoader_static_init},
+	{&URLLoaderDataFormat_class, fields_URLLoaderDataFormat, 3, methods_URLLoaderDataFormat, 1, 0, URLLoaderDataFormat_static_init},
 	{&URLRequest_class, fields_URLRequest, 13, methods_URLRequest, 1, 0, URLRequest_static_init},
+	{&URLVariables_class, NULL, 0, methods_URLVariables, 3, (uint32_t)offsetof(URLVariables, _dyn), URLVariables_static_init},
 	{&UnicodeFold_class, fields_UnicodeFold, 1, methods_UnicodeFold, 3, 0, UnicodeFold_static_init},
 	{&Vector3D_class, fields_Vector3D, 7, methods_Vector3D, 21, 0, Vector3D_static_init},
 	{&VertexBuffer3D_class, fields_VertexBuffer3D, 3, methods_VertexBuffer3D, 4, 0, VertexBuffer3D_static_init},
@@ -9815,6 +9945,7 @@ const As3ClassInfo As3_reflect[] = {
 	{&Window_SndWindow1_class, NULL, 0, methods_Window_SndWindow1, 1, 0, Window_SndWindow1_static_init},
 	{&Window_SndWindow2_class, NULL, 0, methods_Window_SndWindow2, 1, 0, Window_SndWindow2_static_init},
 	{&pkgfn_decodeURI_class, NULL, 0, methods_pkgfn_decodeURI, 2, 0, pkgfn_decodeURI_static_init},
+	{&pkgfn_decodeURIComponent_class, NULL, 0, methods_pkgfn_decodeURIComponent, 2, 0, pkgfn_decodeURIComponent_static_init},
 	{&pkgfn_encodeURI_class, NULL, 0, methods_pkgfn_encodeURI, 2, 0, pkgfn_encodeURI_static_init},
 	{&pkgfn_encodeURIComponent_class, NULL, 0, methods_pkgfn_encodeURIComponent, 2, 0, pkgfn_encodeURIComponent_static_init},
 	{&pkgfn_escape_class, NULL, 0, methods_pkgfn_escape, 2, 0, pkgfn_escape_static_init},
