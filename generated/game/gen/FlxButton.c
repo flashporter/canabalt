@@ -26,6 +26,7 @@ const As3Class FlxButton_class = {
 	.gvt = &FlxButton_gvt,
 	.gcRefs = FlxButton_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "com.adamatomic.flixel::FlxButton",
 };
 
 FlxButton *FlxButton_new(int32_t param1, int32_t param2, FlxSprite *param3, Any param4, FlxSprite *param5, FlxText *param6, FlxText *param7)

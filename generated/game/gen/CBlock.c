@@ -22,6 +22,7 @@ const As3Class CBlock_class = {
 	.gvt = &CBlock_gvt,
 	.gcRefs = CBlock_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "com.adamatomic.Canabalt::CBlock",
 };
 
 CBlock *CBlock_new(int32_t param1, int32_t param2, uint32_t param3, uint32_t param4, const void *param5)

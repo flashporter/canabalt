@@ -78,6 +78,7 @@ const As3Class Sequence_class = {
 	.gvt = &Sequence_gvt,
 	.gcRefs = Sequence_gcRefs,
 	.gcRefCount = 56,
+	.qualified = "com.adamatomic.Canabalt::Sequence",
 };
 
 Sequence *Sequence_new(Player *param1, FlxArray *param2, FlxArray *param3)

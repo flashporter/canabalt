@@ -1,156 +1,229 @@
 as2c report
-classes written: 264
+classes written: 333
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 144
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 215
   Accessibility
-  ApplicationDomain
+  ActivityEvent
   AsyncErrorEvent
   AudioPlaybackMode
-  BevelFilter
+  Avm1Flash
   BitmapDataChannel
   BitmapFilterQuality
   BitmapFilterType
   BlendMode
-  BlurFilter
+  BreakOpportunity
+  CFFHinting
+  CSMSettings
+  Camera
   Capabilities
   CapsStyle
-  ColorMatrixFilter
-  Context3DCompareMode
-  Context3DTextureFormat
+  Clipboard
+  ClipboardFormats
+  Collator
+  CollatorMode
+  ContentElement
+  Context3DBufferUsage
+  Context3DClearMask
+  Context3DFillMode
+  Context3DRenderMode
   ContextMenu
   ContextMenuBuiltInItems
+  ContextMenuClipboardItems
   ContextMenuEvent
   ContextMenuItem
-  ConvolutionFilter
+  CurrencyFormatter
+  CurrencyParseResult
+  DataEvent
   DatagramSocket
   Date
+  DateTimeFormatter
+  DateTimeNameContext
+  DateTimeNameStyle
+  DateTimeStyle
   DefinitionError
+  DeleteObjectSample
+  DigitCase
+  DigitWidth
   DisplacementMapFilter
-  DropShadowFilter
+  EastAsianJustifier
   ElementFormat
-  Endian
   EvalError
   ExtensionContext
   ExternalInterface
   File
   FileFilter
+  FileListEvent
   FileMode
   FileReference
+  FileReferenceList
   FileStream
-  FocusEvent
   FontDescription
   FontLookup
+  FontMetrics
   FontPosture
   FontStyle
   FontType
   FontWeight
+  FullScreenEvent
   GameInput
-  GlowFilter
-  GradientBevelFilter
-  GradientGlowFilter
-  GradientType
-  IllegalOperationError
-  InterpolationMethod
+  GraphicElement
+  GroupElement
+  IME
+  IMEConversionMode
+  ISearchableText
+  ISimpleTextSelection
   InvalidSWFError
+  JPEGLoaderContext
   JSON
   JSONParser
   JointStyle
+  JustificationStyle
+  Kerning
+  KeyboardType
+  LastOperationStatus
+  LigatureLevel
+  LineJustification
   LineScaleMode
-  LoaderContext
   LocalConnection
+  LocaleData
+  LocaleID
   MemoryError
-  MorphShape
+  Microphone
+  MicrophoneEnhancedMode
   MouseCursor
   MouseCursorData
   Multitouch
   MultitouchInputMode
+  NationalDigitsType
   NativeApplication
   NativeProcess
   NativeProcessExitEvent
   NativeProcessStartupInfo
+  NetConnection
   NetStatusEvent
+  NetStream
+  NewObjectSample
+  NumberFormatter
+  NumberParseResult
   ObjectEncoding
-  Orientation3D
   PixelSnapping
+  PrintJob
+  PrintJobOptions
+  PrintJobOrientation
   Proxy
   QName
+  RenderingMode
+  Responder
+  Sample
   ScriptTimeoutError
+  SecureSocket
   Security
-  SecurityDomain
   SecurityError
   SecurityErrorEvent
+  SecurityPanel
   ShaderFilter
-  ShaderInput
   ShaderJob
-  ShaderParameter
-  Shape
+  ShaderPrecision
   SharedObject
   SharedObjectFlushStatus
-  SimpleButton
-  SpreadMethod
+  Socket
+  SoundCodec
+  SpaceJustifier
+  StackFrame
   StackOverflowError
   StageDisplayState
   StageOrientation
   StageOrientationEvent
   StageQuality
-  StaticText
+  StageVideoEvent
   StatusEvent
-  SwfCharacter
-  SwfChunk
-  SwfClip
-  SwfLive
-  SwfPlace
-  SwfShape
-  SwfTimeline
+  StringTools
+  SyncEvent
   SyntaxError
   System
   SystemIdleMode
+  TabAlignment
+  TabStop
+  TextBaseline
   TextBlock
+  TextColorType
+  TextDisplayMode
   TextElement
   TextFieldAutoSize
   TextFormatAlign
+  TextJustifier
   TextLine
+  TextLineCreationResult
+  TextLineLetters
+  TextLineMirrorRegion
+  TextLineValidity
+  TextRenderer
+  TextRotation
   Timer
   TimerEvent
   TouchEvent
   TransformGestureEvent
   TriangleCulling
+  TypographicCase
   URLRequestHeader
   URLRequestMethod
   URLStream
   Utils3D
   VerifyError
-  Video
+  VideoEvent
+  VideoStatus
+  XMLDocument
   XMLNode
+  XMLNodeType
+  XMLSocket
   pkgfn_casi32
   pkgfn_clearInterval
+  pkgfn_clearSamples
   pkgfn_clearTimeout
-  pkgfn_domain
+  pkgfn_enterDebugger
+  pkgfn_fscommand
+  pkgfn_getClassByAlias
+  pkgfn_getGetterInvocationCount
+  pkgfn_getInvocationCount
+  pkgfn_getLexicalScopes
+  pkgfn_getMasterString
+  pkgfn_getMemberNames
+  pkgfn_getSampleCount
+  pkgfn_getSamples
+  pkgfn_getSavedThis
+  pkgfn_getSetterInvocationCount
+  pkgfn_getSize
+  pkgfn_isGetterSetter
   pkgfn_lf32
   pkgfn_lf64
   pkgfn_li16
   pkgfn_li32
   pkgfn_li8
   pkgfn_mfence
+  pkgfn_pauseSampling
   pkgfn_registerClassAlias
-  pkgfn_scratch
+  pkgfn_sampleInternalAllocs
   pkgfn_sendToURL
   pkgfn_setInterval
+  pkgfn_setSamplerCallback
   pkgfn_setTimeout
   pkgfn_sf32
   pkgfn_sf64
   pkgfn_si16
   pkgfn_si32
   pkgfn_si8
+  pkgfn_startSampling
+  pkgfn_stopSampling
   pkgfn_sxi1
   pkgfn_sxi16
   pkgfn_sxi8
-  pkgvar__scratch
 
-class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 2
+class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 4
   FlxFactory.as:105: _loc3_ = Class(getDefinitionByName(className));
-  Loader.as:130: return getDefinitionByName(name) as Class;
+  Loader.as:145: return getDefinitionByName(name) as Class;
+  ApplicationDomain.as:26: return getDefinitionByName(name);
+  ApplicationDomain.as:32: return getDefinitionByName(name) != null;
 
 classes that crashed the tool: 0
 
@@ -160,5 +233,20 @@ untranslated places (AS2C_TODO): 0
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 61
-  A B C I L LEFT R T X Z active align alpha api_path apply bitmapData cancel clear close color connect content enterFrame exists font id3 indent index init input keyDown kill leading length m mouseDown mouseMove mouseUp name open play randomFrame render reset roof scroll services size split stats submitArray target text unload update visible w width x y z
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 111
+  A B C I L LEFT R T X Z a activate active add align alpha api_path apply b bitmapData bold bubbles c cancel cancelable clamp clear close color connect constructor content copy cut d display end enterFrame error eventPhase exists face font fontFamily fontSize fontStyle fontWeight height id3 indent index init inner input interpolationMethod invert italic keep kerning keyDown kill leading left length letterSpacing m marginLeft marginRight mouseDown mouseMove mouseUp name names nearest one open picture play push randomFrame removed render repeat reset right roof scroll services size sound split spreadMethod stats submitArray subtract target text textAlign textDecoration textIndent type underline unload update values visible w width x y z
+
+faults on the 3DS (faults.py): 0 will be wrong or slow, 15 to look at
+  SPEED
+     * new picture: com/adamatomic/flixel/FlxGame.as:814  BitmapData, loops 1, ifs 3: a new picture each time: memory, an upload (and 8 more there)
+          ENTER_FRAME > FlxGame.onEnterFrame
+     * drawn again: com/adamatomic/flixel/FlxText.as:84  draw, loops 0, ifs 3: an object with all its children drawn into a picture (TextField)
+          ENTER_FRAME > FlxGame.onEnterFrame > FlxPanel.render > FlxText.render
+  WAITING
+     * load without a way out: com/adamatomic/flixel/FlxKong.as:26  Loader.load: listens to its end, not to its failure
+     * looks at its own address: com/adamatomic/flixel/data/FlxFactory.as:44  url: a site lock? port.json "url" is NOT set (and 1 more there)
+  INPUT
+     * keys: no button gives DOWN (FlxGame.as:368), LEFT (FlxGame.as:353), RIGHT (FlxGame.as:358), UP (FlxGame.as:363)
+  TEXT
+     * small text: com/adamatomic/flixel/FlxGame.as:675  size 8 is 3.3 pixels on the upper screen (4 places)
+          ENTER_FRAME > FlxGame.onEnterFrame

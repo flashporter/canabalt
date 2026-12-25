@@ -46,6 +46,7 @@ const As3Class Bomb_class = {
 	.gvt = &Bomb_gvt,
 	.gcRefs = Bomb_gcRefs,
 	.gcRefCount = 24,
+	.qualified = "com.adamatomic.Canabalt::Bomb",
 };
 
 Bomb *Bomb_new(int32_t param1, int32_t param2, Player *param3, FlxArray *param4, Sequence *param5)

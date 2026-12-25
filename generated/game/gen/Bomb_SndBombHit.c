@@ -5,6 +5,7 @@ static const GameVT Bomb_SndBombHit_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -24,6 +25,7 @@ const As3Class Bomb_SndBombHit_class = {
 	.gvt = &Bomb_SndBombHit_gvt,
 	.gcRefs = Bomb_SndBombHit_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "com.adamatomic.Canabalt::Bomb_SndBombHit",
 };
 
 Bomb_SndBombHit *Bomb_SndBombHit_new(void)

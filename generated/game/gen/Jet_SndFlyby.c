@@ -5,6 +5,7 @@ static const GameVT Jet_SndFlyby_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -24,6 +25,7 @@ const As3Class Jet_SndFlyby_class = {
 	.gvt = &Jet_SndFlyby_gvt,
 	.gcRefs = Jet_SndFlyby_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "com.adamatomic.Canabalt::Jet_SndFlyby",
 };
 
 Jet_SndFlyby *Jet_SndFlyby_new(void)

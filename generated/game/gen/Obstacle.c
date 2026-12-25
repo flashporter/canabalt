@@ -39,6 +39,7 @@ const As3Class Obstacle_class = {
 	.gvt = &Obstacle_gvt,
 	.gcRefs = Obstacle_gcRefs,
 	.gcRefCount = 21,
+	.qualified = "com.adamatomic.Canabalt::Obstacle",
 };
 
 Obstacle *Obstacle_new(int32_t param1, int32_t param2, Player *param3, bool param4)

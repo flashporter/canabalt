@@ -50,6 +50,7 @@ const As3Class Player_class = {
 	.gvt = &Player_gvt,
 	.gcRefs = Player_gcRefs,
 	.gcRefCount = 32,
+	.qualified = "com.adamatomic.Canabalt::Player",
 };
 
 Player *Player_new(void)
@@ -100,16 +101,16 @@ void Player_ctor(Player *self)
 	self->height = 14;
 	self->offset->x = 4;
 	self->offset->y = 10;
-	FlxSprite_addAnimation((FlxSprite *)self, "run1", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15)), 15, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "run2", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15)), 28, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "run3", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15)), 40, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "run4", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5), any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11), any_num(12), any_num(13), any_num(14), any_num(15)), 60, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "jump", LIST(any_num(16), any_num(17), any_num(18), any_num(19)), 12, false);
-	FlxSprite_addAnimation((FlxSprite *)self, "fall", LIST(any_num(20), any_num(21), any_num(22), any_num(23), any_num(24), any_num(25), any_num(26)), 14, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "stumble1", LIST(any_num(27), any_num(28), any_num(29), any_num(30), any_num(31), any_num(32), any_num(33), any_num(34), any_num(35), any_num(36), any_num(37)), 14, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "stumble2", LIST(any_num(27), any_num(28), any_num(29), any_num(30), any_num(31), any_num(32), any_num(33), any_num(34), any_num(35), any_num(36), any_num(37)), 21, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "stumble3", LIST(any_num(27), any_num(28), any_num(29), any_num(30), any_num(31), any_num(32), any_num(33), any_num(34), any_num(35), any_num(36), any_num(37)), 28, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "stumble4", LIST(any_num(27), any_num(28), any_num(29), any_num(30), any_num(31), any_num(32), any_num(33), any_num(34), any_num(35), any_num(36), any_num(37)), 35, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "run1", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "run2", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15), 28, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "run3", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15), 40, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "run4", LIST_NUMS(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15), 60, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "jump", LIST_NUMS(16, 17, 18, 19), 12, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "fall", LIST_NUMS(20, 21, 22, 23, 24, 25, 26), 14, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "stumble1", LIST_NUMS(27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37), 14, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "stumble2", LIST_NUMS(27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37), 21, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "stumble3", LIST_NUMS(27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37), 28, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "stumble4", LIST_NUMS(27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37), 35, true);
 	self->drag->x = 640;
 	self->acceleration->x = 1;
 	self->acceleration->y = 1200;

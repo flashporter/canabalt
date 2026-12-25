@@ -45,6 +45,7 @@ const As3Class Walker_class = {
 	.gvt = &Walker_gvt,
 	.gcRefs = Walker_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.adamatomic.Canabalt::Walker",
 };
 
 Walker *Walker_new(FlxArray *param1)
@@ -81,16 +82,17 @@ void Walker_ctor(Walker *self, FlxArray *param1)
 	AS3_STORE_FIELD(FlxArray *, self, self->_smoke, param1);
 	self->scrollFactor->x = 0.1;
 	self->scrollFactor->y = 0.05;
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0)), 0, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "walk", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4), any_num(5)), 8, true);
-	FlxSprite_addAnimation((FlxSprite *)self, "fire", LIST(any_num(6), any_num(7), any_num(8), any_num(9), any_num(10), any_num(11)), 8, false);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(0), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "walk", LIST_NUMS(0, 1, 2, 3, 4, 5), 8, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "fire", LIST_NUMS(6, 7, 8, 9, 10, 11), 8, false);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	AS3_STORE_FIELD(Point *, self, self->Walker___p, Point_alloc(0, 0));
 }
 
 void Walker_update(Walker *self)
 {
-	int64_t _t1;
+	Number _t1;
+	int64_t _t2;
 	AS3_SELF(self);
 	if (self->_walkTimer > 0) {
 		self->_walkTimer -= FlxG_elapsed;
@@ -134,7 +136,7 @@ void Walker_update(Walker *self)
 	if ((self->Walker___p->x + self->width) < 0) {
 		self->_walkTimer = (Math_random() * 2);
 		FlxSprite_set_facing((FlxSprite *)self, ((Math_random() > 0.5) ? FlxSprite_LEFT : FlxSprite_RIGHT));
-		self->x += (_t1 = ((int64_t)FlxG_width + self->width), (_t1 + (Math_random() * FlxG_width)));
+		self->x = (_t1 = self->x, (_t1 + (_t2 = ((int64_t)FlxG_width + self->width), (_t2 + (Math_random() * FlxG_width)))));
 	}
 	SUPER(FlxSprite_update((FlxSprite *)self));
 }

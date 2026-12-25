@@ -35,6 +35,7 @@ const As3Class Jet_class = {
 	.gvt = &Jet_gvt,
 	.gcRefs = Jet_gcRefs,
 	.gcRefCount = 17,
+	.qualified = "com.adamatomic.Canabalt::Jet",
 };
 
 Jet *Jet_new(void)

@@ -5,6 +5,7 @@ static const GameVT Shard_SndGlass2_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -24,6 +25,7 @@ const As3Class Shard_SndGlass2_class = {
 	.gvt = &Shard_SndGlass2_gvt,
 	.gcRefs = Shard_SndGlass2_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "com.adamatomic.Canabalt::Shard_SndGlass2",
 };
 
 Shard_SndGlass2 *Shard_SndGlass2_new(void)

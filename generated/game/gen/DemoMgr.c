@@ -39,6 +39,7 @@ const As3Class DemoMgr_class = {
 	.gvt = &DemoMgr_gvt,
 	.gcRefs = DemoMgr_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.adamatomic.Canabalt::DemoMgr",
 };
 
 DemoMgr *DemoMgr_new(int32_t param1, Player *param2, FlxArray *param3)

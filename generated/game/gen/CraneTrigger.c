@@ -20,6 +20,7 @@ const As3Class CraneTrigger_class = {
 	.gvt = &CraneTrigger_gvt,
 	.gcRefs = CraneTrigger_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "com.adamatomic.Canabalt::CraneTrigger",
 };
 
 CraneTrigger *CraneTrigger_new(int32_t param1, int32_t param2, int32_t param3, int32_t param4, Player *param5)

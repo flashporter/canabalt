@@ -5,6 +5,7 @@ static const GameVT Player_SndFootC3_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
 	.EventDispatcher_eventParent = (void *)EventDispatcher_eventParent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -24,6 +25,7 @@ const As3Class Player_SndFootC3_class = {
 	.gvt = &Player_SndFootC3_gvt,
 	.gcRefs = Player_SndFootC3_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "com.adamatomic.Canabalt::Player_SndFootC3",
 };
 
 Player_SndFootC3 *Player_SndFootC3_new(void)

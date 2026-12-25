@@ -36,6 +36,7 @@ const As3Class Shard_class = {
 	.gvt = &Shard_gvt,
 	.gcRefs = Shard_gcRefs,
 	.gcRefCount = 18,
+	.qualified = "com.adamatomic.Canabalt::Shard",
 };
 
 Shard *Shard_new(void)

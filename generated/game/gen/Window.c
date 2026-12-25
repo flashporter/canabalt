@@ -39,6 +39,7 @@ const As3Class Window_class = {
 	.gvt = &Window_gvt,
 	.gcRefs = Window_gcRefs,
 	.gcRefCount = 19,
+	.qualified = "com.adamatomic.Canabalt::Window",
 };
 
 Window *Window_new(int32_t param1, int32_t param2, uint32_t param3, FlxLayer *param4, Player *param5, FlxArray *param6)

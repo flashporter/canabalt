@@ -39,6 +39,7 @@ const As3Class Dove_class = {
 	.gvt = &Dove_gvt,
 	.gcRefs = Dove_gcRefs,
 	.gcRefCount = 21,
+	.qualified = "com.adamatomic.Canabalt::Dove",
 };
 
 Dove *Dove_new(int32_t param1, int32_t param2, Player *param3, int32_t param4)
@@ -75,9 +76,9 @@ void Dove_ctor(Dove *self, int32_t param1, int32_t param2, Player *param3, int32
 	SUPER(FlxSprite_ctor((FlxSprite *)self, self->ImgDove, param1, param2, true, true, 0, 0, 0));
 	AS3_STORE_FIELD(Player *, self, self->_player, param3);
 	self->_trigger = AS3_INT((_t1 = param4, (_t1 + ((Math_random() * (((int64_t)param1 - param4))) * 0.5))));
-	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(3)), 0, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST_NUMS(3), 0, true);
 	_loc5_ = AS3_UINT((Math_random() * 3));
-	FlxSprite_addAnimation((FlxSprite *)self, "fly", LIST(any_num(_loc5_), any_num(as3_mod((((int64_t)_loc5_ + 1)), 3)), any_num(as3_mod((((int64_t)_loc5_ + 2)), 3))), 15, true);
+	FlxSprite_addAnimation((FlxSprite *)self, "fly", LIST_NUMS((Number)(_loc5_), as3_mod((((int64_t)_loc5_ + 1)), 3), as3_mod((((int64_t)_loc5_ + 2)), 3)), 15, true);
 	FlxSprite_set_facing((FlxSprite *)self, ((Math_random() > 0.5) ? FlxSprite_LEFT : FlxSprite_RIGHT));
 	FlxSprite_play((FlxSprite *)self, "idle", false);
 	AS3_STORE_FIELD(FlxArray *, self, self->_flaps, FlxArray_new());
