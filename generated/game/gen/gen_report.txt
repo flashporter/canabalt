@@ -234,8 +234,8 @@ untranslated places (AS2C_TODO): 0
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 111
-  A B C I L LEFT R T X Z a activate active add align alpha api_path apply b bitmapData bold bubbles c cancel cancelable clamp clear close color connect constructor content copy cut d display end enterFrame error eventPhase exists face font fontFamily fontSize fontStyle fontWeight height id3 indent index init inner input interpolationMethod invert italic keep kerning keyDown kill leading left length letterSpacing m marginLeft marginRight mouseDown mouseMove mouseUp name names nearest one open picture play push randomFrame removed render repeat reset right roof scroll services size sound split spreadMethod stats submitArray subtract target text textAlign textDecoration textIndent type underline unload update values visible w width x y z
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 113
+  A B C I L LEFT R T X Z a activate active add align alpha api_path apply b bitmapData bold bubbles c cancel cancelable clamp clear close color connect constructor content copy cut d display end enterFrame error eventPhase exists face font fontFamily fontSize fontStyle fontWeight height id3 indent index init inner input interpolationMethod invert italic keep kerning keyDown kill leading left length less letterSpacing m marginLeft marginRight mouseDown mouseMove mouseUp name names nearest one open picture play pointer push randomFrame removed render repeat reset right roof scroll services size sound split spreadMethod stats submitArray subtract target text textAlign textDecoration textIndent type underline unload update values visible w width x y z
 
 faults on the 3DS (faults.py): 0 will be wrong or slow, 15 to look at
   SPEED
