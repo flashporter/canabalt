@@ -52,7 +52,7 @@ int32_t pkgfn_nextIndex_call(Any object, int32_t index_)
 		}
 		Dict_set(pkgvar__lists_value, object, any_obj(Dict_of(2, "names", any_obj(names), "values", any_obj(values))));
 	}
-	if (!any_is_null(Dict_get(pkgvar__lists_value, object)) && (index_ < any_to_num(dyn_get_site(&_dx2, NULL, dyn_get_site(&_dx1, NULL, Dict_get(pkgvar__lists_value, object), "names"), "length")))) {
+	if (!any_is_null(Dict_get(pkgvar__lists_value, object)) && (index_ < dyn_length_num(&_dx2, NULL, dyn_get_site(&_dx1, NULL, Dict_get(pkgvar__lists_value, object), "names")))) {
 		return (int32_t)(uint32_t)(((int64_t)index_ + 1));
 	}
 	dyn_delete(any_obj(pkgvar__lists_value), object);

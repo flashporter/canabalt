@@ -24,7 +24,7 @@ void pkgfn_nameAt_ctor(pkgfn_nameAt *self)
 
 Any pkgfn_nameAt_call(Any object, int32_t index_)
 {
-	return dyn_index_in(NULL, dyn_get_site(&_dx1, NULL, Dict_get(pkgvar__lists_value, object), "names"), any_num(((int64_t)index_ - 1)));
+	return dyn_index_n(NULL, dyn_get_site(&_dx1, NULL, Dict_get(pkgvar__lists_value, object), "names"), ((int64_t)index_ - 1));
 	return ANY_UNDEF;
 }
 
